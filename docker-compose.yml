@@ -57,7 +57,7 @@ services:
   ojs:
     restart: unless-stopped
     # image: pkpofficial/ojs:${OJS_VERSION:-3_2_1-4}
-    image: britodfbr/rjp:0.9.0
+    image: britodfbr/rjp:0.8.1
 
     env_file:
       - .env
