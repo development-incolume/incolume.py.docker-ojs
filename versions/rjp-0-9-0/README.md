@@ -1,10 +1,11 @@
 ## escopo
 
-- alpine 3.20
+- alpine 3.19
 - Apache 2.4.58
-- PHP 8.1.26
+- PHP 8.1.19
 - OJS 3.3.0-15
-- Postgresql / Mysql
+- Postgresql 
+- Mysql
 
 
 Construir imagem passando proxy do ambiente
