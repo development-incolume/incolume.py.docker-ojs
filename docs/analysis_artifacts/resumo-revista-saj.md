@@ -9,7 +9,7 @@
 | **Autor:** | Ricardo **Brito** do Nascimento <<ricardo.brito@presidencia.gov.br>> |
 | **Coautor:** | Nemotron 3.5 Super VL Free (modelo de IA) |
 
-**Pasta de origem:** `docs/analysis_artifacts/revista-saj/`
+**Pasta de origem:** `docs/analysis_artifacts/revista-saj/` (artefatos realocados para `versions/ojs-lab/`)
 
 Este diretório documenta o **diagnóstico e procedimento de homologação para atualização do OJS** (Open Journal Systems) da Revista da Presidência, de um banco na versão **3.3.0.23** para as versões alvo **3.4.x e 3.5.x**. Inclui análises, scripts de automação, backup do banco, um laboratório Docker para testes isolados e um plano de rollback.
 
@@ -24,7 +24,7 @@ Este diretório documenta o **diagnóstico e procedimento de homologação para 
 | `ojs-solucao.env.example` | Exemplo de variáveis de ambiente para conexão com o PostgreSQL do laboratório. |
 | `ojs-notas-sem-discussao-email.txt` | Texto pronto para e-mail à editoria, detalhando as notas/discussões órfãs, os 12 arquivos Word em risco e o que pedir à editoria. |
 | `ojs-notas-sem-discussao.xlsx` | Planilha relacionada ao envio de e-mail/análise das notas órfãs. |
-| `dbojssajhom-bkp.sql.zip` | Backup do banco (dump SQL gzipped) + TAR da instalação OJS 3.3 usada como referência. |
+| `assets/bkp/dbojssajhom-bkp.sql.zip` | Backup do banco (dump SQL gzipped) + TAR da instalação OJS 3.3 usada como referência. |
 | `ojs-lab/` | Laboratório Docker isolado (PostgreSQL 16) com `compose.yaml`, `Dockerfile`, scripts de iniciar/restaurar e `README.md` para executar os ensaios no banco `ojs_homologacao`. |
 
 ---

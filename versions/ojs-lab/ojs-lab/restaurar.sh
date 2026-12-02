@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-backup=${1:-../dbojssajhom-bkp.sql.zip}
+backup=${1:-../../../assets/bkp/dbojssajhom-bkp.sql.zip}
 if [[ ! -r "$backup" ]]; then
   echo "Backup não encontrado ou sem permissão de leitura: $backup" >&2
   exit 1

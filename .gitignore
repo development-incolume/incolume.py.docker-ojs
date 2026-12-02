@@ -22,6 +22,8 @@ geckodriver
 .settings*
 
 # estrutura do projeto
+versions/ojs-lab/app/*
+versions/ojs-lab/data/*
 docs/*
 !docs/README.md
 !docs/**

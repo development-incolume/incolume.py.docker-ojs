@@ -15,7 +15,7 @@ cd ojs-lab
 ./clonar.sh
 ```
 
-Por padrão, a restauração lê `../dbojssajhom-bkp.sql.zip`. É possível passar outro caminho ao script, desde que o ZIP contenha `dbojssajhom-bkp.sql.gz` com o mesmo nome de banco e as mesmas roles:
+Por padrão, a restauração lê `../../../assets/bkp/dbojssajhom-bkp.sql.zip`. É possível passar outro caminho ao script, desde que o ZIP contenha `dbojssajhom-bkp.sql.gz` com o mesmo nome de banco e as mesmas roles:
 
 ```bash
 ./restaurar.sh /caminho/do/backup.zip

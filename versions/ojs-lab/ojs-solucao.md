@@ -31,7 +31,7 @@ O comando `php tools/upgrade.php check` informa versões e pode consultar a vers
 
 ## 2. O que foi encontrado e testado
 
-Os números abaixo se referem exclusivamente ao dump contido em `dbojssajhom-bkp.sql.zip`. A base atual pode ser diferente, especialmente se os merges já foram feitos depois da geração do backup.
+Os números abaixo se referem exclusivamente ao dump contido em `assets/bkp/dbojssajhom-bkp.sql.zip`. A base atual pode ser diferente, especialmente se os merges já foram feitos depois da geração do backup.
 
 | Verificação no dump | Resultado |
 | --- | ---: |
