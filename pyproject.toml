@@ -21,3 +21,10 @@ members = [
     "versions/ojs-lab",
 ]
 
+[dependency-groups]
+dev = [
+    "incolume-py-changelog>=1.10.0",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+]
