@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# Altera uma variável simples do config.inc.php.
+# Uso: ojs-variable "restful_urls" "On"
+
+set -e
+
+if [ -z "${1}" ] || [ -z "${2}" ]; then
+    echo "Uso: ojs-variable <variavel> <valor>"
+    exit 1
+fi
+
+echo "[OJS Variables] Set variable value in config.inc.php"
+echo "     Variable:    [${1}]"
+echo "     New value:   [${2}]"
+echo "     config file: $OJS_CONF"
+
+# Cópia temporária para o caso de o config ser um volume
+cp "$OJS_CONF" /tmp/config.inc.php
+sed -i -e "s/^${1} =.*/${1} = ${2}/" /tmp/config.inc.php
+cp -f /tmp/config.inc.php "$OJS_CONF"
+
+echo "[OJS Variable] Variable set."

@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Upgrade do OJS (php tools/upgrade.php upgrade).
+
+set -e
+
+echo "[OJS Upgrade] Changing to installed off"
+cp "$OJS_CONF" /tmp/config.inc.php
+sed -i '/^installed/c\installed = Off' /tmp/config.inc.php
+cp -f /tmp/config.inc.php "$OJS_CONF"
+
+echo "[OJS Upgrade] Upgrading..."
+/sbin/su-exec www-data /usr/local/bin/php /var/www/html/tools/upgrade.php upgrade
+
+echo "[OJS Upgrade] Changing to installed on"
+cp "$OJS_CONF" /tmp/config.inc.php
+sed -i '/^installed/c\installed = On' /tmp/config.inc.php
+cp -f /tmp/config.inc.php "$OJS_CONF"
+
+echo "[OJS Upgrade] Done. Restart the container."
