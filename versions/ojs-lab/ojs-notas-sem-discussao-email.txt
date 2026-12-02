@@ -1,0 +1,175 @@
+INFORMAÇÕES PARA O E-MAIL – MENSAGENS DE DISCUSSÃO SEM DISCUSSÃO CORRESPONDENTE
+
+Fontes: cópia (backup) do banco de dados da revista, com registros até 05/10/2026, e conferência no site da revista em 19/11/2026. A conferência foi apenas de leitura: nada foi alterado no site.
+
+
+RESUMO
+
+No OJS, cada mensagem de uma discussão é gravada como um registro próprio. Encontramos 129 mensagens cuja discussão não existe mais. Nenhuma delas tem texto, e nenhuma aparece no site.
+
+Dez dessas mensagens guardam 12 arquivos Word anexados, ligados a 7 submissões. Esses arquivos também não aparecem no site.
+
+A atualização do OJS apaga essas mensagens e os registros dos anexos. Os arquivos também podem ser apagados do servidor. Por isso, a equipe técnica vai copiá-los antes da atualização.
+
+Na maioria dos casos, o conteúdo existe em outro lugar do OJS. Há um caso em que o arquivo provavelmente não existe em nenhum outro lugar: o da submissão 3409.
+
+
+COMO ISSO ACONTECE
+
+O padrão indica que alguém começou a abrir uma discussão, às vezes anexou um arquivo, e não concluiu o envio. Em muitos casos, a mesma pessoa abriu outra discussão minutos depois, e é essa que aparece hoje no site. A mensagem incompleta ficou gravada sem a discussão.
+
+Isso é uma inferência a partir das datas e horários; não foi confirmado no código do OJS.
+
+O problema continua acontecendo: foram 16 casos em 2021, 17 em 2022, 12 em 2023, 27 em 2024, 21 em 2025 e 36 em 2026.
+
+
+O QUE CONFERIMOS NO SITE
+
+- Identificamos a submissão provável de 104 das 129 mensagens, em 77 submissões.
+- Nessas 77 submissões, as discussões do site são exatamente as mesmas da cópia do banco. Nenhuma das discussões indicadas existe no site.
+- Nas 25 mensagens restantes não foi possível identificar a submissão. Elas não têm texto nem anexo, portanto não há conteúdo a perder.
+
+
+ARQUIVOS QUE MERECEM ATENÇÃO (do mais ao menos sensível)
+
+Submissão 3409 – em avaliação – RISCO ALTO
+Em 23/07/2026, a avaliadora anexou o texto do artigo com suas marcações ao tentar abrir uma discussão, que não foi concluída. Minutos depois, ela abriu a discussão "comentários à avaliação", sem anexo. A avaliação dela também não tem anexo. Provavelmente a revista não recebeu esse arquivo pelo OJS.
+Link: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3409/3
+
+Submissão 3154 – em edição de texto – RISCO MÉDIO
+Em 23/07/2024, a autoria anexou duas vezes uma versão revisada do artigo ("20240723 para revista da presidencia - revisado") em discussões que não foram concluídas. Não há discussão dessa data no site. Em 09/08/2024, a revista carregou versões próprias do texto. Não sabemos se elas incorporam essa revisão.
+Link: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3154/4
+
+Submissão 3453 – em avaliação – RISCO MÉDIO
+Em 27/08/2026, a autoria anexou duas vezes a versão revisada ("Ritos_de_passagem_Xavante_e_o_ECA_REVISADO (2)"). A submissão não tem nenhuma discussão no site. No dia seguinte, a revista carregou uma versão do texto na avaliação, possivelmente recebida por outro meio.
+Link: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3453/3
+
+Submissão 3588 – em avaliação – RISCO BAIXO A MÉDIO
+Em 07/09/2026, a autoria fez duas tentativas com o arquivo "RJP-governancaIA_anonimo". Minutos depois, abriu a discussão "Submissão artigo revisado", com a versão revisada e comentários aos avaliadores. O nome do arquivo enviado na discussão é um pouco diferente do anexo perdido.
+Link: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3588/3
+
+Submissão 3350 – publicada – RISCO BAIXO
+Em 29/07/2026, a revista anexou 3 arquivos (texto final e duas autorizações de publicação) numa discussão não concluída. Seis minutos depois, enviou os mesmos 3 arquivos na discussão "Decisão editorial".
+
+Submissão 3544 – em avaliação – RISCO BAIXO
+Em 24/09/2026, a autoria anexou o artigo numa discussão não concluída. Três minutos depois, enviou o mesmo arquivo na discussão "Artigo revisado após os apontamentos do segundo avaliador".
+
+Submissão 3259 – rejeitada – RISCO BAIXO
+Em 13/03/2025, a autoria anexou "Artigo.docx" numa discussão não concluída. Em 17/03/2025, a revista carregou uma versão do texto na avaliação. A submissão foi rejeitada depois.
+
+
+O QUE PEDIMOS À EDITORIA
+
+1. Submissão 3409: confirmar se o arquivo com as marcações da avaliadora chegou à revista por outro meio, como e-mail.
+2. Submissões 3154 e 3453: confirmar se as versões que a revista carregou depois incorporam as revisões enviadas pela autoria.
+3. Informar se algum desses arquivos deve voltar ao OJS. Se sim, ele será enviado novamente pela interface, depois da atualização.
+
+
+O QUE A EQUIPE TÉCNICA FARÁ
+
+1. Antes da atualização, copiar os 12 arquivos do servidor para um local protegido. Os comandos estão no plano de migração (ojs-solucao.md, seção 5, "Preservar os anexos das notas sem discussão").
+2. Informar se algum arquivo não foi encontrado no servidor.
+3. Entregar à editoria cópias com o nome original para consulta. O arquivo da 3409 foi enviado por uma avaliadora: antes de repassá-lo à autoria, é preciso conferir se ele preserva o anonimato da avaliação.
+
+A cópia preserva os arquivos, mas não recria as mensagens nem as discussões no OJS.
+
+
+ANEXO TÉCNICO (PARA A EQUIPE DE TI)
+
+Versão do banco: OJS 3.3.0.23. Nos registros, "nota" corresponde à mensagem e "discussão" à query do OJS.
+
+Mensagens (notas) com arquivos associados:
+
+Nota 6160
+  Submissão: 3154
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3154/4
+  Discussão indicada, mas ausente: 5054
+  Arquivo: 20240723 para revista da presidencia - revisado.docx
+  Caminho no armazenamento: journals/1/articles/3154/669fd44eb1c0b.docx
+  IDs técnicos: submission_file_id=7403; file_id=8146
+
+Nota 6163
+  Submissão: 3154
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3154/4
+  Discussão indicada, mas ausente: 5057
+  Arquivo: 20240723 para revista da presidencia - revisado.docx
+  Caminho no armazenamento: journals/1/articles/3154/669fd51310303.docx
+  IDs técnicos: submission_file_id=7404; file_id=8147
+
+Nota 6274
+  Submissão: 3259
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3259/3
+  Discussão indicada, mas ausente: 5137
+  Arquivo: Artigo.docx
+  Caminho no armazenamento: journals/1/articles/3259/67d339c6a71db.docx
+  IDs técnicos: submission_file_id=7752; file_id=8423
+
+Nota 6559
+  Submissão: 3409
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3409/3
+  Discussão indicada, mas ausente: 5321
+  Arquivo: rjp-designação-de-avaliação-3409-Texto+do+artigo-8714 (2).docx
+  Caminho no armazenamento: journals/1/articles/3409/6a629bb324777.docx
+  IDs técnicos: submission_file_id=8828; file_id=9309
+
+Nota 6564
+  Submissão: 3350
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3350/5
+  Discussão indicada, mas ausente: 5326
+  Arquivo: CAPO ARTIGO FINAL AJUSTADO RJP - para autores.docx
+  Caminho no armazenamento: journals/1/articles/3350/6a6a4b44499d0.docx
+  IDs técnicos: submission_file_id=8865; file_id=9329
+  Arquivo: AUTORIZAÇÃO DE PUBLICAÇÃO - Margareth.doc
+  Caminho no armazenamento: journals/1/articles/3350/6a6a4b793177d.doc
+  IDs técnicos: submission_file_id=8866; file_id=9330
+  Arquivo: AUTORIZAÇÃO DE PUBLICAÇÃO - Rodrigo.doc
+  Caminho no armazenamento: journals/1/articles/3350/6a6a4b8597dac.doc
+  IDs técnicos: submission_file_id=8867; file_id=9331
+
+Nota 6587
+  Submissão: 3453
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3453/3
+  Discussão indicada, mas ausente: 5347
+  Arquivo: Ritos_de_passagem_Xavante_e_o_ECA_REVISADO (2).docx
+  Caminho no armazenamento: journals/1/articles/3453/6a90798b8dbda.docx
+  IDs técnicos: submission_file_id=9044; file_id=9437
+
+Nota 6588
+  Submissão: 3453
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3453/3
+  Discussão indicada, mas ausente: 5348
+  Arquivo: Ritos_de_passagem_Xavante_e_o_ECA_REVISADO (2).docx
+  Caminho no armazenamento: journals/1/articles/3453/6a907a860e34e.docx
+  IDs técnicos: submission_file_id=9045; file_id=9438
+
+Nota 6603
+  Submissão: 3588
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3588/3
+  Discussão indicada, mas ausente: 5360
+  Arquivo: RJP-governancaIA_anonimo.docx
+  Caminho no armazenamento: journals/1/articles/3588/6a9f2f89b61b2.docx
+  IDs técnicos: submission_file_id=9086; file_id=9478
+
+Nota 6604
+  Submissão: 3588
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3588/3
+  Discussão indicada, mas ausente: 5361
+  Arquivo: RJP-governancaIA_anonimo.docx
+  Caminho no armazenamento: journals/1/articles/3588/6a9f3016eaa57.docx
+  IDs técnicos: submission_file_id=9087; file_id=9479
+
+Nota 6624
+  Submissão: 3544
+  Link da submissão: https://revistajuridica.presidencia.gov.br/index.php/saj/workflow/index/3544/3
+  Discussão indicada, mas ausente: 5369
+  Arquivo: Os+dois+corpos+do+influenciador+digital+-+OJS v2.docx
+  Caminho no armazenamento: journals/1/articles/3544/6ab56a9aae3b5.docx
+  IDs técnicos: submission_file_id=9108; file_id=9498
+
+Mensagens (notas) sem arquivo associado:
+
+As 119 notas abaixo não possuem registro de arquivo associado. Em cada item: nota / discussão indicada, mas ausente.
+
+5805/4796; 5806/4797; 5808/4798; 5814/4802; 5827/4814; 5834/4820; 5836/4821; 5838/4822; 5839/4823; 5846/4826; 5847/4827; 5849/4828; 5857/4833; 5858/4834; 5869/4843; 5873/4845; 5934/4891; 5941/4897; 5942/4898; 5944/4899; 5947/4900; 5948/4901; 5949/4902; 5952/4904; 5967/4917; 5976/4924; 5981/4927; 5983/4929; 5991/4935; 5993/4937; 5994/4938; 5995/4939; 5998/4942; 6025/4964; 6027/4966; 6029/4968; 6033/4971; 6036/4973; 6038/4974; 6039/4975; 6044/4979; 6046/4981; 6047/4982; 6053/4984; 6062/4990; 6077/5004; 6083/5007; 6089/5011; 6090/5012; 6125/5024; 6128/5027; 6134/5033; 6135/5034; 6136/5035; 6138/5036; 6153/5047; 6161/5055; 6162/5056; 6165/5059; 6167/5061; 6169/5063; 6197/5087; 6201/5089; 6208/5096; 6211/5099; 6215/5102; 6217/5103; 6219/5105; 6236/5114; 6248/5123; 6256/5128; 6271/5135; 6293/5146; 6301/5150; 6304/5151; 6306/5153; 6308/5155; 6318/5161; 6323/5162; 6359/5185; 6363/5189; 6368/5192; 6391/5201; 6393/5203; 6395/5205; 6404/5211; 6422/5218; 6423/5219; 6425/5220; 6428/5222; 6450/5232; 6451/5233; 6459/5239; 6541/5311; 6543/5313; 6547/5316; 6554/5318; 6558/5320; 6560/5322; 6562/5324; 6563/5325; 6566/5328; 6570/5331; 6571/5332; 6574/5334; 6575/5335; 6581/5341; 6582/5342; 6585/5345; 6586/5346; 6589/5349; 6599/5356; 6601/5358; 6602/5359; 6619/5366; 6621/5367; 6623/5368; 6626/5371; 6637/5375.
+
+Como a submissão foi identificada: para cada nota, usou-se o arquivo associado ou, na falta dele, uma discussão aberta pelo mesmo usuário logo depois (até 60 minutos na maioria dos casos), o histórico de atividades ou o fato de o usuário participar de uma única submissão. A conferência no site (fetch-grid das discussões em todas as etapas, somente leitura) mostrou que nenhuma das discussões indicadas existe e que, nas 77 submissões, o conjunto de discussões é idêntico ao da cópia do banco. O mapeamento nota → submissão está disponível mediante solicitação.
