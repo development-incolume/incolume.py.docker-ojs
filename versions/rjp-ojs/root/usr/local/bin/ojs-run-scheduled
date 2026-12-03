@@ -1,0 +1,11 @@
+#!/bin/sh
+#
+# Tarefas agendadas do OJS (executado pelo cron a cada hora).
+# Roda como www-data para não criar arquivos de cache pertencentes a root.
+# O dcron usa PATH mínimo, por isso os binários são chamados pelo caminho
+# absoluto (/sbin/su-exec e /usr/local/bin/php).
+
+set -e
+
+echo "[OJS runScheduledTasks] running..."
+exec /sbin/su-exec www-data /usr/local/bin/php /var/www/html/tools/runScheduledTasks.php

@@ -1,0 +1,194 @@
+# syntax=docker/dockerfile:1
+#
+# RJP — Open Journal Systems
+# nginx + PHP-FPM 8.2 (substitui Apache + PHP 8.1 do rjp-0-8-0)
+#
+# Construir:
+#   docker build -t incolume/rjp-ojs:0.1.0 .
+#   docker build --build-arg OJS_VERSION=3_3_0-15 -t incolume/rjp-ojs:3.3.0-15 .
+#
+# O PHP 8.2 é a última branch compatível com a linha OJS 3.3. Em 02/12/2026 o
+# php:8.2-fpm-alpine aponta para 8.2.36 (19/11/2026), o mínimo que corrige o
+# php2shell e a leva de novembro/2026. Ver:
+#   docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md
+
+###############################################################################
+# Estágio 1 — assets
+#
+# O OJS 3.3 usa Vue CLI 4 / webpack 4, que depende de --openssl-legacy-provider
+# e não compila de forma confiável em Node 22+. O Node 20 fica isolado neste
+# estágio e não é copiado para a imagem final.
+###############################################################################
+FROM node:20-alpine AS assets
+
+ARG OJS_VERSION=3_3_0-23
+ARG HTTP_PROXY=""
+ARG HTTPS_PROXY=""
+
+ENV http_proxy=${HTTP_PROXY} \
+    https_proxy=${HTTPS_PROXY} \
+    HTTP_PROXY=${HTTP_PROXY} \
+    HTTPS_PROXY=${HTTPS_PROXY} \
+    CYPRESS_INSTALL_BINARY=0 \
+    NODE_OPTIONS=--openssl-legacy-provider
+
+WORKDIR /src
+
+RUN set -xe \
+    && apk add --no-cache git \
+    && git config --global url.https://.insteadOf git:// \
+    && git config --global advice.detachedHead false \
+    && git clone --depth 1 --single-branch --branch "${OJS_VERSION}" \
+        --progress https://github.com/pkp/ojs.git . \
+    && git submodule update --init --recursive
+
+RUN set -xe \
+    && npm install --legacy-peer-deps --no-audit --no-fund \
+    && npm run build \
+    && rm -rf node_modules
+
+###############################################################################
+# Estágio 2 — runtime: nginx + php-fpm 8.2
+###############################################################################
+FROM php:8.2-fpm-alpine
+
+LABEL maintainer="Ricardo Brito do Nascimento <ricardo.brito@presidencia.gov.br>"
+
+WORKDIR /var/www/html
+
+ARG HTTP_PROXY=""
+ARG HTTPS_PROXY=""
+ARG OJS_VERSION=3_3_0-23
+
+# Composer rodando como root dentro do contêiner
+ENV COMPOSER_ALLOW_SUPERUSER=1 \
+    http_proxy=${HTTP_PROXY} \
+    https_proxy=${HTTPS_PROXY} \
+    HTTP_PROXY=${HTTP_PROXY} \
+    HTTPS_PROXY=${HTTPS_PROXY} \
+    SERVERNAME="localhost" \
+    HTTPS="on" \
+    OJS_VERSION=${OJS_VERSION} \
+    OJS_CLI_INSTALL="0" \
+    OJS_DB_HOST="localhost" \
+    OJS_DB_USER="ojs" \
+    OJS_DB_NAME="ojs" \
+    OJS_WEB_CONF="/etc/nginx/http.d/ojs.conf" \
+    OJS_CONF="/var/www/html/config.inc.php"
+
+# Mesmo layout do PHP oficial (php.ini em /usr/local/etc/php)
+ENV PHP_INI_DIR=/usr/local/etc/php
+
+# Bibliotecas necessárias em runtime (as -dev entram só no build)
+RUN apk add --no-cache \
+        nginx \
+        dcron \
+        su-exec \
+        ca-certificates \
+        curl \
+        openssl \
+        patch \
+        tzdata \
+        icu-libs \
+        libzip \
+        oniguruma \
+        libpng \
+        freetype \
+        libjpeg-turbo \
+        libwebp \
+        libpq \
+        bzip2 \
+        gettext-libs
+
+# Extensões exigidas pelo OJS. As demais (ctype, curl, dom, fileinfo, filter,
+# iconv, json, libxml, mbstring, openssl, phar, posix, session, simplexml,
+# tokenizer, xml, xmlreader, xmlwriter, zlib) já vêm no php:8.2-fpm-alpine.
+RUN set -xe \
+    && apk add --no-cache --virtual .build-deps \
+        $PHPIZE_DEPS \
+        git \
+        unzip \
+        icu-dev \
+        libzip-dev \
+        oniguruma-dev \
+        libpng-dev \
+        freetype-dev \
+        libjpeg-turbo-dev \
+        libwebp-dev \
+        postgresql-dev \
+        bzip2-dev \
+        gettext-dev \
+        linux-headers \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" \
+        bcmath \
+        bz2 \
+        exif \
+        gd \
+        gettext \
+        intl \
+        mysqli \
+        opcache \
+        pcntl \
+        pdo_mysql \
+        pdo_pgsql \
+        pgsql \
+        shmop \
+        sockets \
+        sysvmsg \
+        sysvsem \
+        sysvshm \
+        zip \
+    && apk del --no-cache .build-deps
+
+# Código e assets já compilados no estágio 1
+COPY --from=assets /src /var/www/html
+
+# Dependências PHP (mesmos passos do rjp-0-8-0)
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+COPY exclude.list /tmp/exclude.list
+
+RUN set -xe \
+    && apk add --no-cache --virtual .composer-deps git unzip \
+    && composer --working-dir=lib/pkp install --no-dev --no-interaction --prefer-dist \
+    && composer --working-dir=plugins/paymethod/paypal install --no-dev --no-interaction --prefer-dist \
+    && composer --working-dir=plugins/generic/citationStyleLanguage install --no-dev --no-interaction --prefer-dist \
+    && cp config.TEMPLATE.inc.php config.inc.php \
+    && mkdir -p /var/www/files /var/www/html/cache /var/www/html/public /run/nginx /var/log/nginx \
+    && ln -sf /dev/stdout /var/log/nginx/access.log \
+    && ln -sf /dev/stderr /var/log/nginx/error.log \
+    && rm -f /etc/nginx/http.d/default.conf \
+    && echo "0 * * * *   /usr/local/bin/ojs-run-scheduled" | crontab - \
+    && rm -rf $(cat /tmp/exclude.list) \
+    && apk del --no-cache .composer-deps \
+    && rm -f /usr/local/bin/composer \
+    && rm -rf /tmp/* /root/.cache/* /root/.composer /root/.npm /var/cache/apk/* \
+    && find . -name ".git" -exec rm -Rf '{}' \; \
+    && find . -name ".travis.yml" -exec rm -Rf '{}' \; \
+    && find . -name "test" -exec rm -Rf '{}' \; \
+    && find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' \;
+
+COPY root/ /
+
+# Código permanece root:root; só os diretórios de escrita e o config.inc.php
+# (escrito pelo instalador web) pertencem ao usuário do PHP-FPM.
+# O certificado é gerado em runtime (ojs-pre-start); aqui usa-se um temporário
+# só para validar o nginx no build.
+RUN chmod +x /usr/local/bin/ojs-* \
+    && chown -R www-data:www-data /var/www/files /var/www/html/cache /var/www/html/public \
+    && chown www-data:www-data /var/www/html/config.inc.php \
+    && mkdir -p /etc/ssl/nginx \
+    && openssl req -x509 -nodes -days 1 -newkey rsa:2048 \
+        -keyout /etc/ssl/nginx/server.key \
+        -out /etc/ssl/nginx/server.pem \
+        -subj "/CN=localhost" 2>/dev/null \
+    && nginx -t \
+    && php-fpm -t \
+    && rm -f /etc/ssl/nginx/server.key /etc/ssl/nginx/server.pem
+
+EXPOSE 80 443
+
+VOLUME [ "/var/www/files", "/var/www/html/public" ]
+
+CMD ["ojs-start"]

@@ -1,0 +1,59 @@
+#!/bin/sh
+#
+# Ajustes de configuração executados a cada início do contêiner.
+
+set -e
+
+CERT_DIR="/etc/ssl/nginx"
+KEY_PATH="$CERT_DIR/server.key"
+PEM_PATH="$CERT_DIR/server.pem"
+
+echo "[OJS Pre-Start] Enforcing configs..."
+
+# Config persistente: quando ./volumes/config é montado em /var/www/conf, o
+# config.inc.php do aplicativo passa a ser um symlink para lá. Assim o que o
+# instalador grava sobrevive a "compose down/up" e a rebuilds da imagem, sem
+# versionar credenciais no git.
+CONF_STORE="/var/www/conf"
+if [ -d "$CONF_STORE" ]; then
+    if [ ! -s "$CONF_STORE/config.inc.php" ]; then
+        echo "[OJS Pre-Start] Seeding config.inc.php in $CONF_STORE"
+        cp -f /var/www/html/config.TEMPLATE.inc.php "$CONF_STORE/config.inc.php"
+    fi
+    if [ ! -L "$OJS_CONF" ]; then
+        rm -f "$OJS_CONF"
+        ln -s "$CONF_STORE/config.inc.php" "$OJS_CONF"
+    fi
+    chown www-data:www-data "$CONF_STORE" "$CONF_STORE/config.inc.php" 2>/dev/null || true
+fi
+
+# server_name do nginx (idempotente: funciona também em restart com outro
+# SERVERNAME, não só na primeira execução)
+sed -i -E "s/server_name [^;]+;/server_name ${SERVERNAME};/g" "$OJS_WEB_CONF"
+
+# URL externa (quando o HTTPS do host não é a 443, o OJS não tem como adivinhar
+# a porta: "https://localhost:1443", por exemplo).
+if [ -n "${OJS_BASE_URL}" ]; then
+    escaped=$(printf '%s' "${OJS_BASE_URL}" | sed -e 's/[&|\\]/\\&/g')
+    sed -i -E "s|^base_url = .*|base_url = \"${escaped}\"|" "$OJS_CONF"
+fi
+
+# URLs sem index.php (o nginx faz o rewrite para /index.php$uri).
+# Obs.: "enable_cdn" existia no OJS 2.x e não existe mais no 3.3.
+sed -i -e "s/restful_urls = Off/restful_urls = On/g" "$OJS_CONF"
+
+mkdir -p /var/www/files /var/www/html/cache /var/www/html/public /run/nginx "$CERT_DIR"
+
+chown www-data:www-data /var/www/files /var/www/html/cache /var/www/html/public 2>/dev/null || true
+chown www-data:www-data "$OJS_CONF" 2>/dev/null || true
+
+# Certificado autoassinado (mesmo comportamento do rjp-0-8-0)
+if [ ! -s "$KEY_PATH" ] || [ ! -s "$PEM_PATH" ]; then
+    echo "[OJS Pre-Start] Generating certificate for ${SERVERNAME} ..."
+    openssl req -x509 -nodes -days 1460 -newkey rsa:2048 \
+        -keyout "$KEY_PATH" \
+        -out "$PEM_PATH" \
+        -subj "/CN=${SERVERNAME}" 2>/dev/null
+fi
+
+echo "[OJS Pre-Start] Done."

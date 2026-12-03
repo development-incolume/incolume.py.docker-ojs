@@ -1,0 +1,40 @@
+#!/bin/sh
+#
+# Aplica patches do GitHub/GitLab no código do OJS.
+# Uso:
+#   ojs-patch https://github.com/pkp/pkp-lib/commit/<sha>
+#   ojs-patch            (lê a lista em /var/www/files/patch.list)
+
+WEB_ROOT_PATH="/var/www"
+PATCH_LIST_FILE="${WEB_ROOT_PATH}/files/patch.list"
+
+applyPatch() {
+    cd "${WEB_ROOT_PATH}/html"
+    echo "  Patching from: ${1}"
+    wget "${1}.patch" -O tmp.patch
+    patch -p1 < tmp.patch
+    rm -f tmp.patch
+}
+
+main() {
+    echo "[OJS Patch] Apply a patch to your OJS..."
+
+    if [ -n "${1}" ]; then
+        echo "Patching a single commit."
+        applyPatch "${1}"
+        echo "[OJS Patch] DONE!"
+    elif [ -f "${PATCH_LIST_FILE}" ]; then
+        echo "Patching with a list of commits from a file list."
+        echo "(List found at: $PATCH_LIST_FILE)"
+
+        while read -r patchItem; do
+            [ -n "$patchItem" ] && applyPatch "$patchItem"
+        done < "$PATCH_LIST_FILE"
+
+        echo "[OJS Patch] DONE!"
+    else
+        echo "No parameters and no patch.list file found."
+    fi
+}
+
+main "$@"
