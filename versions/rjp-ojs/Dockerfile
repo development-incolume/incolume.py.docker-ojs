@@ -4,7 +4,7 @@
 # nginx + PHP-FPM 8.2 (substitui Apache + PHP 8.1 do rjp-0-8-0)
 #
 # Construir:
-#   docker build -t incolume/rjp-ojs:0.1.0 .
+#   docker build -t incolume/rjp-ojs:`uv version --short` .
 #   docker build --build-arg OJS_VERSION=3_3_0-15 -t incolume/rjp-ojs:3.3.0-15 .
 #
 # O PHP 8.2 é a última branch compatível com a linha OJS 3.3. Em 02/12/2026 o
