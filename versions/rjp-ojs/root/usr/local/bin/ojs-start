@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# Entrada do contêiner: nginx em foreground (PID 1) + php-fpm + cron.
+
+set -e
+
+ojs-pre-start
+
+/usr/sbin/crond -f &
+echo "[OJS Start] Started cron"
+
+/usr/local/sbin/php-fpm -D
+echo "[OJS Start] Started php-fpm"
+
+# Espera o socket do FPM antes de aceitar requisições
+i=0
+while [ ! -S /run/php-fpm.sock ] && [ "$i" -lt 30 ]; do
+    i=$((i + 1))
+    sleep 1
+done
+
+# Instalação inicial via web (o instalador CLI do 3.3 é interativo)
+if [ "${OJS_CLI_INSTALL}" = "1" ] && grep -q 'installed = Off' "$OJS_CONF"; then
+    ( ojs-cli-install ) &
+fi
+
+echo "[OJS Start] Starting nginx..."
+exec /usr/sbin/nginx -g 'daemon off;'

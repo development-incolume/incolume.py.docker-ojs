@@ -1,0 +1,6 @@
+# Ignora dados de runtime dos volumes; mantém os READMEs.
+*
+!.gitignore
+!README
+!*/
+*/README
