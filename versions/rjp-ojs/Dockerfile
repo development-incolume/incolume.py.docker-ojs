@@ -164,10 +164,10 @@ RUN set -xe \
     && apk del --no-cache .composer-deps \
     && rm -f /usr/local/bin/composer \
     && rm -rf /tmp/* /root/.cache/* /root/.composer /root/.npm /var/cache/apk/* \
-    && find . -name ".git" -exec rm -Rf '{}' \; \
-    && find . -name ".travis.yml" -exec rm -Rf '{}' \; \
-    && find . -name "test" -exec rm -Rf '{}' \; \
-    && find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' \;
+    && find . -name ".git" -type d -prune -exec rm -Rf '{}' + \
+    && find . -name ".travis.yml" -exec rm -Rf '{}' + \
+    && find . -name "test" -type d -prune -exec rm -Rf '{}' + \
+    && find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' +
 
 COPY root/ /
 

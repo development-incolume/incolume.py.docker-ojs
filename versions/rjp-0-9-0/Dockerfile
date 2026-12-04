@@ -105,6 +105,7 @@ RUN set -xe \
 	&& git clone --depth 1 --single-branch --branch $OJS_VERSION --progress https://github.com/pkp/ojs.git . \
 	&& git submodule update --init --recursive >/dev/null \
 	# Composer vudu:
+ 	&& ln -sf /usr/bin/php81 /usr/bin/php \
  	&& curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer.phar \
 	# To avoid timeouts with gitHub we use tokens:
 	# TODO: Replace personal token by an official one.
@@ -138,10 +139,10 @@ RUN set -xe \
 	&& rm -rf /tmp/* \
 	&& rm -rf /root/.cache/* \
 # Some folders are not required (as .git .travis.yml test .gitignore .gitmodules ...)
-	&& find . -name ".git" -exec rm -Rf '{}' \; \
-	&& find . -name ".travis.yml" -exec rm -Rf '{}' \; \
-	&& find . -name "test" -exec rm -Rf '{}' \; \
-	&& find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' \;
+	&& find . -name ".git" -type d -prune -exec rm -Rf '{}' + \
+	&& find . -name ".travis.yml" -exec rm -Rf '{}' + \
+	&& find . -name "test" -type d -prune -exec rm -Rf '{}' + \
+	&& find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' +
 
 COPY root/ /
 
