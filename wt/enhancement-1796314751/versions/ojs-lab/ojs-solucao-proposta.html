@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atualização do OJS da Revista da Presidência: plano passo a passo</title>
+<style>
+:root{--fundo:#fbfaf7;--papel:#ffffff;--texto:#1d1f21;--suave:#5b6168;--linha:#e3e0d8;--marca:#1f5f8b;--marca-fundo:#e8f1f7;
+--codigo-fundo:#1f2428;--codigo-texto:#e6e6e6;--codigo-topo:#2b3137;--alerta:#8a5300;--sombra:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--fundo:#15171a;--papel:#1c1f23;--texto:#e7e5e0;--suave:#a4a9b0;--linha:#30343a;
+--marca:#7cb7e0;--marca-fundo:#1f2d38;--codigo-fundo:#0f1113;--codigo-topo:#1a1d21;--sombra:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.25rem}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.layout{display:grid;grid-template-columns:minmax(15rem,18rem) minmax(0,1fr);max-width:84rem;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:2rem 1.25rem 2rem 1.5rem;border-right:1px solid var(--linha);font-size:.9rem}
+nav.toc h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 .75rem;border:0;padding:0}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin:.15rem 0}
+nav.toc li.n3{padding-left:1.1rem;font-size:.85rem}
+nav.toc a{color:var(--texto);text-decoration:none;display:block;padding:.2rem .4rem;border-radius:4px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--marca-fundo);color:var(--marca)}
+nav.toc a.ativo{background:var(--marca-fundo);color:var(--marca);font-weight:600}
+.toc-num{display:inline-block;min-width:1.4rem;font-variant-numeric:tabular-nums;color:var(--marca);font-weight:600}
+main{padding:2.5rem clamp(1.25rem,4vw,3.5rem) 4rem;min-width:0}
+.conteudo{max-width:52rem}
+header.capa{border-bottom:1px solid var(--linha);margin-bottom:1.5rem;padding-bottom:1rem}
+header.capa h1{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.25;margin:0 0 .75rem;letter-spacing:-.01em}
+header.capa ul{list-style:none;padding:0;margin:0;color:var(--suave)}
+header.capa li{margin:.1rem 0}
+header.capa strong{color:var(--texto)}
+h2{font-size:1.45rem;line-height:1.3;margin:2.75rem 0 .75rem;padding-top:.75rem;border-top:1px solid var(--linha)}
+h3{font-size:1.12rem;margin:1.9rem 0 .5rem}
+h4{font-size:1rem;margin:1.5rem 0 .4rem}
+h2.passo{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.selo{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--marca);background:var(--marca-fundo);padding:.15rem .55rem;border-radius:999px;white-space:nowrap}
+.ancora{margin-left:.4rem;color:var(--suave);text-decoration:none;opacity:0;font-weight:400}
+h2:hover .ancora,h3:hover .ancora,h4:hover .ancora,.ancora:focus{opacity:1}
+p,li{max-width:46rem}
+a{color:var(--marca)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em;background:var(--marca-fundo);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.codigo{margin:1rem 0 1.25rem;border-radius:8px;overflow:hidden;background:var(--codigo-fundo);box-shadow:var(--sombra)}
+.codigo-topo{display:flex;justify-content:space-between;align-items:center;background:var(--codigo-topo);color:#aab2bb;font-size:.75rem;padding:.35rem .75rem;letter-spacing:.04em;text-transform:uppercase}
+.copiar{font:inherit;text-transform:none;letter-spacing:0;font-size:.8rem;background:transparent;color:#d9dee3;border:1px solid #4a525b;border-radius:5px;padding:.15rem .6rem;cursor:pointer}
+.copiar:hover,.copiar:focus-visible{background:#3a424b}
+.copiar.ok{border-color:#3f8f5a;color:#a8e0b8}
+pre{margin:0;padding:.9rem 1rem;overflow:auto;color:var(--codigo-texto);line-height:1.5;tab-size:8}
+pre code{background:none;padding:0;font-size:.84rem;color:inherit;overflow-wrap:normal;white-space:pre}
+.tabela{overflow-x:auto;margin:1rem 0 1.25rem;border:1px solid var(--linha);border-radius:8px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:600;background:var(--marca-fundo)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem}
+@media (max-width:60rem){.layout{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linha);padding:1.25rem}}
+@media print{nav.toc,.copiar,.ancora{display:none}.layout{display:block}body{background:#fff;color:#000;font-size:11pt}
+main{padding:0}.codigo{break-inside:avoid;border:1px solid #999;background:#f6f6f6}.codigo-topo{background:#eee;color:#333}
+pre{color:#000;white-space:pre-wrap}pre code{white-space:pre-wrap}h2{break-after:avoid}a{color:#000}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Sumário">
+<h2>Sumário</h2>
+<ul><li class="n2"><a href="#resumo">Resumo</a></li><li class="n2"><a href="#visão-geral-dos-passos">Visão geral dos passos</a></li><li class="n2"><a href="#por-que-o-upgrade-falha">Por que o upgrade falha</a></li><li class="n2"><a href="#antes-de-começar">Antes de começar</a></li><li class="n3"><a href="#requisitos-do-servidor">Requisitos do servidor</a></li><li class="n3"><a href="#variáveis-usadas-nos-comandos">Variáveis usadas nos comandos</a></li><li class="n2"><a href="#passo-0-backup-antes-de-começar"><span class="toc-num">0</span>Backup antes de começar</a></li><li class="n3"><a href="#01-fechar-o-site-e-parar-as-tarefas-agendadas">0.1 Fechar o site e parar as tarefas agendadas</a></li><li class="n3"><a href="#02-conferir-o-espaço-disponível">0.2 Conferir o espaço disponível</a></li><li class="n3"><a href="#03-criar-o-ponto-de-restauração">0.3 Criar o ponto de restauração</a></li><li class="n3"><a href="#04-guardar-a-auditoria-do-banco">0.4 Guardar a auditoria do banco</a></li><li class="n2"><a href="#passo-1-conferir-a-versão-o-histórico-e-as-pendências"><span class="toc-num">1</span>Conferir a versão, o histórico e as pendências</a></li><li class="n2"><a href="#passo-2-resolver-e-mails-e-usernames-repetidos"><span class="toc-num">2</span>Resolver e-mails e usernames repetidos</a></li><li class="n2"><a href="#passo-3-preservar-os-anexos-das-notas-sem-discussão"><span class="toc-num">3</span>Preservar os anexos das notas sem discussão</a></li><li class="n2"><a href="#passo-4-tratar-as-notas-sem-autor"><span class="toc-num">4</span>Tratar as notas sem autor</a></li><li class="n2"><a href="#passo-5-transformar-os-índices-em-constraints"><span class="toc-num">5</span>Transformar os índices em constraints</a></li><li class="n3"><a href="#51-pelo-script-recomendado">5.1 Pelo script (recomendado)</a></li><li class="n3"><a href="#52-manualmente-se-o-script-não-puder-ser-usado">5.2 Manualmente, se o script não puder ser usado</a></li><li class="n2"><a href="#passo-6-backup-imediatamente-antes-do-upgrade"><span class="toc-num">6</span>Backup imediatamente antes do upgrade</a></li><li class="n2"><a href="#passo-7-executar-o-upgrade"><span class="toc-num">7</span>Executar o upgrade</a></li><li class="n3"><a href="#71-preparar-o-código-da-versão-alvo">7.1 Preparar o código da versão alvo</a></li><li class="n3"><a href="#72-executar">7.2 Executar</a></li><li class="n2"><a href="#passo-8-validar-e-reabrir"><span class="toc-num">8</span>Validar e reabrir</a></li><li class="n2"><a href="#passo-rollback-restaurar-em-caso-de-falha"><span class="toc-num">Rollback</span>Restaurar em caso de falha</a></li><li class="n3"><a href="#quando-fazer-o-rollback">Quando fazer o rollback</a></li><li class="n3"><a href="#qual-ponto-restaurar">Qual ponto restaurar</a></li><li class="n3"><a href="#r1-preparar">R.1 Preparar</a></li><li class="n3"><a href="#r2-restaurar">R.2 Restaurar</a></li><li class="n3"><a href="#r3-conferir-e-reabrir">R.3 Conferir e reabrir</a></li><li class="n3"><a href="#se-o-problema-aparecer-depois-da-reabertura">Se o problema aparecer depois da reabertura</a></li><li class="n2"><a href="#anexo-a-o-script-ojs-solucaosh">Anexo A: o script ojs-solucao.sh</a></li><li class="n2"><a href="#anexo-b-testes-realizados">Anexo B: testes realizados</a></li><li class="n3"><a href="#ensaios-anteriores-novembro-de-2026-em-cópias-isoladas-do-dump">Ensaios anteriores (novembro de 2026), em cópias isoladas do dump</a></li><li class="n3"><a href="#teste-local-do-roteiro-02122026">Teste local do roteiro (02/12/2026)</a></li><li class="n3"><a href="#limites">Limites</a></li></ul>
+</nav>
+<main>
+<div class="conteudo">
+<header class="capa">
+<h1>Atualização do OJS da Revista da Presidência: plano passo a passo</h1>
+<ul><li><strong>Para:</strong> equipe de infraestrutura</li><li><strong>Situação:</strong> banco do OJS <strong>3.3.0.23</strong> em PostgreSQL; versão alvo <strong>OJS 3.5</strong> (os ensaios usaram a 3.5.0-5)</li><li><strong>Atualizado em:</strong> 02/12/2026</li></ul>
+</header>
+<p>Este documento explica por que o upgrade falha e traz o roteiro completo: backup, correções, upgrade, validação e rollback. Recomenda-se executar todo o roteiro primeiro em <strong>homologação</strong> e, em produção, repetir apenas o que foi validado, em uma janela de manutenção.</p>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo<a class="ancora" href="#resumo" aria-label="Link para esta seção">#</a></h2>
+<ul><li>O upgrade para a 3.4 ou para a 3.5 para com o erro <code>constraint &quot;users_username&quot; of relation &quot;users&quot; does not exist</code>.</li><li><strong>Causa:</strong> o banco vem de versões antigas do OJS e chegou à 3.3 em 2024 sem que duas regras da tabela <code>users</code> fossem convertidas. O OJS 3.4 e o 3.5 esperam essas regras em outro formato.</li><li><strong>Correção:</strong> antes do upgrade, transformar os dois índices em constraints (Passo 5). A correção foi testada em uma cópia do banco.</li><li><strong>Cuidados com os dados:</strong> há 4 grupos de e-mails repetidos para resolver. O upgrade apaga 129 notas sem discussão e os registros de 12 anexos. Também apaga 4.073 notas sem autor, se nada for feito.</li><li><strong>Recomendação:</strong> fazer o upgrade direto da 3.3.0.23 para a 3.5, a partir do backup do Passo 0 e com o rollback preparado antes do upgrade.</li></ul>
+</section>
+<section aria-labelledby="visão-geral-dos-passos">
+<h2 id="visão-geral-dos-passos">Visão geral dos passos<a class="ancora" href="#visão-geral-dos-passos" aria-label="Link para esta seção">#</a></h2>
+<div class="tabela"><table><thead><tr><th>Passo</th><th>O que fazer</th><th>Altera o banco?</th></tr></thead><tbody><tr><td><a href="#passo-0-backup-antes-de-começar">0</a></td><td>Backup antes de começar</td><td>Não</td></tr><tr><td><a href="#passo-1-conferir-a-versão-o-histórico-e-as-pendências">1</a></td><td>Conferir a versão, o histórico e as pendências</td><td>Não</td></tr><tr><td><a href="#passo-2-resolver-e-mails-e-usernames-repetidos">2</a></td><td>Resolver e-mails e usernames repetidos</td><td>Sim, pelo OJS</td></tr><tr><td><a href="#passo-3-preservar-os-anexos-das-notas-sem-discussão">3</a></td><td>Preservar os anexos das notas sem discussão</td><td>Não</td></tr><tr><td><a href="#passo-4-tratar-as-notas-sem-autor">4</a></td><td>Tratar as notas sem autor</td><td>Só na opção A</td></tr><tr><td><a href="#passo-5-transformar-os-índices-em-constraints">5</a></td><td>Transformar os índices em constraints</td><td>Sim</td></tr><tr><td><a href="#passo-6-backup-imediatamente-antes-do-upgrade">6</a></td><td>Backup imediatamente antes do upgrade</td><td>Não</td></tr><tr><td><a href="#passo-7-executar-o-upgrade">7</a></td><td>Executar o upgrade</td><td>Sim</td></tr><tr><td><a href="#passo-8-validar-e-reabrir">8</a></td><td>Validar e reabrir</td><td>Não</td></tr><tr><td><a href="#passo-rollback-restaurar-em-caso-de-falha">Rollback</a></td><td>Restaurar em caso de falha</td><td>Sim</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="por-que-o-upgrade-falha">
+<h2 id="por-que-o-upgrade-falha">Por que o upgrade falha<a class="ancora" href="#por-que-o-upgrade-falha" aria-label="Link para esta seção">#</a></h2>
+<p>O banco da revista existe desde 2014 e já passou por várias versões do OJS. A tabela <code>versions</code> guarda esse histórico:</p>
+<div class="tabela"><table><thead><tr><th>Versão do OJS</th><th>Data</th></tr></thead><tbody><tr><td>2.4.4.1 (primeiro registro)</td><td>10/07/2014</td></tr><tr><td>2.4.8.0</td><td>09/03/2016</td></tr><tr><td>3.0.2.0, 3.1.2.4 e 3.2.1.4</td><td>16/06/2021, uma após a outra</td></tr><tr><td>3.3.0.15</td><td>15/04/2024</td></tr><tr><td>3.3.0.23</td><td>06/10/2026</td></tr></tbody></table></div>
+<p>A tabela <code>users</code> tem duas regras que impedem dois cadastros com o mesmo username ou o mesmo e-mail. No PostgreSQL, essas regras podem existir como <strong>índice único</strong> ou como <strong>constraint</strong>. As duas formas cumprem o mesmo papel, mas são removidas por comandos diferentes.</p>
+<ol><li>Até a versão 3.2, o OJS criava essas regras como índices, com os nomes <code>users_username</code> e <code>users_email</code>.</li><li>Na versão 3.3, o OJS passou a criá-las como constraints, mas só em instalações novas. O upgrade da 3.2 para a 3.3, feito em 2024, manteve os índices antigos.</li><li>No upgrade para a 3.4 ou para a 3.5, o OJS escolhe a migration pela versão gravada no banco. Como o banco está na 3.3, ele usa a <code>I7249_UpdateUsersUniqueIndex</code>, que executa <code>DROP CONSTRAINT</code>.</li><li>No banco da revista existem índices, e não constraints. O comando falha e o upgrade para.</li></ol>
+<p>O OJS também tem a <code>I7249_UpdateUsersUniqueIndex_v3_1</code>, que usa <code>DROP INDEX</code> e funcionaria aqui. Ela só é usada quando o banco ainda está na 3.1 ou na 3.2. Esse código é igual na 3.4.0-12, na 3.5.0-5 e na versão em desenvolvimento, ou seja, o problema não foi corrigido pelo PKP.</p>
+<p>O Passo 5 transforma os dois índices em constraints. Com isso, o banco fica igual ao de uma instalação nova da 3.3, e a migration funciona.</p>
+<p><strong>Passar pela 3.4 antes de ir para a 3.5 não evita o erro.</strong> As duas versões executam a mesma migration. O OJS aceita o upgrade direto da 3.3 para a 3.5.</p>
+<p><strong>As 4.073 notas sem autor não vêm da 3.3.</strong> Elas foram criadas em 16/06/2021, na conversão da versão 2.4 para a 3.0. O OJS transformou etapas antigas de edição e revisão de provas em discussões, e gravou notas só com título ("Copyediting" ou "Proofreading"), sem autor e sem texto. As 129 notas sem discussão surgiram aos poucos, de 2021 a 2026, durante o uso normal do sistema.</p>
+<p>Código consultado: <a href="https://github.com/pkp/pkp-lib/blob/3_5_0-5/classes/migration/upgrade/v3_4_0/I7249_UpdateUsersUniqueIndex.php" rel="noopener">migration para bancos 3.3</a>, <a href="https://github.com/pkp/pkp-lib/blob/3_5_0-5/classes/migration/upgrade/v3_4_0/I7249_UpdateUsersUniqueIndex_v3_1.php" rel="noopener">migration para bancos 3.1 e 3.2</a>, <a href="https://github.com/pkp/ojs/blob/3_5_0-5/dbscripts/xml/upgrade.xml" rel="noopener">regras de escolha no OJS 3.5</a> e <a href="https://github.com/pkp/ojs/blob/ojs-3_0_2-0/classes/install/Upgrade.inc.php" rel="noopener">conversão de 2021 que criou as notas</a>.</p>
+</section>
+<section aria-labelledby="antes-de-começar">
+<h2 id="antes-de-começar">Antes de começar<a class="ancora" href="#antes-de-começar" aria-label="Link para esta seção">#</a></h2>
+<h3 id="requisitos-do-servidor">Requisitos do servidor<a class="ancora" href="#requisitos-do-servidor" aria-label="Link para esta seção">#</a></h3>
+<ul><li><strong>PHP 8.2 ou mais novo</strong> para o OJS 3.5. Se a versão do PHP mudar, a versão anterior precisa continuar instalada, porque o OJS 3.3.0.23 volta a usá-la em um rollback. <code>php -v</code> e <code>php -m</code> mostram a versão e os módulos atuais.</li><li><strong>Acesso de saída à internet</strong> durante o upgrade. Nos ensaios, o upgrade para a 3.5.0-5 parou porque o ambiente isolado não conseguia baixar dados do ROR no Zenodo.</li><li><code>pg_dump</code>, <code>pg_restore</code> e <code>psql</code> com a mesma versão principal do servidor PostgreSQL, ou mais nova.</li><li>Uma role do PostgreSQL que possa criar e renomear bancos (por exemplo, <code>postgres</code>).</li><li>Execução como <code>root</code>, ou como um usuário que leia todos os arquivos, para preservar donos e permissões.</li><li>Espaço livre para os backups e para guardar, depois de um rollback, a cópia com falha ao lado da restaurada. O Passo 0 mostra como medir.</li><li>Para usar o script <code>ojs-solucao.sh</code>: <code>python3</code> e <code>psql</code>, em uma máquina com acesso ao banco.</li></ul>
+<h3 id="variáveis-usadas-nos-comandos">Variáveis usadas nos comandos<a class="ancora" href="#variáveis-usadas-nos-comandos" aria-label="Link para esta seção">#</a></h3>
+<p>Os blocos de comandos deste documento usam as variáveis abaixo. Ajuste os valores ao servidor e cole este bloco <strong>em cada terminal novo</strong>:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">OJS_DIR=/caminho/da/instalacao/ojs        # instalação em uso (3.3.0.23)
+FILES_DIR=/caminho/do/files_dir           # valor de files_dir no config.inc.php
+DB_HOST=localhost                         # [database] host do config.inc.php
+DB_PORT=5432
+DB_NAME=nome_do_banco                     # [database] name do config.inc.php
+DB_ADMIN=postgres                         # role que pode criar e renomear bancos
+BACKUP_BASE=/caminho/seguro/ojs-backups   # fora de OJS_DIR e de FILES_DIR</code></pre></div>
+<p>Para a senha do banco, recomenda-se um arquivo <code>~/.pgpass</code> com permissão <code>600</code>, que dispensa digitá-la em cada comando. Senhas escritas na linha de comando ficam no histórico do shell.</p>
+<p>O script <code>ojs-solucao.sh</code> lê os dados de conexão de um arquivo <code>.env</code>. Neste documento, ele aparece como <code>/caminho/seguro/ojs.env</code>. Crie-o com o conteúdo abaixo e aplique a permissão <code>600</code> (<code>chmod 600 /caminho/seguro/ojs.env</code>). Recomenda-se criá-lo em um editor de texto, e não com <code>echo</code>, para que a senha não fique no histórico do shell. O usuário é o mesmo do <code>[database]</code> do <code>config.inc.php</code>, dono das tabelas do OJS:</p>
+<div class="codigo"><div class="codigo-topo"><span>Conteúdo do arquivo</span><button type="button" class="copiar" aria-label="Copiar o bloco de Conteúdo do arquivo">Copiar</button></div><pre><code class="lang-text">DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=nome_do_banco
+DB_USER=usuario_do_ojs
+DB_PASSWORD=senha_do_banco
+# Opcional: prefer, require ou outro modo SSL aceito pelo libpq
+# DB_SSLMODE=prefer</code></pre></div>
+<p>O arquivo é lido como dados: nada nele é executado. Valores com espaço ou <code>#</code> vão entre aspas. Para ver todas as opções do script:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">./ojs-solucao.sh --help</code></pre></div>
+</section>
+<section aria-labelledby="passo-0-backup-antes-de-começar">
+<h2 id="passo-0-backup-antes-de-começar" class="passo"><span class="selo">Passo 0</span> Backup antes de começar<a class="ancora" href="#passo-0-backup-antes-de-começar" aria-label="Link para esta seção">#</a></h2>
+<p><strong>Objetivo:</strong> ter um ponto de restauração completo antes de qualquer alteração, inclusive dos merges de contas. O ponto inclui o banco, os arquivos privados e a instalação (código, <code>config.inc.php</code>, plugins e arquivos públicos).</p>
+<h3 id="01-fechar-o-site-e-parar-as-tarefas-agendadas">0.1 Fechar o site e parar as tarefas agendadas<a class="ancora" href="#01-fechar-o-site-e-parar-as-tarefas-agendadas" aria-label="Link para esta seção">#</a></h3>
+<p>Bloqueie o acesso público no servidor web e suspenda as tarefas agendadas do OJS no cron (<code>tools/runScheduledTasks.php</code>). Durante o backup, nada deve gravar no banco nem nos arquivos.</p>
+<p>Se a interface do OJS precisar ser usada com o site fechado (por exemplo, no Passo 4), o acesso pode ser liberado no servidor web apenas para os endereços IP autorizados.</p>
+<h3 id="02-conferir-o-espaço-disponível">0.2 Conferir o espaço disponível<a class="ancora" href="#02-conferir-o-espaço-disponível" aria-label="Link para esta seção">#</a></h3>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">du -sh &quot;$FILES_DIR&quot; &quot;$OJS_DIR&quot;
+psql -X -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -Atc \
+  &quot;SELECT pg_size_pretty(pg_database_size(current_database()))&quot;
+mkdir -p &quot;$BACKUP_BASE&quot; &amp;&amp; df -h &quot;$BACKUP_BASE&quot;</code></pre></div>
+<p>O espaço livre em <code>BACKUP_BASE</code> precisa comportar dois pontos de restauração (Passos 0 e 6). Os arquivos compactados costumam ser menores que os originais, mas arquivos <code>.pdf</code> e <code>.docx</code> quase não diminuem.</p>
+<h3 id="03-criar-o-ponto-de-restauração">0.3 Criar o ponto de restauração<a class="ancora" href="#03-criar-o-ponto-de-restauração" aria-label="Link para esta seção">#</a></h3>
+<p>O bloco abaixo para no primeiro erro e só mostra a mensagem final se tudo der certo:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">ROTULO=passo0                      # no Passo 6, use ROTULO=antes-upgrade
+PONTO=&quot;$BACKUP_BASE/ponto-$(date +%Y%m%d-%H%M)-$ROTULO&quot;
+(
+  set -euo pipefail
+  umask 077
+  mkdir &quot;$PONTO&quot;
+  pg_dump -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -Fc -f &quot;$PONTO/banco.dump&quot;
+  pg_restore --list &quot;$PONTO/banco.dump&quot; &gt; /dev/null
+  tar -czpf &quot;$PONTO/files_dir.tar.gz&quot; -C &quot;$(dirname &quot;$FILES_DIR&quot;)&quot; &quot;$(basename &quot;$FILES_DIR&quot;)&quot;
+  tar -czpf &quot;$PONTO/instalacao.tar.gz&quot; -C &quot;$(dirname &quot;$OJS_DIR&quot;)&quot; &quot;$(basename &quot;$OJS_DIR&quot;)&quot;
+  psql -X -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -At -c \
+    &quot;SELECT major||&#x27;.&#x27;||minor||&#x27;.&#x27;||revision||&#x27;.&#x27;||build FROM versions
+     WHERE product_type = &#x27;core&#x27; AND product = &#x27;ojs2&#x27; AND current = 1&quot; &gt; &quot;$PONTO/versao.txt&quot;
+  (cd &quot;$PONTO&quot; &amp;&amp; sha256sum banco.dump files_dir.tar.gz instalacao.tar.gz &gt; sha256.txt)
+  echo &quot;OK: ponto de restauração criado em $PONTO&quot;
+)
+ls -lh &quot;$PONTO&quot;
+cat &quot;$PONTO/versao.txt&quot;</code></pre></div>
+<p>Se <code>public_files_dir</code> no <code>config.inc.php</code> apontar para fora de <code>OJS_DIR</code>, inclua também esse diretório, com outra linha <code>tar</code> e o nome do arquivo na linha do <code>sha256sum</code>.</p>
+<h3 id="04-guardar-a-auditoria-do-banco">0.4 Guardar a auditoria do banco<a class="ancora" href="#04-guardar-a-auditoria-do-banco" aria-label="Link para esta seção">#</a></h3>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">./ojs-solucao.sh /caminho/seguro/ojs.env --relatorio &quot;$PONTO/auditoria.txt&quot;</code></pre></div>
+<p>A auditoria só lê o banco. É normal o script terminar com código <code>2</code> e a mensagem "Existem pendências", porque os Passos 2 a 5 ainda não foram feitos.</p>
+<h3 id="resultado-esperado">Resultado esperado<a class="ancora" href="#resultado-esperado" aria-label="Link para esta seção">#</a></h3>
+<ul><li><code>ponto-AAAAMMDD-HHMM-passo0/</code> com <code>banco.dump</code>, <code>files_dir.tar.gz</code>, <code>instalacao.tar.gz</code>, <code>versao.txt</code>, <code>sha256.txt</code> e <code>auditoria.txt</code>.</li><li><code>versao.txt</code> mostra <code>3.3.0.23</code>.</li><li>O nome do diretório guarda a data e o horário do ponto. O tempo de execução em homologação serve de referência para produção.</li></ul>
+</section>
+<section aria-labelledby="passo-1-conferir-a-versão-o-histórico-e-as-pendências">
+<h2 id="passo-1-conferir-a-versão-o-histórico-e-as-pendências" class="passo"><span class="selo">Passo 1</span> Conferir a versão, o histórico e as pendências<a class="ancora" href="#passo-1-conferir-a-versão-o-histórico-e-as-pendências" aria-label="Link para esta seção">#</a></h2>
+<p>Consulte o histórico de versões do banco. A consulta só lê dados:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT major, minor, revision, build, date_installed, current
+FROM public.versions
+WHERE product_type = &#x27;core&#x27; AND product = &#x27;ojs2&#x27;
+ORDER BY date_installed;</code></pre></div>
+<p>A versão atual (<code>current = 1</code>) deve ser <code>3.3.0.23</code>. Se aparecerem versões anteriores à 3.3, como na tabela da seção <a href="#por-que-o-upgrade-falha">Por que o upgrade falha</a>, o Passo 5 é necessário. O relatório do Passo 0 informa o estado dos índices.</p>
+<p><strong>Se já houve uma tentativa de upgrade com falha neste banco, não continue.</strong> Restaure um backup anterior à tentativa. Migrations podem ter alterado o banco e os arquivos, mesmo que a versão gravada continue <code>3.3.0.23</code>. Se esse backup for anterior a merges de contas já feitos, será preciso refazê-los.</p>
+<p>Compare o <code>auditoria.txt</code> com os valores encontrados no dump analisado, que tem registros até 05/10/2026:</p>
+<div class="tabela"><table><thead><tr><th>Verificação</th><th class=num>No dump analisado</th></tr></thead><tbody><tr><td>Versão atual</td><td class=num>3.3.0.23</td></tr><tr><td>Grupos de e-mails iguais, sem diferenciar maiúsculas e minúsculas</td><td class=num>4 grupos, 8 contas</td></tr><tr><td>Grupos de usernames iguais</td><td class=num>0</td></tr><tr><td>Notas com <code>user_id = 0</code></td><td class=num>4.073</td></tr><tr><td>Registros de anexos ligados a essas notas</td><td class=num>58</td></tr><tr><td>Notas sem discussão</td><td class=num>129</td></tr><tr><td>Registros de anexos ligados a essas notas</td><td class=num>12</td></tr><tr><td><code>users_username</code> e <code>users_email</code></td><td class=num>índices únicos, sem constraint</td></tr></tbody></table></div>
+<p>A base atual pode ter números diferentes. O <code>auditoria.txt</code> do Passo 0 guarda os valores de referência para as comparações seguintes.</p>
+</section>
+<section aria-labelledby="passo-2-resolver-e-mails-e-usernames-repetidos">
+<h2 id="passo-2-resolver-e-mails-e-usernames-repetidos" class="passo"><span class="selo">Passo 2</span> Resolver e-mails e usernames repetidos<a class="ancora" href="#passo-2-resolver-e-mails-e-usernames-repetidos" aria-label="Link para esta seção">#</a></h2>
+<p>O upgrade cria índices que não diferenciam maiúsculas e minúsculas. Por isso, <code>Fulano@x.br</code> e <code>fulano@x.br</code> passam a contar como o mesmo e-mail e não podem existir em duas contas. Liste os grupos repetidos, sem mostrar os endereços:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT &#x27;email&#x27; AS campo, array_agg(user_id ORDER BY user_id) AS usuarios
+FROM public.users
+GROUP BY lower(email)
+HAVING count(*) &gt; 1
+UNION ALL
+SELECT &#x27;username&#x27;, array_agg(user_id ORDER BY user_id)
+FROM public.users
+GROUP BY lower(username)
+HAVING count(*) &gt; 1;</code></pre></div>
+<p>No dump analisado, os grupos de e-mail são os IDs 1272 e 2399; 2694 e 2743; 3064 e 3553; 4752 e 5272.</p>
+<p>Cada grupo é resolvido de uma de duas formas:</p>
+<ul><li><strong>contas da mesma pessoa:</strong> mesclar as contas com a ferramenta de linha de comando do OJS 3.3. A primeira conta informada é mantida e recebe submissões, papéis e histórico; as demais são removidas;</li><li><strong>contas de pessoas diferentes:</strong> trocar o e-mail de uma delas.</li></ul>
+<p>Execute a partir de <code>OJS_DIR</code>, com o usuário do servidor web, para que os arquivos criados tenham o dono correto. Os IDs abaixo são exemplos:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">cd &quot;$OJS_DIR&quot;
+sudo -u www-data php tools/mergeUsers.php id=1272 id=2399   # mantém 1272 e remove 2399</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">-- Troca de e-mail de uma conta, quando as contas são de pessoas diferentes
+UPDATE public.users SET email = &#x27;novo.endereco@dominio&#x27; WHERE user_id = 2743;</code></pre></div>
+<p>Troque <code>www-data</code> pelo usuário do servidor web, se for outro. Repita a consulta de duplicidades até que ela não retorne nenhuma linha. Os mesmos comandos, guardados em um arquivo, servem para repetir as correções em produção ou depois de um rollback para o Passo 0.</p>
+</section>
+<section aria-labelledby="passo-3-preservar-os-anexos-das-notas-sem-discussão">
+<h2 id="passo-3-preservar-os-anexos-das-notas-sem-discussão" class="passo"><span class="selo">Passo 3</span> Preservar os anexos das notas sem discussão<a class="ancora" href="#passo-3-preservar-os-anexos-das-notas-sem-discussão" aria-label="Link para esta seção">#</a></h2>
+<p>O upgrade apaga as 129 notas sem discussão e os registros dos 12 anexos ligados a elas. Os arquivos também podem ser apagados do disco, quando não têm outra referência. Em 19/11/2026, uma conferência no site confirmou que essas discussões não existem e que os anexos não aparecem na interface.</p>
+<p>Copie os 12 arquivos <strong>antes do upgrade</strong>, no servidor que guarda os arquivos privados do OJS. Os mais sensíveis são os das submissões 3409 (arquivo da avaliadora, provavelmente sem outra cópia no OJS), 3154 e 3453 (revisões enviadas pelos autores).</p>
+<p>Os comandos abaixo só leem o <code>FILES_DIR</code> e gravam em um diretório protegido. As linhas do manifesto são separadas por TAB: copie o bloco sem alterar os espaços.</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">DESTINO=&quot;$BACKUP_BASE/anexos-notas-sem-discussao-$(date +%Y%m%d)&quot;
+(
+  set -euo pipefail
+  umask 077
+  mkdir -p &quot;$DESTINO/legivel&quot;
+  cd &quot;$FILES_DIR&quot;
+
+  # caminho &lt;TAB&gt; submissão &lt;TAB&gt; nota &lt;TAB&gt; submission_file_id &lt;TAB&gt; nome original
+  cat &gt; &quot;$DESTINO/manifesto.tsv&quot; &lt;&lt;&#x27;EOF&#x27;
+journals/1/articles/3409/6a629bb324777.docx	3409	6559	8828	rjp-designação-de-avaliação-3409-Texto+do+artigo-8714 (2).docx
+journals/1/articles/3154/669fd44eb1c0b.docx	3154	6160	7403	20240723 para revista da presidencia - revisado.docx
+journals/1/articles/3154/669fd51310303.docx	3154	6163	7404	20240723 para revista da presidencia - revisado.docx
+journals/1/articles/3453/6a90798b8dbda.docx	3453	6587	9044	Ritos_de_passagem_Xavante_e_o_ECA_REVISADO (2).docx
+journals/1/articles/3453/6a907a860e34e.docx	3453	6588	9045	Ritos_de_passagem_Xavante_e_o_ECA_REVISADO (2).docx
+journals/1/articles/3259/67d339c6a71db.docx	3259	6274	7752	Artigo.docx
+journals/1/articles/3350/6a6a4b44499d0.docx	3350	6564	8865	CAPO ARTIGO FINAL AJUSTADO RJP - para autores.docx
+journals/1/articles/3350/6a6a4b793177d.doc	3350	6564	8866	AUTORIZAÇÃO DE PUBLICAÇÃO - Margareth.doc
+journals/1/articles/3350/6a6a4b8597dac.doc	3350	6564	8867	AUTORIZAÇÃO DE PUBLICAÇÃO - Rodrigo.doc
+journals/1/articles/3588/6a9f2f89b61b2.docx	3588	6603	9086	RJP-governancaIA_anonimo.docx
+journals/1/articles/3588/6a9f3016eaa57.docx	3588	6604	9087	RJP-governancaIA_anonimo.docx
+journals/1/articles/3544/6ab56a9aae3b5.docx	3544	6624	9108	Os+dois+corpos+do+influenciador+digital+-+OJS v2.docx
+EOF
+
+  # 1) Verifica cada arquivo e cria uma cópia com o nome original
+  : &gt; &quot;$DESTINO/existentes.txt&quot;
+  while IFS=$&#x27;\t&#x27; read -r caminho sub nota sfid nome; do
+    if [ -f &quot;$caminho&quot; ]; then
+      echo &quot;OK      $caminho&quot;
+      printf &#x27;%s\n&#x27; &quot;$caminho&quot; &gt;&gt; &quot;$DESTINO/existentes.txt&quot;
+      cp -p &quot;$caminho&quot; &quot;$DESTINO/legivel/${sub}_nota${nota}_arquivo${sfid}_${nome}&quot;
+    else
+      echo &quot;AUSENTE $caminho&quot;
+    fi
+  done &lt; &quot;$DESTINO/manifesto.tsv&quot; | tee &quot;$DESTINO/verificacao.txt&quot;
+
+  # 2) Empacota os originais com os caminhos internos do OJS
+  tar -czf &quot;$DESTINO/anexos-originais.tar.gz&quot; -T &quot;$DESTINO/existentes.txt&quot;
+
+  # 3) Registra os hashes e lista o pacote
+  while IFS= read -r c; do sha256sum &quot;$c&quot;; done &lt; &quot;$DESTINO/existentes.txt&quot; &gt; &quot;$DESTINO/sha256.txt&quot;
+  tar -tzf &quot;$DESTINO/anexos-originais.tar.gz&quot;
+  echo &quot;OK: $(grep -c . &quot;$DESTINO/existentes.txt&quot;) arquivo(s) copiado(s) para $DESTINO&quot;
+)</code></pre></div>
+<h3 id="resultado-esperado-1">Resultado esperado<a class="ancora" href="#resultado-esperado-1" aria-label="Link para esta seção">#</a></h3>
+<ul><li><code>verificacao.txt</code> mostra <code>OK</code> ou <code>AUSENTE</code> para cada arquivo.</li><li><code>anexos-originais.tar.gz</code> e <code>sha256.txt</code> guardam os originais. Se for preciso devolvê-los ao OJS, use <code>tar -xzf &quot;$DESTINO/anexos-originais.tar.gz&quot; -C &quot;$FILES_DIR&quot;</code> e confira com <code>(cd &quot;$FILES_DIR&quot; &amp;&amp; sha256sum -c &quot;$DESTINO/sha256.txt&quot;)</code>.</li><li><code>legivel/</code> tem cópias com o nome original, com a submissão, a nota e o ID do arquivo no início do nome. O arquivo da submissão 3409 foi enviado por uma avaliadora e pode identificar a avaliação; por isso, recomenda-se restringir o acesso a ele.</li></ul>
+<p>Isso preserva os arquivos, mas não recria as notas nem as discussões. Para um arquivo voltar ao fluxo editorial, ele precisa ser enviado de novo pela interface, depois do upgrade.</p>
+</section>
+<section aria-labelledby="passo-4-tratar-as-notas-sem-autor">
+<h2 id="passo-4-tratar-as-notas-sem-autor" class="passo"><span class="selo">Passo 4</span> Tratar as notas sem autor<a class="ancora" href="#passo-4-tratar-as-notas-sem-autor" aria-label="Link para esta seção">#</a></h2>
+<p>As 4.073 notas com <code>user_id = 0</code> têm título e não têm texto. Estão ligadas a 58 registros de anexos. Sem tratamento, a verificação inicial do upgrade (<code>PreflightCheckMigration</code>) <strong>apaga essas notas</strong>, e os 58 registros de anexos passam a apontar para notas que não existem.</p>
+<p>Há duas opções:</p>
+<ul><li><strong>A. Manter as notas.</strong> Elas passam a ter como autor uma conta técnica desativada, que indica origem não identificada. A autoria registrada muda, mas o autor original continua desconhecido. Essa opção foi testada com o upgrade para a 3.4.0-12, que terminou e manteve as notas e os 58 vínculos.</li><li><strong>B. Deixar o upgrade remover as notas.</strong> Nenhum comando é necessário neste passo.</li></ul>
+<p>Para a opção A, crie a conta na interface do OJS 3.3 (por exemplo, <code>origem_nao_identificada</code>) e desative-a. Confira:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT user_id, username, disabled
+FROM public.users
+WHERE username = &#x27;origem_nao_identificada&#x27;;
+
+SELECT count(*) AS usuarios_com_id_zero
+FROM public.users
+WHERE user_id = 0;</code></pre></div>
+<p>A primeira consulta deve mostrar uma conta com <code>disabled = 1</code>. A segunda deve retornar <code>0</code>. A atribuição é feita junto com o Passo 5, pelo script, com a opção <code>--atribuir-notas</code>.</p>
+</section>
+<section aria-labelledby="passo-5-transformar-os-índices-em-constraints">
+<h2 id="passo-5-transformar-os-índices-em-constraints" class="passo"><span class="selo">Passo 5</span> Transformar os índices em constraints<a class="ancora" href="#passo-5-transformar-os-índices-em-constraints" aria-label="Link para esta seção">#</a></h2>
+<p>Faça este passo só depois do Passo 2: o script recusa qualquer alteração enquanto houver e-mails ou usernames repetidos.</p>
+<h3 id="51-pelo-script-recomendado">5.1 Pelo script (recomendado)<a class="ancora" href="#51-pelo-script-recomendado" aria-label="Link para esta seção">#</a></h3>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash"># Opção B do Passo 4:
+./ojs-solucao.sh /caminho/seguro/ojs.env --aplicar
+
+# Opção A do Passo 4:
+./ojs-solucao.sh /caminho/seguro/ojs.env --aplicar --atribuir-notas origem_nao_identificada</code></pre></div>
+<p>O script confere a versão do banco, as duplicidades e o formato dos índices, e aplica tudo em uma única transação. Se algo não estiver como esperado, nada é alterado. Ele pode ser executado de novo sem efeito colateral: se as constraints já existirem, apenas informa isso.</p>
+<h3 id="52-manualmente-se-o-script-não-puder-ser-usado">5.2 Manualmente, se o script não puder ser usado<a class="ancora" href="#52-manualmente-se-o-script-não-puder-ser-usado" aria-label="Link para esta seção">#</a></h3>
+<p>Confira que os dois índices não são usados por chaves estrangeiras. A consulta deve retornar zero linhas:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT c.conname, c.conrelid::regclass AS tabela
+FROM pg_constraint c
+WHERE c.contype = &#x27;f&#x27;
+  AND c.conindid IN (
+      to_regclass(&#x27;public.users_username&#x27;),
+      to_regclass(&#x27;public.users_email&#x27;)
+  );</code></pre></div>
+<p>Depois, aplique:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">BEGIN;
+ALTER TABLE public.users ADD CONSTRAINT users_username UNIQUE USING INDEX users_username;
+ALTER TABLE public.users ADD CONSTRAINT users_email UNIQUE USING INDEX users_email;
+COMMIT;</code></pre></div>
+<p>Se a opção A do Passo 4 foi escolhida e o script não for usado, faça a atribuição das notas em uma transação e confira se a quantidade de linhas alteradas bate com o valor da auditoria (4.073 no dump analisado) antes do <code>COMMIT</code>:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">BEGIN;
+UPDATE public.notes n
+SET user_id = u.user_id
+FROM public.users u
+WHERE u.username = &#x27;origem_nao_identificada&#x27;
+  AND u.disabled = 1
+  AND n.user_id = 0
+  AND n.assoc_type = 1048586
+  AND EXISTS (SELECT 1 FROM public.queries q WHERE q.query_id = n.assoc_id);
+-- Se a quantidade estiver correta: COMMIT;  Se não: ROLLBACK;</code></pre></div>
+<h3 id="resultado-esperado-2">Resultado esperado<a class="ancora" href="#resultado-esperado-2" aria-label="Link para esta seção">#</a></h3>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT conname, pg_get_constraintdef(oid)
+FROM pg_constraint
+WHERE conrelid = &#x27;public.users&#x27;::regclass
+  AND conname IN (&#x27;users_username&#x27;, &#x27;users_email&#x27;)
+ORDER BY conname;</code></pre></div>
+<p>A consulta deve mostrar <code>users_email UNIQUE (email)</code> e <code>users_username UNIQUE (username)</code>. Uma nova auditoria (<code>./ojs-solucao.sh /caminho/seguro/ojs.env</code>) não deve mais listar a pendência dos índices nem das duplicidades.</p>
+</section>
+<section aria-labelledby="passo-6-backup-imediatamente-antes-do-upgrade">
+<h2 id="passo-6-backup-imediatamente-antes-do-upgrade" class="passo"><span class="selo">Passo 6</span> Backup imediatamente antes do upgrade<a class="ancora" href="#passo-6-backup-imediatamente-antes-do-upgrade" aria-label="Link para esta seção">#</a></h2>
+<p>Repita o bloco do <a href="#03-criar-o-ponto-de-restauração">Passo 0.3</a> com <code>ROTULO=antes-upgrade</code> e guarde a auditoria:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">ROTULO=antes-upgrade
+# ... cole aqui o bloco do Passo 0.3 a partir da linha PONTO=...
+./ojs-solucao.sh /caminho/seguro/ojs.env --relatorio &quot;$PONTO/auditoria.txt&quot;</code></pre></div>
+<p>Este ponto guarda o banco já corrigido. Se o upgrade falhar, o rollback volta para cá, e não é preciso refazer os Passos 2 a 5. O ponto do Passo 0 continua guardado, caso seja preciso desfazer também as correções.</p>
+<p>Alterações feitas no OJS depois deste backup não fazem parte do ponto de restauração e se perdem em um rollback. Por isso, recomenda-se não alterar nada no OJS até o fim da validação (Passo 8).</p>
+</section>
+<section aria-labelledby="passo-7-executar-o-upgrade">
+<h2 id="passo-7-executar-o-upgrade" class="passo"><span class="selo">Passo 7</span> Executar o upgrade<a class="ancora" href="#passo-7-executar-o-upgrade" aria-label="Link para esta seção">#</a></h2>
+<h3 id="71-preparar-o-código-da-versão-alvo">7.1 Preparar o código da versão alvo<a class="ancora" href="#71-preparar-o-código-da-versão-alvo" aria-label="Link para esta seção">#</a></h3>
+<ol><li>Baixe o pacote completo da versão alvo e descompacte-o. Recomenda-se um <strong>diretório novo</strong>, por exemplo <code>OJS_NOVO_DIR=/caminho/ojs-3.5</code>, que é o usado nos comandos abaixo. Assim, o código 3.3 fica intacto, e voltar o código é só apontar o servidor web de novo para <code>OJS_DIR</code>.</li><li>Copie o <code>config.inc.php</code> da instalação atual e compare-o com o <code>config.TEMPLATE.inc.php</code> da versão nova. Ajuste as opções novas conforme as notas de versão.</li><li>Copie o diretório <code>public/</code> da instalação atual para o diretório novo, se <code>public_files_dir</code> usar o valor padrão.</li><li>Confira se o <code>config.inc.php</code> aponta para **o banco e o <code>files_dir</code> do ambiente certo** (homologação ou produção).</li><li>Confira a versão do PHP: <code>php -v</code> deve mostrar 8.2 ou mais nova.</li></ol>
+<h3 id="72-executar">7.2 Executar<a class="ancora" href="#72-executar" aria-label="Link para esta seção">#</a></h3>
+<p>Execute a partir do diretório novo. O log é gravado em <code>$PONTO/upgrade.log</code>, junto com o backup do Passo 6 e com permissão restrita (<code>umask 077</code>), porque pode conter informações do banco.</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">cd &quot;$OJS_NOVO_DIR&quot;
+umask 077
+set -o pipefail
+php tools/upgrade.php check
+php tools/upgrade.php upgrade 2&gt;&amp;1 | tee &quot;$PONTO/upgrade.log&quot;</code></pre></div>
+<p><strong>Se o upgrade terminar com erro, não execute de novo sobre o mesmo banco.</strong> Siga para o <a href="#passo-rollback-restaurar-em-caso-de-falha">Passo Rollback</a>. Depois de uma falha, o banco fica em um estado intermediário. A mensagem sobre downgrade não suportado (<code>I7470_FixDeprecatedFileStage</code>) mostra que o OJS não conseguiu desfazer o que já tinha feito.</p>
+</section>
+<section aria-labelledby="passo-8-validar-e-reabrir">
+<h2 id="passo-8-validar-e-reabrir" class="passo"><span class="selo">Passo 8</span> Validar e reabrir<a class="ancora" href="#passo-8-validar-e-reabrir" aria-label="Link para esta seção">#</a></h2>
+<p>Confira a versão e os índices novos:</p>
+<div class="codigo"><div class="codigo-topo"><span>SQL</span><button type="button" class="copiar" aria-label="Copiar o bloco de SQL">Copiar</button></div><pre><code class="lang-sql">SELECT major, minor, revision, build
+FROM public.versions
+WHERE product_type = &#x27;core&#x27; AND product = &#x27;ojs2&#x27; AND current = 1;
+
+SELECT indexname, indexdef
+FROM pg_indexes
+WHERE schemaname = &#x27;public&#x27; AND tablename = &#x27;users&#x27;
+  AND indexname IN (&#x27;users_username&#x27;, &#x27;users_email&#x27;)
+ORDER BY indexname;</code></pre></div>
+<p>A versão deve ser a da versão alvo. Os índices devem usar <code>lower(username)</code> e <code>lower(email)</code>.</p>
+<p>Na interface, confira:</p>
+<ul><li>acesso de administrador, editor e autor;</li><li>edições publicadas e os arquivos dos artigos;</li><li>submissões em andamento, com discussões, títulos e anexos;</li><li>se a opção A do Passo 4 foi escolhida, as notas atribuídas à conta técnica;</li><li>envio de e-mail.</li></ul>
+<p>Se tudo estiver certo: aponte o servidor web para <code>OJS_NOVO_DIR</code>, se ainda não fez isso, reative o cron e o processamento de filas (jobs) conforme a documentação da versão nova e reabra o site. No momento da reabertura, grave o horário. Ele delimita o que seria perdido em um rollback posterior:</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">date &#x27;+%Y-%m-%d %H:%M:%S&#x27; &gt; &quot;$BACKUP_BASE/reabertura.txt&quot;</code></pre></div>
+</section>
+<section aria-labelledby="passo-rollback-restaurar-em-caso-de-falha">
+<h2 id="passo-rollback-restaurar-em-caso-de-falha" class="passo"><span class="selo">Passo Rollback</span> Restaurar em caso de falha<a class="ancora" href="#passo-rollback-restaurar-em-caso-de-falha" aria-label="Link para esta seção">#</a></h2>
+<p>O OJS não volta de versão pelo instalador. O rollback consiste em <strong>restaurar o ponto de restauração</strong>: banco, arquivos privados e instalação.</p>
+<h3 id="quando-fazer-o-rollback">Quando fazer o rollback<a class="ancora" href="#quando-fazer-o-rollback" aria-label="Link para esta seção">#</a></h3>
+<p>O rollback é indicado quando, com o site ainda fechado, acontece qualquer uma destas situações:</p>
+<ul><li>o upgrade termina com erro (uma nova tentativa também começa pela restauração do ponto do Passo 6);</li><li>a versão gravada não é a versão alvo, ou os índices <code>users_username</code> e <code>users_email</code> não usam <code>lower(...)</code>;</li><li>alguma verificação do Passo 8 falha;</li><li>as notas e os vínculos de anexos que deveriam continuar (Passo 4, opção A) sumiram.</li></ul>
+<p>Enquanto o site estiver fechado, o rollback não perde dados.</p>
+<h3 id="qual-ponto-restaurar">Qual ponto restaurar<a class="ancora" href="#qual-ponto-restaurar" aria-label="Link para esta seção">#</a></h3>
+<ul><li>**Ponto do Passo 6 (<code>antes-upgrade</code>):** caso normal. Volta ao banco já corrigido, pronto para uma nova tentativa ou para reabrir o site na 3.3.</li><li>**Ponto do Passo 0 (<code>passo0</code>):** desfaz também as correções dos Passos 2 a 5. Indicado quando as próprias correções causaram problema.</li></ul>
+<h3 id="r1-preparar">R.1 Preparar<a class="ancora" href="#r1-preparar" aria-label="Link para esta seção">#</a></h3>
+<ol><li>Mantenha o site fechado. Suspenda o cron e o processamento de filas da versão nova, se tiver sido configurado.</li><li>Pare o PHP-FPM e o servidor web, para encerrar as conexões com o banco.</li><li>Se a versão do PHP foi trocada, deixe pronta a configuração anterior.</li></ol>
+<h3 id="r2-restaurar">R.2 Restaurar<a class="ancora" href="#r2-restaurar" aria-label="Link para esta seção">#</a></h3>
+<p>Cole o bloco das variáveis (seção <a href="#variáveis-usadas-nos-comandos">Antes de começar</a>) e indique o ponto a restaurar. O banco, o <code>FILES_DIR</code> e o <code>OJS_DIR</code> com falha <strong>não são apagados</strong>: eles são renomeados com o sufixo <code>falhou_...</code>, para diagnóstico.</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">PONTO=/caminho/seguro/ojs-backups/ponto-AAAAMMDD-HHMM-antes-upgrade   # ponto a restaurar
+SUFIXO=falhou_$(date +%Y%m%d_%H%M%S)
+FALHA=&quot;$BACKUP_BASE/estado-$SUFIXO&quot;
+(
+  set -euo pipefail
+  umask 077
+  # 1. Confere a integridade do ponto de restauração
+  (cd &quot;$PONTO&quot; &amp;&amp; sha256sum -c sha256.txt)
+  # 2. Guarda uma cópia do banco com falha
+  mkdir &quot;$FALHA&quot;
+  pg_dump -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -Fc -f &quot;$FALHA/banco.dump&quot;
+  # 3. Renomeia o banco com falha e recria o banco a partir do ponto
+  psql -X -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d postgres -v ON_ERROR_STOP=1 -qAt \
+    -c &quot;SELECT pg_terminate_backend(pid) FROM pg_stat_activity
+        WHERE datname = &#x27;$DB_NAME&#x27; AND pid &lt;&gt; pg_backend_pid();&quot; \
+    -c &quot;ALTER DATABASE \&quot;$DB_NAME\&quot; RENAME TO \&quot;${DB_NAME}_$SUFIXO\&quot;;&quot;
+  pg_restore -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d postgres -C --exit-on-error &quot;$PONTO/banco.dump&quot;
+  # 4. Arquivos privados
+  mv &quot;$FILES_DIR&quot; &quot;${FILES_DIR}.$SUFIXO&quot;
+  tar -xzpf &quot;$PONTO/files_dir.tar.gz&quot; -C &quot;$(dirname &quot;$FILES_DIR&quot;)&quot;
+  # 5. Código, configuração e arquivos públicos
+  mv &quot;$OJS_DIR&quot; &quot;${OJS_DIR}.$SUFIXO&quot;
+  tar -xzpf &quot;$PONTO/instalacao.tar.gz&quot; -C &quot;$(dirname &quot;$OJS_DIR&quot;)&quot;
+  # 6. Confere a versão restaurada
+  psql -X -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -At -c \
+    &quot;SELECT major||&#x27;.&#x27;||minor||&#x27;.&#x27;||revision||&#x27;.&#x27;||build FROM versions
+     WHERE product_type = &#x27;core&#x27; AND product = &#x27;ojs2&#x27; AND current = 1&quot; \
+    | diff - &quot;$PONTO/versao.txt&quot;
+  echo &quot;OK: rollback concluído a partir de $PONTO&quot;
+)</code></pre></div>
+<p>O <code>pg_restore -C</code> recria o banco com o nome, a codificação e a locale gravados no dump. Se <code>DB_ADMIN</code> não for superusuário, a role precisa poder criar bancos e atribuir o dono original.</p>
+<p>Se o bloco parar no meio, a última mensagem indica onde ele parou:</p>
+<ul><li>**parou no <code>sha256sum -c</code>:** o ponto está corrompido. Não continue; use o outro ponto (Passo 0 ou Passo 6).</li><li>**parou no <code>pg_restore</code>:** apague só o banco parcialmente criado (<code>DROP DATABASE &quot;nome_do_banco&quot;;</code>, conferindo o nome) e repita a partir do <code>pg_restore</code>. O banco com falha continua guardado com o sufixo <code>falhou_...</code>.</li><li>**parou em <code>mv</code> ou <code>tar</code>:** confira se o diretório original existe com o sufixo <code>falhou_...</code> e repita só a extração que faltou.</li></ul>
+<h3 id="r3-conferir-e-reabrir">R.3 Conferir e reabrir<a class="ancora" href="#r3-conferir-e-reabrir" aria-label="Link para esta seção">#</a></h3>
+<ol><li>Aponte o servidor web para <code>OJS_DIR</code> (a instalação 3.3). Se o PHP foi trocado, volte a configuração anterior.</li><li>Ligue o PHP e o servidor web, com o site ainda fechado ao público.</li><li>Gere uma nova auditoria e compare com a do ponto restaurado. Os números devem ser iguais:</li></ol>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">APOS=&quot;$BACKUP_BASE/auditoria-apos-rollback-$(date +%Y%m%d-%H%M).txt&quot;
+./ojs-solucao.sh /caminho/seguro/ojs.env --relatorio &quot;$APOS&quot;
+diff &lt;(sed -n &#x27;/^Estado inicial/,/^RESULTADO/p&#x27; &quot;$PONTO/auditoria.txt&quot;) \
+     &lt;(sed -n &#x27;/^Estado inicial/,/^RESULTADO/p&#x27; &quot;$APOS&quot;) &amp;&amp; echo &quot;Auditorias iguais&quot;</code></pre></div>
+<ol><li>Na interface, confira o acesso de administrador e editor, uma edição publicada e uma submissão em andamento, com discussões e anexos.</li><li>Reative o cron e reabra o site.</li><li>O banco <code>nome_do_banco_falhou_...</code>, os diretórios <code>.falhou_...</code> e o diretório <code>estado-falhou_...</code> não são usados pelo OJS restaurado. Recomenda-se mantê-los até o fim do diagnóstico da falha.</li></ol>
+<h3 id="se-o-problema-aparecer-depois-da-reabertura">Se o problema aparecer depois da reabertura<a class="ancora" href="#se-o-problema-aparecer-depois-da-reabertura" aria-label="Link para esta seção">#</a></h3>
+<p>Depois que o site é reaberto, o rollback apaga tudo o que foi feito desde o ponto de restauração: submissões, avaliações, discussões, cadastros e arquivos enviados. E-mails enviados e registros externos, como DOI, não são desfeitos.</p>
+<p>Nesse caso, os comandos abaixo, executados antes da restauração, listam o que mudou no banco desde a reabertura e os arquivos enviados depois do ponto de restauração. Essas listas mostram o que precisará ser refeito.</p>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash"># No banco atualizado, a partir do horário gravado no Passo 8
+REABERTURA=$(cat &quot;$BACKUP_BASE/reabertura.txt&quot;)
+psql -X -h &quot;$DB_HOST&quot; -p &quot;$DB_PORT&quot; -U &quot;$DB_ADMIN&quot; -d &quot;$DB_NAME&quot; -v reabertura=&quot;$REABERTURA&quot; &lt;&lt;&#x27;SQL&#x27;
+SELECT assoc_type, assoc_id, count(*) AS eventos,
+       min(date_logged) AS primeiro, max(date_logged) AS ultimo
+FROM event_log
+WHERE date_logged &gt;= :&#x27;reabertura&#x27;
+GROUP BY assoc_type, assoc_id
+ORDER BY primeiro;
+
+SELECT user_id, username, date_registered
+FROM users
+WHERE date_registered &gt;= :&#x27;reabertura&#x27;
+ORDER BY date_registered;
+SQL</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span>Shell</span><button type="button" class="copiar" aria-label="Copiar o bloco de Shell">Copiar</button></div><pre><code class="lang-bash">find &quot;$FILES_DIR&quot; -type f -newer &quot;$PONTO/banco.dump&quot; -print &gt; &quot;$BACKUP_BASE/arquivos-apos-ponto.txt&quot;</code></pre></div>
+<p>Quanto mais tempo passar desde a reabertura, maior o custo do rollback. Nesse caso, corrigir o problema na versão nova tende a ser mais seguro que restaurar o ponto.</p>
+</section>
+<section aria-labelledby="anexo-a-o-script-ojs-solucaosh">
+<h2 id="anexo-a-o-script-ojs-solucaosh">Anexo A: o script ojs-solucao.sh<a class="ancora" href="#anexo-a-o-script-ojs-solucaosh" aria-label="Link para esta seção">#</a></h2>
+<p>O script lê os dados de conexão de um arquivo <code>.env</code>, audita o banco e grava um relatório TXT. Com <code>--aplicar</code>, faz a correção do Passo 5. Ele não faz backup nem rollback, não mescla contas, não apaga notas nem arquivos e não executa o upgrade.</p>
+<div class="tabela"><table><thead><tr><th>Uso</th><th>Comando</th></tr></thead><tbody><tr><td>Ajuda completa</td><td><code>./ojs-solucao.sh --help</code></td></tr><tr><td>Auditoria (só leitura)</td><td><code>./ojs-solucao.sh ARQUIVO.env</code></td></tr><tr><td>Auditoria em arquivo escolhido</td><td><code>./ojs-solucao.sh ARQUIVO.env --relatorio /caminho/auditoria.txt</code></td></tr><tr><td>Correção do Passo 5</td><td><code>./ojs-solucao.sh ARQUIVO.env --aplicar</code></td></tr><tr><td>Correção e atribuição das notas</td><td><code>./ojs-solucao.sh ARQUIVO.env --aplicar --atribuir-notas USUARIO</code></td></tr></tbody></table></div>
+<p>Códigos de saída: <code>0</code> sem pendências, <code>1</code> erro (inclusive opção inválida) e <code>2</code> pendências encontradas. O relatório contém IDs e caminhos internos; por isso, recomenda-se tratá-lo como dado restrito.</p>
+<p>Os ensaios do Anexo B usaram um laboratório PostgreSQL local, com o dump restaurado no banco <code>dbojssajhom</code> e uma cópia de trabalho <code>ojs_homologacao</code>.</p>
+</section>
+<section aria-labelledby="anexo-b-testes-realizados">
+<h2 id="anexo-b-testes-realizados">Anexo B: testes realizados<a class="ancora" href="#anexo-b-testes-realizados" aria-label="Link para esta seção">#</a></h2>
+<h3 id="ensaios-anteriores-novembro-de-2026-em-cópias-isoladas-do-dump">Ensaios anteriores (novembro de 2026), em cópias isoladas do dump<a class="ancora" href="#ensaios-anteriores-novembro-de-2026-em-cópias-isoladas-do-dump" aria-label="Link para esta seção">#</a></h3>
+<ol><li>O PostgreSQL 16 reproduziu o erro da constraint ausente.</li><li>Transformar os índices em constraints permitiu que a migration os trocasse pelos índices com <code>lower(...)</code>.</li><li>Sem tratamento prévio, a verificação inicial do OJS apagou as 4.073 notas com usuário inexistente. Os 58 registros de anexos passaram a apontar para notas que não existem.</li><li>Com as notas atribuídas a uma conta técnica desativada, o upgrade para a <strong>3.4.0-12</strong> terminou e manteve as notas e os 58 vínculos.</li><li>No upgrade para a 3.4, as 129 notas sem discussão e os 12 registros de anexos foram apagados.</li><li>No upgrade direto para a <strong>3.5.0-5</strong>, a migration dos índices passou, mas o upgrade não terminou: o ambiente isolado não tinha acesso ao Zenodo para baixar dados do ROR. Isso não indica que a mesma falha vai ocorrer no servidor da revista.</li></ol>
+<p>Para esses ensaios, quatro e-mails foram trocados por valores fictícios <strong>somente nas cópias de teste</strong>. Isso não validou o merge de contas. A interface do OJS e os arquivos físicos originais também não foram testados.</p>
+<h3 id="teste-local-do-roteiro-02122026">Teste local do roteiro (02/12/2026)<a class="ancora" href="#teste-local-do-roteiro-02122026" aria-label="Link para esta seção">#</a></h3>
+<p>O roteiro deste documento foi executado no laboratório (PostgreSQL 16, em uma cópia descartável do dump) por um script que copia os blocos de comandos do próprio documento e os executa sem alterações. Só os caminhos foram trocados por diretórios fictícios, com 11 dos 12 anexos do Passo 3 (um ficou ausente de propósito). O upgrade foi simulado com os comandos SQL das migrations, sem o código do OJS. Os 45 pontos verificados passaram.</p>
+<div class="tabela"><table><thead><tr><th>O que foi testado</th><th>Resultado</th></tr></thead><tbody><tr><td>Erro original, no banco real, antes da correção</td><td>Reproduzido: <code>42704</code>, constraint <code>users_username</code> inexistente</td></tr><tr><td>Migration I7249 em tabelas fictícias, cinco cenários</td><td>Índice + migration para 3.3: falha (<code>42704</code>). Índice + <code>_v3_1</code>: funciona. Constraint + migration para 3.3: funciona. Índice + correção do Passo 5 + migration para 3.3: funciona. Constraint + <code>_v3_1</code>: falha (<code>2BP01</code>)</td></tr><tr><td>Passo 0: backup</td><td>Ponto criado, <code>versao.txt</code> com 3.3.0.23, <code>sha256</code> conferido, diretório com permissão <code>700</code>, auditoria guardada</td></tr><tr><td>Passo 2: consulta de duplicidades</td><td>Mostrou os 4 grupos; depois da troca fictícia dos e-mails, nenhum</td></tr><tr><td>Passo 3: anexos</td><td>11 <code>OK</code> e 1 <code>AUSENTE</code>; cópias legíveis e <code>sha256</code> conferidos</td></tr><tr><td>Passos 4 e 5: script com <code>--aplicar --atribuir-notas</code></td><td>4.073 notas atribuídas à conta técnica; constraints criadas; uma segunda execução não alterou nada</td></tr><tr><td>Upgrade simulado</td><td>Com a correção, a migration para 3.3 passou e criou os índices com <code>lower(...)</code></td></tr><tr><td>Rollback para o ponto do Passo 6</td><td>Versão, constraints, 129 notas sem discussão, arquivos e permissões voltaram ao estado do ponto; banco e diretórios com falha guardados; auditorias iguais</td></tr><tr><td>Rollback para o ponto do Passo 0</td><td>Voltou ao estado original: 4 grupos de e-mail, sem constraints, 4.073 notas com <code>user_id = 0</code>, arquivos iguais</td></tr><tr><td>Rollback com ponto corrompido</td><td>Parou no <code>sha256sum -c</code>, sem renomear nem criar nenhum banco</td></tr><tr><td><code>--help</code> e erros de uso do script</td><td>Ajuda em português; opção inválida sai com código <code>1</code></td></tr></tbody></table></div>
+<p>No laboratório, o banco tem 378 MB e o dump, 29 MB: o backup levou cerca de 3 segundos, e o rollback, 7 segundos. Em produção, o tempo depende sobretudo do tamanho do <code>files_dir</code>; recomenda-se medi-lo em homologação.</p>
+<h3 id="limites">Limites<a class="ancora" href="#limites" aria-label="Link para esta seção">#</a></h3>
+<ul><li>O upgrade completo para a 3.5 não chegou ao fim nos ensaios. Recomenda-se executá-lo até o fim em homologação, com os arquivos reais e acesso à internet.</li><li>O teste local não usou <code>root</code>: a preservação do dono dos arquivos (<code>tar -p</code> como <code>root</code>) e a parada do PHP e do servidor web não foram testadas. Recomenda-se conferi-las em homologação.</li><li>A origem do erro foi comprovada pelo código do OJS e pela estrutura do banco. A instalação 3.2 de 2024 não foi recriada para repetir aquele upgrade.</li><li>O ZIP fornecido traz o código <code>ojs-3.3.0-15_hom.tar</code>, mas o banco está na 3.3.0.23. Para restaurar a instalação, use o <code>instalacao.tar.gz</code> do Passo 0, que guarda o código realmente em uso.</li></ul>
+</section>
+<footer>Versão HTML gerada a partir de <code>ojs-solucao.md</code>. Em caso de diferença, vale o arquivo Markdown. Documento de uso interno: contém caminhos e IDs do OJS.</footer>
+</div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.copiar').forEach(function (botao) {
+  botao.addEventListener('click', function () {
+    var texto = botao.closest('.codigo').querySelector('code').innerText;
+    function marcar(ok) { botao.textContent = ok ? 'Copiado' : 'Selecione e copie'; botao.classList.toggle('ok', ok);
+      setTimeout(function () { botao.textContent = 'Copiar'; botao.classList.remove('ok'); }, 1800); }
+    function alternativa() {
+      var area = document.createElement('textarea'); area.value = texto; area.setAttribute('readonly', '');
+      area.style.position = 'fixed'; area.style.opacity = '0'; document.body.appendChild(area); area.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(area); marcar(ok); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(function () { marcar(true); }, alternativa);
+    } else { alternativa(); }
+  });
+});
+var links = {}; document.querySelectorAll('nav.toc a').forEach(function (a) { links[decodeURIComponent(a.hash.slice(1))] = a; });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) {
+      document.querySelectorAll('nav.toc a.ativo').forEach(function (a) { a.classList.remove('ativo'); });
+      links[e.target.id].classList.add('ativo'); } });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  document.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { obs.observe(h); });
+}
+</script>
+</body>
+</html>
