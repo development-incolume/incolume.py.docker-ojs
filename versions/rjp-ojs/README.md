@@ -23,7 +23,7 @@ O PHP 8.2 é a última branch compatível com a linha OJS 3.3 e expira em
 ## Construir
 
 ```shell
-docker build -t incolume/rjp-ojs:0.1.0 .
+docker build -t incolume/rjp-ojs:`uv version --short` .
 ```
 
 Com proxy corporativo:
@@ -32,7 +32,7 @@ Com proxy corporativo:
 docker build \
   --build-arg HTTP_PROXY="10.1.101.101:8080" \
   --build-arg HTTPS_PROXY="10.1.101.101:8080" \
-  -t incolume/rjp-ojs:0.1.0 .
+  -t incolume/rjp-ojs:`uv version --short` .
 ```
 
 Para reproduzir uma versão específica do OJS:
