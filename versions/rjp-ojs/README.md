@@ -14,7 +14,7 @@ Presidência, derivada do `rjp-0-8-0` com duas mudanças estruturais:
 | PHP | 8.2.36 |
 | Servidor web | nginx 1.30 |
 | OJS | `3_3_0-23` (default; configurável) |
-| Banco | MySQL/MariaDB ou PostgreSQL |
+| Banco | PostgreSQL |
 
 O PHP 8.2 é a última branch compatível com a linha OJS 3.3 e expira em
 **31/12/2026**. O diagnóstico completo está em
@@ -54,16 +54,11 @@ docker compose up -d --build
 Acesso: `http://localhost:8081` (redireciona para HTTPS pelo OJS) ou
 `https://localhost:1443`.
 
-Serviços: `db` (MariaDB 10.11), `ojs` (nginx+php-fpm), `pgsql`
-(PostgreSQL 16, opcional) e `pgadmin`. Para subir só OJS+MariaDB:
+Serviços: `pgsql` (PostgreSQL 16), `ojs` (nginx+php-fpm) e `pgadmin` (opcional).
 
 ```shell
-docker compose up -d --build db ojs
+docker compose up -d --build pgsql ojs
 ```
-
-Para usar PostgreSQL em vez de MariaDB, ajuste no `.env`:
-`OJS_DB_HOST=pgsql`, `OJS_DB_USER/NAME/PASSWORD` conforme `POSTGRES_*` e
-suba `pgsql ojs`.
 
 Volumes locais ao projeto (em `./volumes/`):
 
@@ -72,9 +67,6 @@ Volumes locais ao projeto (em `./volumes/`):
 | `./volumes/private` | `/var/www/files` | arquivos privados |
 | `./volumes/public` | `/var/www/html/public` | arquivos públicos |
 | `./volumes/config` | `/var/www/conf` | `config.inc.php` persistido (symlink) |
-| `./volumes/db` | `/var/lib/mysql` | dados MariaDB |
-| `./volumes/logs/db` | `/var/log/mysql` | logs MariaDB |
-| `./volumes/migration` | `/docker-entrypoint-initdb.d` | SQL inicial |
 | `./volumes/pgdata` | `/var/lib/postgresql/data` | dados PostgreSQL |
 | `./volumes/pgadmin` | `/var/lib/pgadmin` | dados pgAdmin |
 
@@ -88,10 +80,11 @@ Volumes locais ao projeto (em `./volumes/`):
 docker run -d --name rjp-ojs \
   -p 8081:80 -p 1443:443 \
   -e SERVERNAME=localhost \
-  -e OJS_DB_HOST=db \
+  -e OJS_DB_HOST=pgsql \
   -e OJS_DB_USER=ojs \
   -e OJS_DB_PASSWORD=ojs \
   -e OJS_DB_NAME=ojs \
+  -e OJS_DB_DRIVER=postgres \
   -v rjp-files:/var/www/files \
   -v rjp-public:/var/www/html/public \
   incolume/rjp-ojs:0.1.0
@@ -113,7 +106,7 @@ Para instalar automaticamente no primeiro start, use `OJS_CLI_INSTALL=1`
 
 - build completo (`node:20-alpine` + `php:8.2-fpm-alpine`), com `nginx -t` e
   `php-fpm -t` executados durante o build;
-- instalação real contra MariaDB 10.11: 114 tabelas, admin criado,
+- instalação real contra PostgreSQL 16: 114 tabelas, admin criado,
   `installed = On`, `/var/www/files` populado;
 - home e `/index/login` em `200`, `/index/install` redirecionando para o site
   depois de instalado, nenhum `warning`/`deprecated` no HTML;
