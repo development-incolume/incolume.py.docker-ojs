@@ -1,0 +1,31 @@
+name: revista-ojs-lab
+
+services:
+  db:
+    build: .
+    image: revista-ojs-postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Execute ./iniciar.sh para criar o arquivo .env}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=pt_BR.utf8 --auth-host=scram-sha-256
+      OJS_DB_PASSWORD: ${OJS_DB_PASSWORD:?Execute ./iniciar.sh para criar o arquivo .env}
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:${OJS_DB_PORT:-55432}:5432"
+    volumes:
+      - ojs_pgdata:/var/lib/postgresql/data
+      - ./initdb/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    networks:
+      - ojs_lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  ojs_pgdata:
+
+networks:
+  ojs_lab: {}

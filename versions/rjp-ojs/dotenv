@@ -1,0 +1,49 @@
+# Copie para .env e ajuste conforme o ambiente:
+#   cp dotenv .env
+
+# Projeto / imagem
+COMPOSE_PROJECT_NAME=rjp-ojs
+IMAGE_TAG=0.1.0
+OJS_VERSION=3_3_0-23
+
+# Portas expostas no host
+HTTP_PORT=8081
+HTTPS_PORT=1443
+DB_PORT=3306
+PGSQL_PORT=15432
+PGADMIN_PORT=5050
+
+# Nome público do OJS. Deve casar com a URL usada pelo navegador, senão o
+# OJS responde "400 Bad Request: Server host ... not allowed".
+SERVERNAME=localhost
+OJS_BASE_URL=https://localhost:1443
+
+# Instalação automática no primeiro start (requer banco acessível).
+# Após instalar, o instalador grava installed=On no config persistido.
+OJS_CLI_INSTALL=0
+
+# MariaDB (serviço "db") — usado por padrão pelo OJS abaixo
+DB_ROOT_PASSWORD=ojsPwd
+DB_DATABASE=ojs
+DB_USER=ojs
+DB_PASSWORD=ojsPwd
+
+# OJS -> banco. Para usar PostgreSQL, troque OJS_DB_HOST=pgsql e ajuste
+# usuário/senha/nome conforme o serviço pgsql.
+OJS_DB_HOST=db
+OJS_DB_USER=ojs
+OJS_DB_PASSWORD=ojsPwd
+OJS_DB_NAME=ojs
+
+# PostgreSQL (serviço "pgsql", opcional)
+POSTGRES_USER=ojs
+POSTGRES_PASSWORD=ojsPwd
+POSTGRES_DB=ojs
+
+# pgAdmin
+PGADMIN_DEFAULT_EMAIL=pgadmin4@pgadmin.org
+PGADMIN_DEFAULT_PASSWORD=ojsPwd
+
+# Proxy corporativo (opcional, usado só no build)
+# HTTP_PROXY=http://10.1.101.101:8080
+# HTTPS_PROXY=http://10.1.101.101:8080
