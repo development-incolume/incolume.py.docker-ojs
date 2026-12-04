@@ -42,10 +42,12 @@ RUN set -xe \
         --progress https://github.com/pkp/ojs.git . \
     && git submodule update --init --recursive
 
+# Remove .git aqui para não inflar a camada copiada para o estágio final.
 RUN set -xe \
     && npm install --legacy-peer-deps --no-audit --no-fund \
     && npm run build \
-    && rm -rf node_modules
+    && rm -rf node_modules \
+    && find . -name ".git" -type d -prune -exec rm -rf '{}' +
 
 ###############################################################################
 # Estágio 2 — runtime: nginx + php-fpm 8.2
@@ -149,16 +151,16 @@ COPY exclude.list /tmp/exclude.list
 
 RUN set -xe \
     && apk add --no-cache --virtual .composer-deps git unzip \
-    && composer --working-dir=lib/pkp install --no-dev --no-interaction --prefer-dist \
-    && composer --working-dir=plugins/paymethod/paypal install --no-dev --no-interaction --prefer-dist \
-    && composer --working-dir=plugins/generic/citationStyleLanguage install --no-dev --no-interaction --prefer-dist \
+    && composer --working-dir=lib/pkp install --no-dev --no-interaction --prefer-dist --no-progress --classmap-authoritative \
+    && composer --working-dir=plugins/paymethod/paypal install --no-dev --no-interaction --prefer-dist --no-progress --classmap-authoritative \
+    && composer --working-dir=plugins/generic/citationStyleLanguage install --no-dev --no-interaction --prefer-dist --no-progress --classmap-authoritative \
     && cp config.TEMPLATE.inc.php config.inc.php \
     && mkdir -p /var/www/files /var/www/html/cache /var/www/html/public /run/nginx /var/log/nginx \
     && ln -sf /dev/stdout /var/log/nginx/access.log \
     && ln -sf /dev/stderr /var/log/nginx/error.log \
     && rm -f /etc/nginx/http.d/default.conf \
     && echo "0 * * * *   /usr/local/bin/ojs-run-scheduled" | crontab - \
-    && rm -rf $(cat /tmp/exclude.list) \
+    && rm -rf $(tr -d '\r' < /tmp/exclude.list) \
     && apk del --no-cache .composer-deps \
     && rm -f /usr/local/bin/composer \
     && rm -rf /tmp/* /root/.cache/* /root/.composer /root/.npm /var/cache/apk/* \
