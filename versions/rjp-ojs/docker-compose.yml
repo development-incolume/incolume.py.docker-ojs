@@ -14,25 +14,22 @@ networks:
     external: false
 
 services:
-  db:
-    image: mariadb:10.11
-    container_name: "ojs_db_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
+  pgsql:
+    image: postgres:16-alpine
+    container_name: "ojs_pgsql_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
     restart: unless-stopped
     env_file:
       - .env
     environment:
-      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-ojsPwd}"
-      MYSQL_DATABASE: "${DB_DATABASE:-ojs}"
-      MYSQL_USER: "${DB_USER:-ojs}"
-      MYSQL_PASSWORD: "${DB_PASSWORD:-ojsPwd}"
+      POSTGRES_USER: "${POSTGRES_USER:-ojs}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-ojsPwd}"
+      POSTGRES_DB: "${POSTGRES_DB:-ojs}"
     ports:
-      - "${DB_PORT:-3306}:3306"
+      - "${PGSQL_PORT:-15432}:5432"
     volumes:
-      - ./volumes/db:/var/lib/mysql
-      - ./volumes/logs/db:/var/log/mysql
-      - ./volumes/migration:/docker-entrypoint-initdb.d
+      - ./volumes/pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -57,10 +54,11 @@ services:
       SERVERNAME: "${SERVERNAME:-localhost}"
       HTTPS: "on"
       OJS_CLI_INSTALL: "${OJS_CLI_INSTALL:-0}"
-      OJS_DB_HOST: "${OJS_DB_HOST:-db}"
+      OJS_DB_HOST: "${OJS_DB_HOST:-pgsql}"
       OJS_DB_USER: "${OJS_DB_USER:-ojs}"
       OJS_DB_PASSWORD: "${OJS_DB_PASSWORD:-ojsPwd}"
       OJS_DB_NAME: "${OJS_DB_NAME:-ojs}"
+      OJS_DB_DRIVER: "${OJS_DB_DRIVER:-postgres}"
       OJS_BASE_URL: "${OJS_BASE_URL:-https://localhost:1443}"
     ports:
       - "${HTTP_PORT:-8081}:80"
@@ -75,31 +73,8 @@ services:
       # Assim o instalado pelo web/CLI sobrevive a down/up e rebuilds.
       - ./volumes/config:/var/www/conf
     depends_on:
-      db:
+      pgsql:
         condition: service_healthy
-    networks:
-      - inside
-
-  pgsql:
-    image: postgres:16-alpine
-    container_name: "ojs_pgsql_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
-    restart: unless-stopped
-    env_file:
-      - .env
-    environment:
-      POSTGRES_USER: "${POSTGRES_USER:-ojs}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-ojsPwd}"
-      POSTGRES_DB: "${POSTGRES_DB:-ojs}"
-    ports:
-      - "${PGSQL_PORT:-15432}:5432"
-    volumes:
-      - ./volumes/pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
     networks:
       - inside
 

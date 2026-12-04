@@ -127,10 +127,8 @@ RUN set -xe \
         gd \
         gettext \
         intl \
-        mysqli \
         opcache \
         pcntl \
-        pdo_mysql \
         pdo_pgsql \
         pgsql \
         shmop \
