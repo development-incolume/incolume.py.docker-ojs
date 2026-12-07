@@ -48,6 +48,7 @@ docker build --build-arg OJS_VERSION=3_3_0-15 -t incolume/rjp-ojs:3.3.0-15 .
 
 ```shell
 cp dotenv .env          # ajuste portas/senhas/SERVERNAME
+# IMAGE_TAG no .env controla a tag da imagem (ex.: uv version --short)
 docker compose up -d --build
 ```
 
