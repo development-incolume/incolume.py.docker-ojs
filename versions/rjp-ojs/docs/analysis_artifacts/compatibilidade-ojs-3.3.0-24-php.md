@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-23** para OJS **3.3.0-24**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-23 → 3.3.0-24
@@ -33,7 +35,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-23** para OJS **3.3.0
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-24 × PHP
 
-| PHP | Declarado pelo README 3.3.0-24 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-24 |
+| PHP | Declarado pelo README 3.3.0-24 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-24 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
@@ -45,6 +47,8 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-23** para OJS **3.3.0
 **Conclusão:** 3.3.0-24 mantém suporte declarado a PHP 8.2 e fecha a escalada #13482. Não adiciona suporte a PHP 8.3+ (isso aparece no 3.3.0-25).
 
 ## 4. Risco residual após migração para 3.3.0-24
+
+Situação dos itens de segurança conhecidos após esta migração (residual = ainda em aberto):
 
 | Item | Situação |
 |---|---|
