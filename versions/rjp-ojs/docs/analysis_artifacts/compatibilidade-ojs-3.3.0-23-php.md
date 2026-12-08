@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-22** para OJS **3.3.0-23**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-22 → 3.3.0-23
@@ -35,7 +37,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-22** para OJS **3.3.0
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-23 × PHP
 
-| PHP | Declarado pelo README 3.3.0-23 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-23 |
+| PHP | Declarado pelo README 3.3.0-23 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-23 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
@@ -47,6 +49,8 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-22** para OJS **3.3.0
 **Conclusão:** 3.3.0-23 é o melhor alvo dentro da linha 3.3 para o `rjp-ojs` (suporte declarado a PHP 8.2 + correções de segurança mais recentes). O bloqueio estrutural permanece: EOL do PHP 8.2 em 2026-12-31 e ausência de suporte a PHP 8.3+ na linha 3.3.
 
 ## 4. Risco residual após migração para 3.3.0-23
+
+Situação dos itens de segurança conhecidos após esta migração (residual = ainda em aberto):
 
 | Item | Situação |
 |---|---|
