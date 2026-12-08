@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-16** para OJS **3.3.0-17**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-16 → 3.3.0-17
@@ -36,7 +38,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-16** para OJS **3.3.0
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-17 × PHP
 
-| PHP | Declarado pelo README 3.3.0-17 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-17 |
+| PHP | Declarado pelo README 3.3.0-17 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-17 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
@@ -146,7 +148,7 @@ No `config.inc.php` persistido (`volumes/config/config.inc.php`):
 - PHP supported versions: <https://www.php.net/supported-versions.php>
 - PHP EOL branches: <https://www.php.net/eol.php>
 - Documento local base: `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-16-php.md`
-- Documento local base: `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md`
+- Documento local (base histórica): `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md`
 
 ---
 
