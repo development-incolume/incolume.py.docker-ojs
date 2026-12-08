@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-15** para OJS **3.3.0-16**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-15 → 3.3.0-16
@@ -23,14 +25,14 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-15** para OJS **3.3.0
 | Tag / release | `3_3_0-15` / 3.3.0.15 (2023-06-27) | `3_3_0-16` / 3.3.0.16 (2023-11-17) |
 | PHP declarado (README oficial) | 7.3.x, 7.4.x, 8.0.x | 7.3.x, 7.4.x, 8.0.x (**sem mudança**) |
 | `pkp-lib` `composer.json` platform | `php: 7.3.0` | `php: 7.3.0` (**sem mudança**) |
-| Compatibilidade PHP 8.x | Ajustes pontuais (#8794, #8663) | **#9450** corrige fatal `count(): Argument #1 must be of type Countable|array` no PHP 8; `pkp-lib` inclui `php81_bc/strftime` e patches de depreciação PHP 8.1 (laravel/smarty/slim/guzzle/doctrine/adodb/stringy/pimple/gettext) |
+| Compatibilidade PHP 8.x | Ajustes pontuais (#8794, #8663) | **#9450** corrige fatal `count(): Argument #1 must be of type Countable\|array` no PHP 8; `pkp-lib` inclui `php81_bc/strftime` e patches de depreciação PHP 8.1 (laravel/smarty/slim/guzzle/doctrine/adodb/stringy/pimple/gettext) |
 | Segurança / hardening | Base 3.3.0-15 | **#9464** sanitiza nome de imagem de capa no import nativo (mitiga CVE-2023-47271 / RCE por import/export nativo); **#9315** bloqueia SVG; **#9326** invalida sessões ao desabilitar conta; **#9376/#9406/#9407/#9409/#9410** adicionam checks CSRF; **#9138** remove uso de `mt_rand` para segredo; **#9301** remove confirmação de e-mail no reset de senha; **#9503/#9504** melhorias de acessibilidade/formulários |
 | Configuração | — | Novo `allowed_hosts` (proteção contra HOST injection, #7649); `session_samesite` (default `Lax`); `security.force_ssl` também marca cookie `Secure`; ajustes `[proxy]`; remoção de `db.persistent`; novo `db.collation`; opções SMTP OAuth |
 
 ### CVEs do 3.3.0-15 com correção disponível no 3.3.0-16 (mapeamento do doc local)
 
 | CVE | Tipo | Correção |
-|---|---|---:|
+|---|---|---|
 | CVE-2023-47271 | Bypass de validação de imagem no import/export nativo (RCE conforme Packet Storm) | 3.3.0-16 |
 | CVE-2023-5626 | CSRF | 3.3.0-16 |
 | CVE-2023-6671 | CSRF | 3.3.0-16 |
@@ -41,7 +43,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-15** para OJS **3.3.0
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-16 × PHP
 
-| PHP | Declarado pelo README 3.3.0-16 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-16 |
+| PHP | Declarado pelo README 3.3.0-16 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-16 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
