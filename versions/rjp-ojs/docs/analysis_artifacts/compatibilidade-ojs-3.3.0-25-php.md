@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-24** para OJS **3.3.0-25**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-24 → 3.3.0-25
@@ -34,7 +36,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-24** para OJS **3.3.0
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-25 × PHP
 
-| PHP | Declarado pelo README 3.3.0-25 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-25 |
+| PHP | Declarado pelo README 3.3.0-25 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-25 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
@@ -42,11 +44,13 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-24** para OJS **3.3.0
 | 8.1 | Sim | declarado no README | EOL 2025-12-31 | Declarado, mas **inseguro** (PHP EOL) |
 | 8.2 | Sim | declarado no README | Security até **2026-12-31** | Suportado pelo OJS, mas **janela PHP termina em 2026-12-31** |
 | 8.3 | **Sim (novo)** | declarado no README 3.3.0-25 | Suportado pelo PHP (security até 2027-12-31, conforme ciclo PHP) | **Melhor opção de runtime** para 3.3.0-25: suportado pelo OJS e com janela de segurança PHP maior |
-| 8.4+ | Não | não declarado | 8.4 ativo | Não declarado pelo 3.3.0-25 |
+| 8.4+ | Não | não declarado | Ativo até 2026-12-31 | Não declarado pelo 3.3.0-25 |
 
 **Conclusão:** 3.3.0-25 é o primeiro release da série analisada que declara PHP 8.3. Para o `rjp-ojs`, isso permite planejar migração de runtime para PHP 8.3 mantendo OJS 3.3.0-25.
 
 ## 4. Risco residual após migração para 3.3.0-25
+
+Situação dos itens de segurança conhecidos após esta migração (residual = ainda em aberto):
 
 | Item | Situação |
 |---|---|
