@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-25** (linha 3.3 LTS) para OJS **3.4.0-0** (primeira release da linha 3.4), com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Alerta crítico de migração
@@ -46,7 +48,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-25** (linha 3.3 LTS) 
 
 - Formatos de data/hora em `config.inc.php` devem migrar de `strftime` para `datetime.format` (`date_format_short`, `date_format_long`, `datetime_format_short`, `datetime_format_long`, `time_format`).
 - Nova seção `[queues]` (`default_connection`, `default_queue`, `disable_jobs_run_at_shutdown`).
-- `i18n.client_charset` removido (UTF-8 only).
+- `i18n.client_charset` removido (apenas UTF-8).
 - Códigos de locale mudam (ex.: `en_US` → `en`); revisar `locale/`.
 - `captcha.captcha_on_login` adicionado.
 - `allowed_hosts`, `session_samesite`, `force_ssl` com comportamento de cookie seguro.
@@ -62,7 +64,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-25** (linha 3.3 LTS) 
 | 8.2 | Provável | Laravel 9 suporta 8.2 | Security até 2026-12-31 | **Possível no curto prazo**, mas 3.4.0-0 é antigo e sem patches 3.3.0-25 |
 | 8.3 | Não alvo do 3.4.0-0 | linha 3.4 posterior evoluiu; 3.4.0-0 é de 2023 | Suportado pelo PHP | **Não recomendado para 3.4.0-0** sem validação |
 
-**Conclusão:** OJS 3.4.0-0 exige PHP >= 8.0.2. O runtime atual do `rjp-ojs` (PHP 8.2.36) atende o requisito mínimo de PHP, mas a migração para 3.4.0-0 é desaconselhada por regressão de segurança.
+**Conclusão:** OJS 3.4.0-0 exige PHP ≥ 8.0.2. O runtime atual do `rjp-ojs` (PHP 8.2.36) atende o requisito mínimo de PHP, mas a migração para 3.4.0-0 é desaconselhada por regressão de segurança.
 
 ## 5. Impacto específico no `versions/rjp-ojs`
 
