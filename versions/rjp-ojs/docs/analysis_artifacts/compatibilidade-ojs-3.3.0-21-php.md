@@ -14,6 +14,8 @@
 
 ## 1. Objetivo
 
+> **Regra de migração (PKP, para evitar problemas):** conforme <https://docs.pkp.sfu.ca/dev/upgrade-guide/en/>, saltos grandes aumentam risco. Migrar **versão por versão**, validando backup/upgrade/smoke test em cada etapa antes de avançar para a próxima.
+
 Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-20** para OJS **3.3.0-21**, com foco em compatibilidade de PHP e riscos operacionais.
 
 ## 2. Delta 3.3.0-20 → 3.3.0-21
@@ -28,14 +30,14 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-20** para OJS **3.3.0
 
 ### Correções 3.3.0-21 com impacto direto para o `rjp-ojs`
 
-- **CVE-2024-56525 (XXE → criação de super admin, CVSS 9.8):** corrigido na linha 3.3 em 3.3.0-21 (mapeamento já registrado no doc local de 3.3.0-15). Esta é a razão de segurança mais forte para sair de <=3.3.0-20.
+- **CVE-2024-56525 (XXE → criação de super admin, CVSS 9.8):** corrigido na linha 3.3 em 3.3.0-21 (mapeamento já registrado no doc local de 3.3.0-15). Esta é a razão de segurança mais forte para sair de versões ≤ 3.3.0-20.
 - **PHP 8.2 (runtime do subprojeto):** passa a ser oficialmente declarado no README do 3.3.0-21. Alinha contrato do upstream com o runtime já usado pelo `rjp-ojs`.
 - **#11049:** corrige reset de senha em PHP 8.1; relevante para ambientes que ainda usem 8.1 e indicador de maturidade do suporte PHP 8.x.
 - **#11399 / #10738:** endurecimento de upload/import.
 
 ## 3. Matriz de compatibilidade — OJS 3.3.0-21 × PHP
 
-| PHP | Declarado pelo README 3.3.0-21 | Evidência técnica | Suporte PHP (php.net, corte 2026-12-02; referência local) | Veredito para 3.3.0-21 |
+| PHP | Declarado pelo README 3.3.0-21 | Evidência técnica | Suporte PHP (php.net, levantamento de 2026-12-02; referência local) | Veredito para 3.3.0-21 |
 |---|---|---|---|---|
 | 7.3 | Sim | platform 7.3.0 | EOL 2021-12-06 | Roda, **inseguro** (sem patches) |
 | 7.4 | Sim | compatível | EOL 2022-11-28 | Roda, **inseguro** |
@@ -48,7 +50,7 @@ Orientar a migração do `versions/rjp-ojs` de OJS **3.3.0-20** para OJS **3.3.0
 
 ## 4. Risco residual após migração para 3.3.0-21
 
-Permanece aberto (corrigido apenas em releases 3.3 posteriores ou pendente):
+Situação dos itens de segurança conhecidos após esta migração (residual = ainda em aberto):
 
 | Item | Situação |
 |---|---|
@@ -79,7 +81,7 @@ Permanece aberto (corrigido apenas em releases 3.3 posteriores ou pendente):
 
 1. **Backup validado** (obrigatório): dump do PostgreSQL + cópia de `volumes/private`, `volumes/public`, `volumes/config/config.inc.php`. Registrar local e data do backup.
 2. **Janela de manutenção**: suspender acesso de escrita e cron/agendamentos durante o upgrade.
-3. **Verificação de integridade/comprometimento** (recomendado ao sair de <=3.3.0-20): revisar contas admin inesperadas, plugins PHP suspeitos em `plugins/`, logs de importação XML/usuários, e acessos administrativos.
+3. **Verificação de integridade/comprometimento** (recomendado ao sair de versões ≤ 3.3.0-20): revisar contas admin inesperadas, plugins PHP suspeitos em `plugins/`, logs de importação XML/usuários, e acessos administrativos.
 4. **Confirmar alvo**: avaliar salto para 3.3.0-23/24 (já referenciado no compose/dotenv) após validação.
 
 ### 6.2 Mudanças de configuração (mínimo para 3.3.0-21)
@@ -145,7 +147,7 @@ No `config.inc.php` persistido (`volumes/config/config.inc.php`):
 - PHP supported versions: <https://www.php.net/supported-versions.php>
 - PHP EOL branches: <https://www.php.net/eol.php>
 - Documento local base: `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-20-php.md`
-- Documento local base: `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md`
+- Documento local (base histórica): `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md`
 
 ---
 
