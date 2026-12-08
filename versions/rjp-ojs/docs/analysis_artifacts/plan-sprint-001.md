@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-08 |
-| **Versão** | 0.1.0 |
-| **Status** | Proposto |
+| **Versão** | 0.2.0 |
+| **Status** | Em planejamento (issues mapeadas) |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/9 |
 | **Destino** | Operação/backup/deploy sem upgrade de versão OJS; otimização de tamanho da imagem |
@@ -24,22 +24,51 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
   - `versions/rjp-ojs/docs/analysis_artifacts/dependencias-ojs-3.3.0-15.md`
 - **Ambiente existente**: `versions/rjp-ojs/Dockerfile`, `versions/rjp-ojs/docker-compose.yml`, `versions/rjp-ojs/dotenv` (modelo de `.env`).
 - **Sem commit de segredos**: `.env` não deve ser versionado com credenciais reais.
-- **Issue tracker**: https://github.com/development-incolume/incolume.py.docker-ojs/issues (abrir 1 issue por tarefa abaixo).
+- **Issue tracker**: https://github.com/development-incolume/incolume.py.docker-ojs/issues (1 issue por demanda).
 
-## 3. Sequência de execução (Sprint 001)
+## 3. Mapeamento das issues abertas (GitHub)
 
-| Ordem | Tarefa | Issue proposta | Dependência |
-|---:|---|---|---|
-| 1 | Build/ajuste da imagem PHP/OJS 3.3.0-15 | T-001 | — |
-| 2 | Subir stack Docker com `.env` e healthchecks | T-002 | T-001 |
-| 3 | Restaurar backup PostgreSQL | T-003 | T-002 |
-| 4 | Validar acesso web | T-004 | T-003 |
-| 5 | Otimizar tamanho da imagem | T-005 | T-001, evidência de T-004 |
-| 6 | Consolidar documentação/runbook/evidências | T-006 | T-001..T-005 |
+Verificação em 2026-12-08 (issues abertas #2–#9).
 
-## 4. Tarefas detalhadas (prontas para abertura como issues)
+| Issue | Título | Relação com Sprint 001 | Decisão | Paralelismo |
+|---:|---|---|---|---|
+| #9 | Planejar Sprint 001 rjp-ojs | Plano desta sprint | **Incluída** (em andamento) | — |
+| #7 | Container ojs não permanece ativo (exit 127 / ojs-start CRLF) | Bloqueia subida/acesso web (T-002/T-004) | **Incluída, prioridade alta** | Pode executar em paralelo com #6 e #8 |
+| #6 | Versão do projeto não é respeitada na execução (compose/env) | Consistência de tag/`OJS_VERSION` (T-001/T-002) | **Incluída** | Pode executar em paralelo com #7 e #8 |
+| #8 | Falha reportada no build via docker compose (reproduzir/diagnosticar) | Build reproduzível (T-001/T-002) | **Incluída** | Pode executar em paralelo com #6 e #7; fechamento depende da reprodução |
+| #5 | Reduzir tamanho da imagem Docker | Otimização de tamanho (T-005) | **Incluída** | Preparação em paralelo; build/medição final após #7/#6/#8 |
+| #3 | Remover configuração MySQL e ajustar metadata do subprojeto | Limpeza residual/metadata; compose já está só PostgreSQL | **Parcial (backlog da sprint, se houver janela)** | Pode executar em paralelo com #6/#7/#8 (não bloqueia restore/web) |
+| #2 | Confeccionar receita para imagem OJS + postgres | Escopo guarda-chuva coberto por #5–#8 e T-001..T-004 | **Não separar; usar como épico** | — |
+| #4 | Reorganizar estrutura do projeto | Genérico, sem AC; não bloqueia objetivo | **Fora da Sprint 001** | — |
 
-### T-001 — Build/ajuste da imagem PHP/OJS 3.3.0-15
+## 4. Sequência e execução paralela
+
+### Trilha crítica
+
+1. **#7** corrigir CRLF/entrada do container (desbloqueia execução).
+2. **#6/#8** garantir build/tag reproduzível.
+3. **T-003** restaurar backup PostgreSQL.
+4. **T-004** validar acesso web.
+5. **#5/T-005** medir e otimizar tamanho com evidência.
+6. **#9/T-006** consolidar evidências e fechar issues.
+
+### Paralelismo recomendado
+
+- **Paralelo A (infra/build):** #7 (scripts CRLF/entrypoint) || #6 (tag/versão compose/env) || #8 (reprodução/diagnóstico build).
+- **Paralelo B (limpeza não bloqueante):** #3 (resíduos MySQL/metadata) pode rodar em paralelo com A, desde que não conflite com arquivos tocados por #6/#7.
+- **Sequencial obrigatório:** T-003 (restore) começa após stack estável; T-004 (validação web) começa após restore/configuração de base_url.
+- **Paralelo C (otimização):** #5 pode ser preparada em paralelo (Dockerfile/.dockerignore/exclude.list), mas a medição “antes/depois” final e validação de runtime devem ocorrer após T-004.
+
+```text
+#7 CRLF/entrypoint  ----\
+#6 versão/tag        -----+--> stack estável --> T-003 restore --> T-004 validação web --> #5 medição final/fechamento
+#8 diagnóstico build ----/
+#3 limpeza residual  ----------- (paralelo, não bloqueante)
+```
+
+## 5. Tarefas detalhadas (prontas para abertura como issues)
+
+### T-001 — Build/ajuste da imagem PHP/OJS 3.3.0-15 (relaciona #6, #8)
 
 **Título sugerido:** `[rjp-ojs][sprint-001] Build e ajuste da imagem PHP/OJS 3.3.0-15 (alpine)`
 
@@ -52,6 +81,7 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 - Ajustar `versions/rjp-ojs/Dockerfile` para build consistente com OJS 3.3.0-15.
 - Confirmar tags base Alpine/PHP usadas e documentar no plano/README técnico.
 - Garantir extensões PHP necessárias ao OJS 3.3.0-15 (incluindo `pgsql`/`pdo_pgsql`).
+- Alinhar tag/versão usada no compose/env (`IMAGE_TAG`/`OJS_VERSION`) com a estratégia definida.
 
 **Passos sugeridos**
 1. Revisar `Dockerfile`, `.env`/`dotenv`, `docker-compose.yml`.
@@ -70,17 +100,19 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 
 ---
 
-### T-002 — Subir stack Docker com `.env` e healthchecks
+### T-002 — Subir stack Docker com `.env` e healthchecks (relaciona #7, #8)
 
 **Título sugerido:** `[rjp-ojs][sprint-001] Subir stack Docker (pgsql+ojs+pgadmin) com healthchecks`
 
 **Contexto**
 - Compose atual: serviços `pgsql` (`postgres:16-alpine`), `ojs`, `pgadmin`.
 - Portas padrão: HTTP 8081, HTTPS 1443, PGSQL 15432, PGAdmin 5050.
+- Issue #7 indica loop de restart por CRLF em scripts `root/`.
 
 **Escopo**
 - Preparar `.env` a partir de `dotenv`.
 - Subir stack e confirmar healthcheck do PostgreSQL e disponibilidade do OJS/pgAdmin.
+- Garantir que scripts de entrada tenham LF no build/checkout.
 
 **Passos sugeridos**
 1. `cp versions/rjp-ojs/dotenv versions/rjp-ojs/.env` (ajustar valores locais).
@@ -89,7 +121,7 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 
 **Critérios de aceite**
 - [ ] `pgsql` saudável (`pg_isready`/healthcheck).
-- [ ] `ojs` e `pgadmin` em execução.
+- [ ] `ojs` e `pgadmin` em execução (sem restart loop).
 - [ ] Portas acessíveis no host.
 
 **Evidências esperadas**
@@ -155,7 +187,7 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 
 ---
 
-### T-005 — Otimizar tamanho da imagem
+### T-005 — Otimizar tamanho da imagem (relaciona #5)
 
 **Título sugerido:** `[rjp-ojs][sprint-001] Otimizar tamanho da imagem rjp-ojs`
 
@@ -182,7 +214,7 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 
 ---
 
-### T-006 — Consolidar documentação/runbook/evidências
+### T-006 — Consolidar documentação/runbook/evidências (relaciona #9)
 
 **Título sugerido:** `[rjp-ojs][sprint-001] Consolidar runbook e evidências da Sprint 001`
 
@@ -195,7 +227,7 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 - [ ] Runbook mínimo reproduzível.
 - [ ] Pendências/bloqueios explícitos.
 
-## 5. Runbook mínimo (rascunho)
+## 6. Runbook mínimo (rascunho)
 
 ```powershell
 # 1) Preparar env
@@ -217,7 +249,7 @@ Expand-Archive -Path assets/bkp/dbojssajhom-bkp.sql.zip -DestinationPath .tmp/bk
 
 > Observação: comandos de restore devem ser validados conforme o nome real do `.sql` dentro do zip e a estrutura do dump.
 
-## 6. Definição de pronto (Sprint 001)
+## 7. Definição de pronto (Sprint 001)
 
 - [ ] Imagem OJS 3.3.0-15 construída.
 - [ ] Stack Docker ativa.
@@ -225,10 +257,11 @@ Expand-Archive -Path assets/bkp/dbojssajhom-bkp.sql.zip -DestinationPath .tmp/bk
 - [ ] Acesso web validado.
 - [ ] Tamanho da imagem medido e otimizado.
 - [ ] Evidências registradas neste plano.
-- [ ] Issues abertas no GitHub (1 por tarefa T-001..T-006).
+- [ ] Issues #5, #6, #7, #8 tratadas (ou justificativa registrada); #3 avaliada; #2/#4 com decisão registrada.
 
-## 7. Fora de escopo
+## 8. Fora de escopo
 
 - Upgrade para OJS 3.4/3.5/3.6.
 - Migração de MySQL para PostgreSQL (dump já informado como PostgreSQL).
 - Hardening completo de produção (WAF, TLS público, monitoração avançada) além do mínimo local.
+- Reorganização estrutural ampla do repositório (#4).
