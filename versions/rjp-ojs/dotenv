@@ -3,7 +3,7 @@
 
 # Projeto / imagem
 COMPOSE_PROJECT_NAME=rjp-ojs
-IMAGE_TAG=0.1.0
+IMAGE_TAG=0.10.0a4  # atualize ao gerar: uv version --short
 OJS_VERSION=3_3_0-23
 
 # Portas expostas no host

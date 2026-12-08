@@ -21,7 +21,7 @@
 ###############################################################################
 FROM node:20-alpine AS assets
 
-ARG OJS_VERSION=3_3_0-23
+ARG OJS_VERSION=3_3_0-15
 ARG HTTP_PROXY=""
 ARG HTTPS_PROXY=""
 

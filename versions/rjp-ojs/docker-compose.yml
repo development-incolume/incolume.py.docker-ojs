@@ -38,7 +38,7 @@ services:
       - inside
 
   ojs:
-    image: incolume/rjp-ojs:${IMAGE_TAG:-0.1.0}
+    image: incolume/rjp-ojs:${IMAGE_TAG:-0.10.0a4}
     build:
       context: .
       args:
