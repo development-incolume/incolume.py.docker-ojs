@@ -62,22 +62,25 @@ T-006 preparação otimização ------------------------------------------------
 
 ## 5. Tarefas detalhadas (prontas para abertura como issues)
 
-### T-001 — Backup e plano de rollback
+### T-001 - Backup e plano de rollback
 
-**Título sugerido:** `[rjp-ojs][sprint-002] Backup e rollback antes da migração para OJS 3.3.0-16`
+**Título sugerido:** [rjp-ojs][sprint-002] Backup e rollback antes da migração para OJS 3.3.0-16
 
 **Escopo**
-- Backup do PostgreSQL (`pg_dump`).
-- Cópia/backup de `volumes/private`, `volumes/public`, `volumes/config/config.inc.php`.
+- **Realizar backup antes de iniciar** qualquer alteração/upgrade.
+- Backup do PostgreSQL (pg_dump) salvo em ssets/bkp/ (raiz do
+  repositório), nomenclatura: jp-ojs-db-ojs-<ojs-version>.sql
+  (ex.: ssets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql).
+- Cópia/backup de olumes/private, olumes/public, olumes/config/config.inc.php.
 - Registrar procedimento de rollback.
 
 **Critérios de aceite**
-- [ ] Dump PostgreSQL gerado e validado.
+- [ ] Dump PostgreSQL gerado em ssets/bkp/rjp-ojs-db-ojs-<ojs-version>.sql e validado.
 - [ ] Backup de arquivos/config concluído.
 - [ ] Passos de rollback documentados.
 
 **Evidências**
-- Caminho do backup, tamanho/hash (quando aplicável), data/hora.
+- Caminho do backup (ssets/bkp/...), tamanho/hash (quando aplicável), data/hora.
 
 ---
 
@@ -200,8 +203,9 @@ T-006 preparação otimização ------------------------------------------------
 ## 6. Runbook mínimo (rascunho)
 
 ```powershell
+ # executar na raiz do reposit�rio (ojs/)
 # 0) Backup (obrigatório)
-docker compose -f versions/rjp-ojs/docker-compose.yml exec -T pgsql pg_dump -U ojs ojs > .tmp/backup-ojs-pre-3.3.0-16.sql
+docker compose -f versions/rjp-ojs/docker-compose.yml exec -T pgsql pg_dump -U ojs ojs > assets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql
 
 # 1) Build
 docker compose -f versions/rjp-ojs/docker-compose.yml build ojs
@@ -222,6 +226,11 @@ curl -I http://localhost:8081
 
 ## 7. Riscos
 
+- **Iniciar sem backup (risco de perda de dados).** Mitigação obrigatória:
+  realizar backup antes de iniciar e salvar em `assets/bkp/` (raiz do
+  repositório) com nomenclatura `rjp-ojs-db-ojs-<ojs-version>.sql`
+  (ex.: `assets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql`), além de cópia de
+  `volumes/private`, `volumes/public` e `volumes/config/config.inc.php`.
 - Upgrade sobre volumes existentes sem backup válido (risco de perda de dados).
 - Incompatibilidade de plugins/tema/locales no conjunto real.
 - `base_url`/`SERVERNAME` divergente causando erro de host.
