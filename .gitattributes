@@ -1,0 +1,4 @@
+# Issue #7: scripts em root/ precisam manter LF. CRLF no checkout Windows
+# quebra o shebang e o ojs-start falha com "not found" (exit 127).
+*.sh text eol=lf
+versions/**/root/** text eol=lf
