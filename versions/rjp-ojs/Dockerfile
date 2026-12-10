@@ -60,7 +60,7 @@ WORKDIR /var/www/html
 
 ARG HTTP_PROXY=""
 ARG HTTPS_PROXY=""
-ARG OJS_VERSION=3_3_0-23
+ARG OJS_VERSION=3_3_0-15
 
 # Composer rodando como root dentro do contêiner
 ENV COMPOSER_ALLOW_SUPERUSER=1 \
