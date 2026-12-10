@@ -1,10 +1,10 @@
-# Copie para .env e ajuste conforme o ambiente:
+﻿# Copie para .env e ajuste conforme o ambiente:
 #   cp dotenv .env
 
 # Projeto / imagem
 COMPOSE_PROJECT_NAME=rjp-ojs
-IMAGE_TAG=0.10.0a4  # atualize ao gerar: uv version --short
-OJS_VERSION=3_3_0-23
+IMAGE_TAG=0.10.0a15  # atualize ao gerar: uv version --short
+OJS_VERSION=3_3_0-15
 
 # Portas expostas no host
 HTTP_PORT=8081
@@ -12,13 +12,13 @@ HTTPS_PORT=1443
 PGSQL_PORT=15432
 PGADMIN_PORT=5050
 
-# Nome público do OJS. Deve casar com a URL usada pelo navegador, senão o
+# Nome pÃºblico do OJS. Deve casar com a URL usada pelo navegador, senÃ£o o
 # OJS responde "400 Bad Request: Server host ... not allowed".
 SERVERNAME=localhost
 OJS_BASE_URL=https://localhost:1443
 
-# Instalação automática no primeiro start (requer banco acessível).
-# Após instalar, o instalador grava installed=On no config persistido.
+# InstalaÃ§Ã£o automÃ¡tica no primeiro start (requer banco acessÃ­vel).
+# ApÃ³s instalar, o instalador grava installed=On no config persistido.
 OJS_CLI_INSTALL=0
 
 # OJS -> banco (PostgreSQL)
@@ -28,7 +28,7 @@ OJS_DB_PASSWORD=ojsPwd
 OJS_DB_NAME=ojs
 OJS_DB_DRIVER=postgres
 
-# PostgreSQL (serviço "pgsql")
+# PostgreSQL (serviÃ§o "pgsql")
 POSTGRES_USER=ojs
 POSTGRES_PASSWORD=ojsPwd
 POSTGRES_DB=ojs
@@ -37,6 +37,6 @@ POSTGRES_DB=ojs
 PGADMIN_DEFAULT_EMAIL=pgadmin4@pgadmin.org
 PGADMIN_DEFAULT_PASSWORD=ojsPwd
 
-# Proxy corporativo (opcional, usado só no build)
+# Proxy corporativo (opcional, usado sÃ³ no build)
 # HTTP_PROXY=http://10.1.101.101:8080
 # HTTPS_PROXY=http://10.1.101.101:8080

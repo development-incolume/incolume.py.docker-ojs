@@ -1,4 +1,4 @@
-# Docker Compose — rjp-ojs (nginx + PHP-FPM 8.2)
+﻿# Docker Compose â€” rjp-ojs (nginx + PHP-FPM 8.2)
 # Acesso: http://localhost:8081  |  https://localhost:1443
 #
 # Uso:
@@ -38,13 +38,13 @@ services:
       - inside
 
   ojs:
-    image: incolume/rjp-ojs:${IMAGE_TAG:-0.10.0a4}
+    image: incolume/rjp-ojs:${IMAGE_TAG:-0.10.0a15}
     build:
       context: .
       args:
         HTTP_PROXY: "${HTTP_PROXY:-}"
         HTTPS_PROXY: "${HTTPS_PROXY:-}"
-        OJS_VERSION: "${OJS_VERSION:-3_3_0-23}"
+        OJS_VERSION: "${OJS_VERSION:-3_3_0-15}"
     container_name: "ojs_app_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
     hostname: "${COMPOSE_PROJECT_NAME:-rjp-ojs}"
     restart: unless-stopped
@@ -64,9 +64,9 @@ services:
       - "${HTTP_PORT:-8081}:80"
       - "${HTTPS_PORT:-1443}:443"
     volumes:
-      # Arquivos privados (submissões, galleys, logs de tarefa)
+      # Arquivos privados (submissÃµes, galleys, logs de tarefa)
       - ./volumes/private:/var/www/files
-      # Arquivos públicos
+      # Arquivos pÃºblicos
       - ./volumes/public:/var/www/html/public
       # Config persistente: ojs-pre-start cria o symlink
       #   /var/www/html/config.inc.php -> /var/www/conf/config.inc.php
