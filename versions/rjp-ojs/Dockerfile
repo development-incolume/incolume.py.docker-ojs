@@ -1,23 +1,23 @@
-# syntax=docker/dockerfile:1
+﻿# syntax=docker/dockerfile:1
 #
-# RJP — Open Journal Systems
+# RJP â€” Open Journal Systems
 # nginx + PHP-FPM 8.2 (substitui Apache + PHP 8.1 do rjp-0-8-0)
 #
 # Construir:
 #   docker build -t incolume/rjp-ojs:`uv version --short` .
 #   docker build --build-arg OJS_VERSION=3_3_0-15 -t incolume/rjp-ojs:3.3.0-15 .
 #
-# O PHP 8.2 é a última branch compatível com a linha OJS 3.3. Em 02/12/2026 o
-# php:8.2-fpm-alpine aponta para 8.2.36 (19/11/2026), o mínimo que corrige o
+# O PHP 8.2 Ã© a Ãºltima branch compatÃ­vel com a linha OJS 3.3. Em 02/12/2026 o
+# php:8.2-fpm-alpine aponta para 8.2.36 (19/11/2026), o mÃ­nimo que corrige o
 # php2shell e a leva de novembro/2026. Ver:
 #   docs/analysis_artifacts/compatibilidade-ojs-3.3.0-15-php.md
 
 ###############################################################################
-# Estágio 1 — assets
+# EstÃ¡gio 1 â€” assets
 #
 # O OJS 3.3 usa Vue CLI 4 / webpack 4, que depende de --openssl-legacy-provider
-# e não compila de forma confiável em Node 22+. O Node 20 fica isolado neste
-# estágio e não é copiado para a imagem final.
+# e nÃ£o compila de forma confiÃ¡vel em Node 22+. O Node 20 fica isolado neste
+# estÃ¡gio e nÃ£o Ã© copiado para a imagem final.
 ###############################################################################
 FROM node:20-alpine AS assets
 
@@ -42,7 +42,7 @@ RUN set -xe \
         --progress https://github.com/pkp/ojs.git . \
     && git submodule update --init --recursive
 
-# Remove .git aqui para não inflar a camada copiada para o estágio final.
+# Remove .git aqui para nÃ£o inflar a camada copiada para o estÃ¡gio final.
 RUN set -xe \
     && npm install --legacy-peer-deps --no-audit --no-fund \
     && npm run build \
@@ -50,7 +50,7 @@ RUN set -xe \
     && find . -name ".git" -type d -prune -exec rm -rf '{}' +
 
 ###############################################################################
-# Estágio 2 — runtime: nginx + php-fpm 8.2
+# EstÃ¡gio 2 â€” runtime: nginx + php-fpm 8.2
 ###############################################################################
 FROM php:8.2-fpm-alpine
 
@@ -62,7 +62,7 @@ ARG HTTP_PROXY=""
 ARG HTTPS_PROXY=""
 ARG OJS_VERSION=3_3_0-15
 
-# Composer rodando como root dentro do contêiner
+# Composer rodando como root dentro do contÃªiner
 ENV COMPOSER_ALLOW_SUPERUSER=1 \
     http_proxy=${HTTP_PROXY} \
     https_proxy=${HTTPS_PROXY} \
@@ -81,7 +81,7 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 \
 # Mesmo layout do PHP oficial (php.ini em /usr/local/etc/php)
 ENV PHP_INI_DIR=/usr/local/etc/php
 
-# Bibliotecas necessárias em runtime (as -dev entram só no build)
+# Bibliotecas necessÃ¡rias em runtime (as -dev entram sÃ³ no build)
 RUN apk add --no-cache \
         nginx \
         dcron \
@@ -102,9 +102,9 @@ RUN apk add --no-cache \
         bzip2 \
         gettext-libs
 
-# Extensões exigidas pelo OJS. As demais (ctype, curl, dom, fileinfo, filter,
+# ExtensÃµes exigidas pelo OJS. As demais (ctype, curl, dom, fileinfo, filter,
 # iconv, json, libxml, mbstring, openssl, phar, posix, session, simplexml,
-# tokenizer, xml, xmlreader, xmlwriter, zlib) já vêm no php:8.2-fpm-alpine.
+# tokenizer, xml, xmlreader, xmlwriter, zlib) jÃ¡ vÃªm no php:8.2-fpm-alpine.
 RUN set -xe \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
@@ -141,10 +141,10 @@ RUN set -xe \
         zip \
     && apk del --no-cache .build-deps
 
-# Código e assets já compilados no estágio 1
+# CÃ³digo e assets jÃ¡ compilados no estÃ¡gio 1
 COPY --from=assets /src /var/www/html
 
-# Dependências PHP (mesmos passos do rjp-0-8-0)
+# DependÃªncias PHP (mesmos passos do rjp-0-8-0)
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 COPY exclude.list /tmp/exclude.list
@@ -169,12 +169,19 @@ RUN set -xe \
     && find . -name "test" -type d -prune -exec rm -Rf '{}' + \
     && find . \( -name .gitignore -o -name .gitmodules -o -name .keepme \) -exec rm -Rf '{}' +
 
+# Tema Immersion (compatível com OJS 3.3.0.x) - issue #25
+ARG IMMERSION_VERSION="v1_1_1-1"
+RUN set -xe \
+    && curl -fL "https://github.com/pkp/immersion/releases/download/${IMMERSION_VERSION}/immersion-${IMMERSION_VERSION}.tar.gz" -o /tmp/immersion.tar.gz \
+    && tar -xzf /tmp/immersion.tar.gz -C /var/www/html/plugins/themes \
+    && rm -f /tmp/immersion.tar.gz
+
 COPY root/ /
 
-# Código permanece root:root; só os diretórios de escrita e o config.inc.php
-# (escrito pelo instalador web) pertencem ao usuário do PHP-FPM.
-# O certificado é gerado em runtime (ojs-pre-start); aqui usa-se um temporário
-# só para validar o nginx no build.
+# CÃ³digo permanece root:root; sÃ³ os diretÃ³rios de escrita e o config.inc.php
+# (escrito pelo instalador web) pertencem ao usuÃ¡rio do PHP-FPM.
+# O certificado Ã© gerado em runtime (ojs-pre-start); aqui usa-se um temporÃ¡rio
+# sÃ³ para validar o nginx no build.
 RUN chmod +x /usr/local/bin/ojs-* \
     && chown -R www-data:www-data /var/www/files /var/www/html/cache /var/www/html/public \
     && chown www-data:www-data /var/www/html/config.inc.php \
@@ -192,3 +199,4 @@ EXPOSE 80 443
 VOLUME [ "/var/www/files", "/var/www/html/public" ]
 
 CMD ["ojs-start"]
+
