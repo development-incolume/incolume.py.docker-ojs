@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 |---|---|
-| **Data** | 2026-12-08 |
-| **Versão** | 0.2.0 |
-| **Status** | Em planejamento (issues mapeadas) |
+| **Data** | 2026-12-10 |
+| **Versão** | 0.3.0 |
+| **Status** | Em execução (validação parcial; #7/#8 abertos; novas OS #22-#24) |
 | **Subprojeto** | `versions/rjp-ojs` |
-| **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/9 |
+| **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/9 (CLOSED; rastreio reativado por atualização deste plano) |
 | **Destino** | Operação/backup/deploy sem upgrade de versão OJS; otimização de tamanho da imagem |
 
 ## 1. Objetivo
@@ -26,20 +26,23 @@ Subir o OJS 3.3.0-15 em Docker (PHP compatível), restaurar o backup PostgreSQL 
 - **Sem commit de segredos**: `.env` não deve ser versionado com credenciais reais.
 - **Issue tracker**: https://github.com/development-incolume/incolume.py.docker-ojs/issues (1 issue por demanda).
 
-## 3. Mapeamento das issues abertas (GitHub)
+## 3. Mapeamento das issues (GitHub) — verificação 2026-12-10
 
-Verificação em 2026-12-08 (issues abertas #2–#9).
+Verificação em 2026-12-10 (estado real via `gh issue list --state all`).
 
-| Issue | Título | Relação com Sprint 001 | Decisão | Paralelismo |
-|---:|---|---|---|---|
-| #9 | Planejar Sprint 001 rjp-ojs | Plano desta sprint | **Incluída** (em andamento) | — |
-| #7 | Container ojs não permanece ativo (exit 127 / ojs-start CRLF) | Bloqueia subida/acesso web (T-002/T-004) | **Incluída, prioridade alta** | Pode executar em paralelo com #6 e #8 |
-| #6 | Versão do projeto não é respeitada na execução (compose/env) | Consistência de tag/`OJS_VERSION` (T-001/T-002) | **Incluída** | Pode executar em paralelo com #7 e #8 |
-| #8 | Falha reportada no build via docker compose (reproduzir/diagnosticar) | Build reproduzível (T-001/T-002) | **Incluída** | Pode executar em paralelo com #6 e #7; fechamento depende da reprodução |
-| #5 | Reduzir tamanho da imagem Docker | Otimização de tamanho (T-005) | **Incluída** | Preparação em paralelo; build/medição final após #7/#6/#8 |
-| #3 | Remover configuração MySQL e ajustar metadata do subprojeto | Limpeza residual/metadata; compose já está só PostgreSQL | **Parcial (backlog da sprint, se houver janela)** | Pode executar em paralelo com #6/#7/#8 (não bloqueia restore/web) |
-| #2 | Confeccionar receita para imagem OJS + postgres | Escopo guarda-chuva coberto por #5–#8 e T-001..T-004 | **Não separar; usar como épico** | — |
-| #4 | Reorganizar estrutura do projeto | Genérico, sem AC; não bloqueia objetivo | **Fora da Sprint 001** | — |
+| Issue | Título | Estado | Relação com Sprint 001 | Situação real | Próxima ação |
+|---:|---|---|---|---|---|
+| #9 | Planejar Sprint 001 rjp-ojs | CLOSED | Plano desta sprint | Plano existe; execução não concluída. | Manter como rastreio histórico; atualizar plano (este doc). |
+| #7 | Container ojs não permanece ativo (exit 127 / ojs-start CRLF) | OPEN | Bloqueia T-002/T-004 | **Parcial**. Fix `.gitattributes` (LF) commitado em `17e66bb`/mergeado em `develop` (`2fcba1e`); `git ls-files --eol` mostra `i/lf` nos scripts. **Validação 2026-12-10 falhou**: `docker compose up -d --build` construiu `incolume/rjp-ojs:0.10.0a15`, mas `ojs_app_rjp-ojs` ficou `Restarting (127)` com `ojs-start: not found` porque o working tree local estava com CRLF (`HAS_CR`). | Normalizar working tree/garantir LF no build, refazer up e validar `curl http://localhost:8081`. |
+| #6 | Versão do projeto não é respeitada na execução (compose/env) | CLOSED | Consistência de tag/`OJS_VERSION` | **Regressão/drift**. `pyproject.toml=0.10.0a15`, mas `docker-compose.yml` default `IMAGE_TAG:-0.10.0a4` e `dotenv` `IMAGE_TAG=0.10.0a4`; compose/dotenv usam `OJS_VERSION=3_3_0-23` enquanto Sprint 001/Dockerfile alvo é `3_3_0-15`. | Tratar na OS #22. |
+| #8 | Falha reportada no build via docker compose (reproduzir/diagnosticar) | OPEN | Build reproduzível | **Parcial**. Build `docker compose up -d --build` passou em 2026-12-10 (imagem gerada). Falha atual observada é de runtime (#7/CRLF no working tree), não de build. | Documentar reprodução/evidência e fechar ou restringir escopo. |
+| #5 | Reduzir tamanho da imagem Docker | CLOSED | Otimização de tamanho | Dockerfile já tem multi-stage/limpezas; sem medição antes/depois registrada nesta validação. | Medir tamanho atual (`docker image ls`/`docker history`) e registrar. |
+| #3 | Remover configuração MySQL e ajustar metadata do subprojeto | CLOSED | Limpeza residual/metadata | **Aparentemente atendido**: compose sem MySQL/MariaDB (somente PostgreSQL); `pyproject.toml` com descrição. README/scripts não revalidados. | Revalidar residual MySQL em README/scripts se necessário. |
+| #2 | Confeccionar receita para imagem OJS + postgres | OPEN | Escopo guarda-chuva | Aberta; coberta parcialmente pelas OS/tarefas. | Manter como épico/guarda-chuva. |
+| #4 | Reorganizar estrutura do projeto | OPEN | Fora da Sprint 001 | Aberta, genérica. | Fora da Sprint 001. |
+| #22 | [OS] Alinhar IMAGE_TAG/OJS_VERSION ao alvo 3.3.0-15 e à versão do projeto | OPEN | T-001 / regressão #6 | **Nova OS** (2026-12-10). | Executar. |
+| #23 | [OS] T-003 Restaurar backup PostgreSQL do OJS | OPEN | T-003 | **Nova OS** (2026-12-10). | Executar após stack estável. |
+| #24 | [OS] T-004 Validar acesso web do OJS após restore | OPEN | T-004 | **Nova OS** (2026-12-10). | Executar após restore. |
 
 ## 4. Sequência e execução paralela
 
@@ -251,13 +254,21 @@ Expand-Archive -Path assets/bkp/dbojssajhom-bkp.sql.zip -DestinationPath .tmp/bk
 
 ## 7. Definição de pronto (Sprint 001)
 
-- [ ] Imagem OJS 3.3.0-15 construída.
-- [ ] Stack Docker ativa.
-- [ ] Backup PostgreSQL restaurado.
-- [ ] Acesso web validado.
+- [ ] Imagem OJS 3.3.0-15 construída (alvo sprint; hoje há drift para 3_3_0-23 em compose/dotenv).
+- [ ] Stack Docker ativa (validação 2026-12-10: `pgsql` healthy, `pgadmin` up, `ojs` restart 127 por CRLF no working tree).
+- [ ] Backup PostgreSQL restaurado (T-003 / #23).
+- [ ] Acesso web validado (T-004 / #24).
 - [ ] Tamanho da imagem medido e otimizado.
-- [ ] Evidências registradas neste plano.
-- [ ] Issues #5, #6, #7, #8 tratadas (ou justificativa registrada); #3 avaliada; #2/#4 com decisão registrada.
+- [x] Evidências registradas neste plano (parcial, 2026-12-10).
+- [ ] Issues #7/#8 tratadas; #22/#23/#24 concluídas; #5/#6/#3 revisadas quanto a regressão/residual; #2/#4 com decisão registrada.
+
+## 9. Evidências (2026-12-10)
+
+- `docker compose up -d --build` (em `versions/rjp-ojs`): build concluído; imagem `incolume/rjp-ojs:0.10.0a15`.
+- `docker compose ps`: `ojs_pgsql_rjp-ojs` healthy, `ojs_pgadmin_rjp-ojs` up, `ojs_app_rjp-ojs` `Restarting (127)`.
+- `docker compose logs --tail=30 ojs`: `/usr/local/bin/docker-php-entrypoint: exec: line 9: ojs-start: not found`.
+- Causa: working tree com CRLF em `versions/rjp-ojs/root/usr/local/bin/ojs-start` (`HAS_CR`), apesar de índice `i/lf` e `.gitattributes` presente.
+- OS criadas: #22 (alinhamento versão/OJS), #23 (restore backup), #24 (validação web).
 
 ## 8. Fora de escopo
 
