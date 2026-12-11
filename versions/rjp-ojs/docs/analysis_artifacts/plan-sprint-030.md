@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.4 |
+| **Versão** | 0.1.5 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #51 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/51) |
@@ -22,7 +22,7 @@ convites, API keys, validações, locale e sugestão de revisor, além de harden
 3.5.0-5, conteúdo SGBD/arquivos migrado, RJP/OJS operando com sucesso.
 
 > **Sequenciamento:** a migração seguinte, **3.5.0-5 -> 3.5.0-6**, já possui
-> plano registrado em `plan-sprint-032.md`. Esta sprint **não** cobre 3.5.0-6;
+> plano de migração registrado em `plan-sprint-031.md`. Esta sprint **não** cobre 3.5.0-6;
 > não duplicar a etapa final da linha 3.5 aqui.
 
 ## 2. Premissas e restrições
@@ -95,7 +95,7 @@ convites, API keys, validações, locale e sugestão de revisor, além de harden
   verificar rejeição de XML externo e geração/rotação de API keys.
 - **Laravel 12.x** nesta release (salto de 11.x) — validar runtime.
 - **Manutenção da linha 3.5 LTS:** próxima e última etapa já planejada
-  (`plan-sprint-032.md`, 3.5.0-6).
+  (`plan-sprint-031.md`, migração 3.5.0-5 -> 3.5.0-6).
 
 ## 6. Sequência e execução paralela
 
@@ -241,7 +241,7 @@ T-002 build -----/
 **Escopo**
 - Atualizar o plano com status real, comandos e evidências.
 - Registrar pendências (PHP 8.3) e encaminhar para a etapa final já planejada
-  (3.5.0-6 em `plan-sprint-032.md`).
+  (migração 3.5.0-6 em `plan-sprint-031.md`; atualização de PHP em `plan-sprint-032.md`).
 
 **Critérios de aceite**
 - [ ] Plano atualizado por tarefa.
@@ -265,7 +265,7 @@ T-002 build -----/
 - **`docs/README.md` da tag pode faltar no raw.** Mitigação: confirmar no
   tarball oficial e `version.xml`.
 - **Duplicação com 3.5.0-6.** Mitigação: respeitar o limite desta sprint; a
-  etapa 3.5.0-6 é do `plan-sprint-032.md`.
+  migração 3.5.0-6 é do `plan-sprint-031.md` (o `plan-sprint-032.md` trata atualização de PHP 8.4->8.6, escopo distinto).
 
 ## 9. Evidências a registrar
 
@@ -286,7 +286,7 @@ T-002 build -----/
 - [ ] Conteúdo migrado validado; scheduler/DOI/API keys/XXE verificados.
 - [ ] Rollback documentado e testável.
 - [ ] Pendências (PHP 8.3) registradas como issues próprias.
-- [ ] Encaminhamento para 3.5.0-6 (`plan-sprint-032.md`) confirmado, sem
+- [ ] Encaminhamento para migração 3.5.0-6 (`plan-sprint-031.md`) confirmado, sem
   duplicar a etapa final.
 - [ ] Issue de rastreio aberta antes da execução e fechada no commit final, com
   branch/worktree a partir de `develop` e bump de versão.
