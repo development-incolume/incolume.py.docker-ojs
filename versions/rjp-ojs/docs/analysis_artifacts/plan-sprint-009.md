@@ -3,13 +3,15 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.0 |
+| **Versão** | 0.1.1 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #30 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/30) |
 | **Sprint anterior** | Sprint 008 (`plan-sprint-008.md`) |
 | **Artefato base** | `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-23-php.md` |
 | **Destino** | OJS 3.3.0-23 migrado e validado, drift de versão eliminado, imagem Docker otimizada (menor tamanho possível), conteúdo SGBD/arquivos preservado e RJP/OJS operando com sucesso |
+| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo
 

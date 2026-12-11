@@ -3,13 +3,15 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-08 |
-| **Versão** | 0.1.0 |
+| **Versão** | 0.1.1 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/11 |
 | **Sprint anterior** | Sprint 001 (`plan-sprint-001.md`, issue #9) |
 | **Artefato base** | `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.3.0-16-php.md` |
 | **Destino** | Migração completa para OJS 3.3.0-16 com conteúdo migrado e imagem otimizada |
+| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo
 
@@ -69,9 +71,13 @@ T-006 preparação otimização ------------------------------------------------
 **Escopo**
 - **Realizar backup antes de iniciar** qualquer alteração/upgrade.
 - Backup do PostgreSQL (pg_dump) salvo em ssets/bkp/ (raiz do
-  repositório), nomenclatura: jp-ojs-db-ojs-<ojs-version>.sql
+  repositório), nomenclatura: 
+jp-ojs-db-ojs-<ojs-version>.sql
   (ex.: ssets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql).
-- Cópia/backup de olumes/private, olumes/public, olumes/config/config.inc.php.
+- Cópia/backup de 
+olumes/private, 
+olumes/public, 
+olumes/config/config.inc.php.
 - Registrar procedimento de rollback.
 
 **Critérios de aceite**
