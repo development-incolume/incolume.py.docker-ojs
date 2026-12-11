@@ -9,8 +9,8 @@
 | **Escopo** | Compatibilidade OJS 3.3.0-23 × PHP; orientação de migração do subprojeto `versions/rjp-ojs` a partir de OJS 3.3.0-22 |
 | **Método** | Leitura de fontes oficiais PKP + estado local de `versions/rjp-ojs` + docs locais anteriores |
 | **Lacuna de governança** | `AGENTS.md` ausente na raiz do repositório na data de corte; nenhuma issue/branch de rastreio criada nesta análise |
-| **Versão** | 0.1.0 |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Versão** | 0.1.1 |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ---

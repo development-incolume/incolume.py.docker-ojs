@@ -9,8 +9,8 @@
 | **Como foi localizada** | O clone local aponta para o fork `incolumepy-prospections/ojs` (sem tags). A tag foi obtida do upstream via `git fetch --depth 1 --no-tags https://github.com/pkp/ojs.git refs/tags/3_3_0-15` e lida em `FETCH_HEAD`, **sem checkout** (o working tree permaneceu em `main`/3.6.0.0). |
 | **Data do levantamento** | 02/12/2026 |
 | **Método** | `git show FETCH_HEAD:<arquivo>`, `git ls-tree`, locks/manifestos da tag e manifestos dos submódulos nos commits fixados |
-| **Versão** | 0.1.0 |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Versão** | 0.1.1 |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 > Os submódulos não estão inicializados no checkout local. As dependências de submódulos foram lidas diretamente dos repositórios upstream nos commits fixados pela tag.

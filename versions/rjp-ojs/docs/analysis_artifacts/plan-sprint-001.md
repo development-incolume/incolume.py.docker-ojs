@@ -3,12 +3,12 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-10 |
-| **Versão** | 0.3.1 |
+| **Versão** | 0.3.2 |
 | **Status** | Em execução (validação parcial; #7/#8 abertos; novas OS #22-#24) |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/9 (CLOSED; rastreio reativado por atualização deste plano) |
 | **Destino** | Operação/backup/deploy sem upgrade de versão OJS; otimização de tamanho da imagem |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo
