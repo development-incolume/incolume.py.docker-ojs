@@ -1,6 +1,6 @@
 [project]
 name = "rjp-ojs"
-version = "0.10.0a34"
+version = "0.10.0a35"
 description = "Imagem Docker do OJS/RJP (Revista Jurídica da Presidência) com nginx+PHP-FPM e PHP 8.2."
 readme = "README.md"
 authors = [
