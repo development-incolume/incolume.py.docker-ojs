@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.2 |
+| **Versão** | 0.1.3 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #47 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/47) |
@@ -30,7 +30,7 @@ com OJS 3.5.0-1, conteúdo SGBD/arquivos migrado, RJP/OJS operando com sucesso.
   `lib/pkp/composer.json` da tag `3_5_0-1`; release notes da linha 3.5.
 - **PHP (matriz do artefato):** mínimo 8.2 (`^8.2`); 8.3 recomendado; 8.4
   esperado por constraint, validar em homologação; < 8.2 incompatível.
-- **Decisão de PHP nesta sprint:** manter `php:8.2-fpm-alpine` (8.2.36), mínimo
+- **Decisão de PHP nesta sprint:** usar `php:8.3-fpm-alpine` (8.3.x), recomendado pela linha 3.5; mínimo 8.2
   suportado; migração de PHP fica em sprint própria (a confirmar/registrar).
 - **SGBD:** PostgreSQL 16-alpine.
 - **Conteúdo:** volumes existentes (`pgdata`, `db`, `private`, `public`,
@@ -74,7 +74,7 @@ com OJS 3.5.0-1, conteúdo SGBD/arquivos migrado, RJP/OJS operando com sucesso.
 |---|---|---|
 | `Dockerfile` | `ARG` inconsistente (`3_3_0-15` assets, `3_3_0-23` runtime) | Unificar em `3_5_0-1` |
 | `docker-compose.yml` / `dotenv` | default `3_3_0-23` | Ajustar para `3_5_0-1`; alinhar `IMAGE_TAG` |
-| Runtime | `php:8.2-fpm-alpine` (8.2.36) | Manter 8.2.36 |
+| Runtime | `php:8.3-fpm-alpine` (8.3.x) | PHP 8.3.x recomendado (linha 3.5); mínimo 8.2 |
 | DB/volumes | PostgreSQL 16; volumes existentes | Upgrade in-place com dados |
 | `pyproject.toml` (rjp-ojs) | versão do subprojeto (a confirmar) | Bump conforme regra (1 tarefa = 1 bump) |
 | `config.inc.php` | linha 3.5 (ajustado na sprint 025) | Preservar; validar contra template 3.5.0-1 |
@@ -136,21 +136,21 @@ T-002 build -----/
 
 ---
 
-### T-002 - Build da imagem OJS 3.5.0-1 (PHP 8.2.36)
+### T-002 - Build da imagem OJS 3.5.0-1 (PHP 8.3.x)
 
-**Título sugerido:** `[rjp-ojs][sprint-026] Build imagem OJS 3.5.0-1 com PHP 8.2.36-alpine`
+**Título sugerido:** `[rjp-ojs][sprint-026] Build imagem OJS 3.5.0-1 com PHP 8.3.x-alpine`
 
 **Escopo**
 - Unificar `OJS_VERSION=3_5_0-1` em Dockerfile (assets + runtime), compose e
   dotenv; remover drift de `ARG`.
-- Manter `php:8.2-fpm-alpine` e nginx.
+- Usar `php:8.3-fpm-alpine` e nginx.
 - Build `--no-cache` na primeira validação.
 
 **Critérios de aceite**
 - [ ] Build concluído sem erro.
 - [ ] Imagem contém OJS 3.5.0-1.
 - [ ] `OJS_VERSION` consistente em Dockerfile/compose/dotenv.
-- [ ] PHP 8.2.36/alpine confirmado.
+- [ ] PHP 8.3.x/alpine confirmado.
 - [ ] `nginx -t` e `php-fpm -t` OK.
 
 **Evidências**
