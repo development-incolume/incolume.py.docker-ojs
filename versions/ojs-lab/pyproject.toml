@@ -1,6 +1,6 @@
 [project]
 name = "ojs-lab"
-version = "0.10.0a21"
+version = "0.10.0a22"
 description = "Add your description here"
 readme = "README.md"
 authors = [
