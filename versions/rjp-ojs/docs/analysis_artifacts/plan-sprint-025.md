@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.2 |
+| **Versão** | 0.1.3 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #46 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/46) |
@@ -37,9 +37,9 @@ terminal da linha 3.5 é o patch mais recente (3.5.0-6, conforme artefato de
 - **PHP (matriz do artefato):** mínimo 8.2 (`^8.2`, platform 8.2.0);
   8.3 recomendado; 8.4 esperado por constraint, mas **validar em homologação**;
   < 8.2 incompatível.
-- **Decisão de PHP nesta sprint:** manter `php:8.2-fpm-alpine` (8.2.36), que
+- **Decisão de PHP nesta sprint:** usar `php:8.3-fpm-alpine` (8.3.x), recomendado pela linha 3.5, que
   atende o mínimo suportado, para isolar a variável da mudança de linha OJS.
-  Migração de runtime para 8.3/8.4 fica fora desta sprint e deve ser registrada
+  Validação de 8.4 fica fora desta sprint e deve ser registrada
   como demanda própria (a confirmar/registrar).
 - **SGBD:** PostgreSQL 16-alpine, driver `postgres` (compose atual).
 - **Fonte de conteúdo:** volumes existentes (`pgdata`, `db`, `private`,
@@ -92,7 +92,7 @@ terminal da linha 3.5 é o patch mais recente (3.5.0-6, conforme artefato de
 |---|---|---|
 | `Dockerfile` | `ARG OJS_VERSION` inconsistente (`3_3_0-15` assets, `3_3_0-23` runtime) | Unificar em `3_5_0-0` (assets + runtime) |
 | `docker-compose.yml` / `dotenv` | default `3_3_0-23` | Ajustar para `3_5_0-0`; alinhar `IMAGE_TAG` |
-| Runtime | `php:8.2-fpm-alpine` (8.2.36) | Manter 8.2.36 (mínimo suportado); 8.3 em sprint própria |
+| Runtime | `php:8.3-fpm-alpine` (8.3.x) | PHP 8.3.x (recomendado linha 3.5); 8.4 validar em sprint própria |
 | DB/volumes | PostgreSQL 16; `pgdata/db/private/public/config` existentes | Upgrade in-place com dados |
 | `pyproject.toml` (rjp-ojs) | versão do subprojeto (a confirmar) | Bump conforme regra (1 tarefa = 1 bump), mantendo unificação com a raiz |
 | `README.md` | declarava versão anterior | Atualizar para 3.5.0-0 após validação |
@@ -115,7 +115,7 @@ terminal da linha 3.5 é o patch mais recente (3.5.0-6, conforme artefato de
 ### Trilha crítica
 
 1. T-001 Backup/rollback.
-2. T-002 Ajustar versão e construir imagem OJS 3.5.0-0 + PHP 8.2.36.
+2. T-002 Ajustar versão e construir imagem OJS 3.5.0-0 + PHP 8.3.x.
 3. T-003 Revisar `config.inc.php` para a linha 3.5.
 4. T-004 Executar upgrade (`ojs-upgrade`) sobre dados existentes.
 5. T-005 Validar runtime/web/versão.
@@ -161,14 +161,14 @@ T-003 config 3.5 ----------------/
 
 ---
 
-### T-002 - Build da imagem OJS 3.5.0-0 (PHP 8.2.36)
+### T-002 - Build da imagem OJS 3.5.0-0 (PHP 8.3.x)
 
-**Título sugerido:** `[rjp-ojs][sprint-025] Build imagem OJS 3.5.0-0 com PHP 8.2.36-alpine`
+**Título sugerido:** `[rjp-ojs][sprint-025] Build imagem OJS 3.5.0-0 com PHP 8.3.x-alpine`
 
 **Escopo**
 - Unificar `OJS_VERSION=3_5_0-0` em Dockerfile (assets + runtime), compose e
   dotenv; remover drift de `ARG`.
-- Manter base `php:8.2-fpm-alpine` e nginx.
+- Manter base `php:8.3-fpm-alpine` e nginx.
 - Build `--no-cache` na primeira validação; confirmar assets (Node 20/webpack).
 - Validar que o clone/submodule da tag `3_5_0-0` está íntegro.
 
@@ -176,7 +176,7 @@ T-003 config 3.5 ----------------/
 - [ ] Build concluído sem erro.
 - [ ] Imagem contém OJS 3.5.0-0.
 - [ ] `OJS_VERSION` consistente em Dockerfile/compose/dotenv.
-- [ ] PHP 8.2.36/alpine confirmado no container.
+- [ ] PHP 8.3.x/alpine confirmado no container.
 - [ ] `nginx -t` e `php-fpm -t` OK.
 - [ ] Build de assets concluído sem erro.
 
@@ -283,7 +283,7 @@ T-003 config 3.5 ----------------/
 
 **Escopo**
 - Atualizar este plano com status real, comandos e evidências.
-- Registrar pendências (PHP 8.3, migração 3.5.0-1) e decisão de próximos passos.
+- Registrar pendências (PHP 8.4, migração 3.5.0-1) e decisão de próximos passos.
 
 **Critérios de aceite**
 - [ ] Plano atualizado com status por tarefa.
@@ -301,7 +301,7 @@ T-003 config 3.5 ----------------/
   todos os pontos em T-002.
 - **Novas config ausentes** (`app_key`/`[schedule]`/`[cache]`). Mitigação: T-003.
 - **PHP 8.2 EOL** (a confirmar data na matriz oficial). Mitigação: registrar
-  migração para 8.3/8.4 em sprint própria.
+  validação/upgrade para 8.4 em sprint própria.
 - **`base_url`/`SERVERNAME` divergente** causando "host not allowed".
   Mitigação: validar em T-005.
 - **Plugins/tema incompatíveis na 3.5.** Mitigação: validar em T-006 e registrar
@@ -328,6 +328,6 @@ T-003 config 3.5 ----------------/
 - [ ] OJS 3.5.0-0 confirmado por `version.xml`; web e login funcionais.
 - [ ] Conteúdo migrado validado por amostragem; fluxos críticos verdes.
 - [ ] Rollback documentado e testável.
-- [ ] Pendências (PHP 8.3, 3.5.0-1) registradas como issues próprias.
+- [ ] Pendências (PHP 8.4, 3.5.0-1) registradas como issues próprias.
 - [ ] Issue de rastreio aberta antes da execução e fechada no commit final,
   com branch/worktree a partir de `develop` e bump de versão conforme regra.
