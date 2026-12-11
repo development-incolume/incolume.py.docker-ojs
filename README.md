@@ -274,6 +274,14 @@ _**Observação:** PHP 8.1 não recomendado para OJS <3.4, devido a problema com
 |:-------------------------------------------------------------------------------------------------------------------------|
 | Depende da sua versão inicial. A rota de atualização recomendada é:<br/> **2.x > 2.4.8-5 > 3.1.2-4 > 3.2.1-4 > 3.3.x-x** |
 
+## Atualização do OJS
+
+Para atualizar o OJS, siga o guia oficial de atualização do PKP: [Upgrade Guide](https://docs.pkp.sfu.ca/dev/upgrade-guide/en).
+
+> Para entender o processo de atualização, você deve primeiro determinar o tamanho da atualização “salto”. Um salto da versão3.3.0-6 para3.3.0-7 provavelmente pode ser feito com tempo mínimo de inatividade. No entanto, um salto de versão2.4 para3.2 será um processo longo e complexo, com maior risco de introdução de problemas.
+>
+> Você deve sempre executar atualizações em um ambiente de teste primeiro, mesmo ao atualizar de uma compilação para outra.
+
 ## Registro de Mudanças
 
 
