@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.1 |
+| **Versão** | 0.1.2 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #44 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/44) |
@@ -35,6 +35,20 @@ imagem otimizada.
 - **Backup obrigatório antes do upgrade.** Sem backup validado, não iniciar T-003.
 - **Não usar `OJS_CLI_INSTALL=1`** em instância já instalada.
 - **Sem commit de segredos.**
+
+
+## 2.1 Escopo de stack (sprint)
+
+| Componente | Versão/valor | Observação |
+|---|---|---|
+| OJS (alvo) | 3.4.0-11 (tag `3_4_0-11`) | Origem: 3.4.0-10 |
+| PHP (runtime) | 8.2.36 (`php:8.2-fpm-alpine`) | PHP 8.2.36 (conservador; linha 3.3/3.4). Não usar 8.3 na linha 3.4 sem validação oficial. |
+| Alpine (base) | Alpine (base da imagem `php` oficial `-alpine`; versão exata a confirmar no build) | Confirmar tag/digest no build |
+| Web server | nginx (Alpine) + php-fpm | Conforme stack do subprojeto |
+| PostgreSQL | 16-alpine (`postgres:16-alpine`) | Driver: PostgreSQL (driver `pgsql`/`pdo_pgsql`) |
+| Framework PHP | pkp-lib (framework OJS/PKP) + Laravel (versão conforme `lib/pkp/composer.lock` da tag alvo) + Smarty/templates (conforme linha) | Confirmar versões no `composer.lock` da tag OJS alvo |
+| Plugins | Plugins padrão do OJS (tag alvo) + plugins locais `rjp-ojs` (validar compatibilidade na migração) | Sem upgrade fora da linha alvo |
+| Node/build assets | Conforme toolchain da tag OJS alvo | Ver `package.json`/lock da tag |
 
 ## 3. Critério de sucesso
 

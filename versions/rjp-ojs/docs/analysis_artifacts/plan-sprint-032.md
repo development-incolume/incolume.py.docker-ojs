@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-08 |
-| **Versão** | 0.1.1 |
+| **Versão** | 0.1.2 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/12 |
@@ -26,6 +26,20 @@ Atualizar o runtime da imagem Docker de PHP 8.4 para PHP 8.6 no ambiente `rjp-oj
 | 8.6 | 2026-11-19 | 2028-12-31 | 2030-12-31 | Suportada (branch mais recente) |
 
 **Leitura:** PHP 8.4 permanece com suporte de segurança até 2028-12-31, mas o suporte ativo termina em 2026-12-31. PHP 8.6 amplia a janela (ativo até 2028-12-31, segurança até 2030-12-31).
+
+
+## 2.1 Escopo de stack (sprint)
+
+| Componente | Versão/valor | Observação |
+|---|---|---|
+| OJS (alvo) | 3.5.0-6 (tag `3_5_0-6`) | Atualização de runtime PHP (sem migração de versão OJS) |
+| PHP (runtime) | 8.6.x (`php:8.6-fpm-alpine`) — alvo; origem 8.4.x | Conforme objetivo da sprint (8.4 → 8.6) |
+| Alpine (base) | Alpine (base da imagem `php` oficial `-alpine`; versão exata a confirmar no build) | Confirmar tag/digest no build |
+| Web server | nginx (Alpine) + php-fpm | Conforme stack do subprojeto |
+| PostgreSQL | 16-alpine | Driver: PostgreSQL (driver `pgsql`/`pdo_pgsql`) |
+| Framework PHP | pkp-lib (framework OJS/PKP) + Laravel (versão conforme `lib/pkp/composer.lock` da tag 3.5.0-6) + Smarty/templates (conforme linha) | Confirmar versões no `composer.lock` da tag OJS alvo |
+| Plugins | Plugins padrão do OJS 3.5.0-6 + plugins locais `rjp-ojs` (validar compatibilidade) | Sem upgrade fora da linha alvo |
+| Node/build assets | Conforme toolchain da tag OJS 3.5.0-6 | Ver `package.json`/lock da tag |
 
 ## 3. Premissas e restrições
 
