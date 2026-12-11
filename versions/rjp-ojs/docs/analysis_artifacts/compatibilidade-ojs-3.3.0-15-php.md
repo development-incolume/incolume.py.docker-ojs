@@ -9,6 +9,9 @@
 | **Data de corte** | **02/12/2026** |
 | **Método** | `docs/README.md` da tag, `composer.json` do `pkp-lib`, `.travis.yml`, release notes oficiais, NVD/CVE e advisories do PHP |
 | **Escopo** | Compatibilidade com a linguagem PHP, CVEs do OJS 3.3.0-15, CVEs do runtime PHP e dependências de terceiros |
+| **Versão** | 0.1.0 |
+| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ---
 

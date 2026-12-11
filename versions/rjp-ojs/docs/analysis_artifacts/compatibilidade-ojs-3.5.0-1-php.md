@@ -9,6 +9,9 @@
 | **Escopo** | Compatibilidade OJS 3.5.0-1 × PHP; orientação de migração incremental do subprojeto `versions/rjp-ojs` |
 | **Método** | Leitura de fontes oficiais PKP (GitHub raw) + estado local de `versions/rjp-ojs` + guia de upgrade PKP |
 | **Lacuna de governança** | `AGENTS.md` ausente na raiz do repositório na data de corte; nenhuma issue/branch de rastreio criada nesta análise |
+| **Versão** | 0.1.0 |
+| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ---
 

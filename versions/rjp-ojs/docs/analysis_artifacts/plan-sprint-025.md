@@ -3,13 +3,15 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.0 |
+| **Versão** | 0.1.1 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #46 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/46) |
 | **Sprint anterior** | Sprint 024 (migração OJS 3.4.0-11 -> 3.4.0-12; `plan-sprint-024.md` não localizado no diretório na data deste plano — a confirmar) |
 | **Artefato base** | `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.5.0-0-php.md` |
 | **Destino** | Migração completa de OJS **3.4.0-12** para OJS **3.5.0-0** (tag `3_5_0-0`), imagem Docker compatível, banco/conteúdo migrados, RJP/OJS operando com sucesso nesta versão intermediária da linha 3.5 |
+| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo
 
