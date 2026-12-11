@@ -9,7 +9,7 @@
 | **Data do levantamento** | 02/12/2026 |
 | **Método** | Manifestos (`package.json`, `package-lock.json`, `composer.json`, `composer.lock`, `.gitmodules`, README, workflows) e manifestos dos submódulos nos commits fixados |
 | **Observação** | Os submódulos não estão inicializados (diretórios vazios), e `node_modules`/`vendor` não estão presentes. As versões abaixo vêm dos manifestos/locks e do conteúdo upstream nos commits fixados. |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ---

@@ -3,14 +3,14 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-08 |
-| **Versão** | 0.1.2 |
+| **Versão** | 0.1.3 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/12 |
 | **Roadmap** | Sprints 002–031 projetadas a partir dos documentos de compatibilidade em `versions/rjp-ojs/docs/analysis_artifacts/`; Sprint 032 = última fase (atualização de PHP) |
 | **Referência PHP** | https://www.php.net/supported-versions.php (consultado em 2026-12-08) |
 | **Destino** | Atualizar runtime PHP 8.4 → 8.6 mantendo OJS 3.5.0-6 e dados existentes |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo

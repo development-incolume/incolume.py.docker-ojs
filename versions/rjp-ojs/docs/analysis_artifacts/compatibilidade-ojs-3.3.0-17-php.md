@@ -9,8 +9,8 @@
 | **Escopo** | Compatibilidade OJS 3.3.0-17 × PHP; orientação de migração do subprojeto `versions/rjp-ojs` a partir de OJS 3.3.0-16 |
 | **Método** | Leitura de fontes oficiais PKP + estado local de `versions/rjp-ojs` (`Dockerfile`, `docker-compose.yml`, `dotenv`, `README.md`, `pyproject.toml`) + docs locais de 3.3.0-15/16 |
 | **Lacuna de governança** | `AGENTS.md` ausente na raiz do repositório na data de corte; nenhuma issue/branch de rastreio criada nesta análise |
-| **Versão** | 0.1.0 |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Versão** | 0.1.1 |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ---

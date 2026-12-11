@@ -3,14 +3,14 @@
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-11 |
-| **Versão** | 0.1.2 |
+| **Versão** | 0.1.3 |
 | **Status** | Proposto |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio** | #33 (https://github.com/development-incolume/incolume.py.docker-ojs/issues/33) |
 | **Sprint anterior** | Sprint 011 (`plan-sprint-011.md`; origem 3.3.0-24 -> 3.3.0-25, a confirmar) |
 | **Artefato base** | `versions/rjp-ojs/docs/analysis_artifacts/compatibilidade-ojs-3.4.0-0-php.md` |
 | **Destino** | Migração de linha OJS 3.3.0-25 -> 3.4.0-0 (tag `3_4_0-0`), com imagem Docker compatível, banco/conteúdo migrado e validação de plataforma PHP |
-| **Autor** | Britodfbr <brito@incolume.com.br> |
+| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
 ## 1. Objetivo
