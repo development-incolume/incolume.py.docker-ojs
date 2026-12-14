@@ -293,6 +293,13 @@ _**Observação:** PHP 8.1 não recomendado para OJS <3.4, devido a problema com
 ## Licenças de Software
 
 
+## Referências oficiais
+
+- Documentação de desenvolvimento (PKP): https://docs.pkp.sfu.ca/dev/
+- Download do OJS (PKP): https://pkp.sfu.ca/software/ojs/download/
+- Imagens Docker oficiais do OJS (Docker Hub): https://hub.docker.com/r/pkpofficial/ojs/tags
+- Repositório oficial do OJS (GitHub): https://github.com/pkp/ojs.git
+
 # Considerações Finais
 
 O branch docker-ojs serve como uma base sólida para qualquer desenvolvimento ou personalização no ambiente OJS. Manter esse branch atualizado é fundamental para garantir que qualquer alteração posterior não comprometa as configurações originais. Certifique-se de documentar qualquer mudança significativa realizada neste branch para facilitar a colaboração e a manutenção futuras.
