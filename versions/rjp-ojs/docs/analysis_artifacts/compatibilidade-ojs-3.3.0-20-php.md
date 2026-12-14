@@ -4,12 +4,13 @@
 |-------|-------|
 | **Objeto** | Open Journal Systems **3.3.0-20** (tag `3_3_0-20`) |
 | **Release** | `3.3.0.20` — 2024-11-29 |
-| **Fonte oficial** | `docs/release-notes/README-3.3.0`, `dbscripts/xml/version.xml`, `lib/pkp/composer.json` (tag `3_3_0-20`, PKP) |
+| **Fonte oficial** | `dbscripts/xml/version.xml` (tag `3_3_0-20`, PKP); `lib/pkp/composer.json` (tag `3_3_0-20`); `config.TEMPLATE.inc.php` (tag `3_3_0-20`); `docs/README.md` ausente na tag `3_3_0-20` (GitHub raw 404 na data de corte) |
 | **Data de corte** | **2026-12-08** |
 | **Escopo** | Compatibilidade OJS 3.3.0-20 × PHP; orientação de migração do subprojeto `versions/rjp-ojs` a partir de OJS 3.3.0-19 |
 | **Método** | Leitura de fontes oficiais PKP + estado local de `versions/rjp-ojs` + docs locais anteriores |
 | **Lacuna de governança** | `AGENTS.md` ausente na raiz do repositório na data de corte; nenhuma issue/branch de rastreio criada nesta análise |
 | **Versão** | 0.1.1 |
+| **Status** | Rascunho t?cnico |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 

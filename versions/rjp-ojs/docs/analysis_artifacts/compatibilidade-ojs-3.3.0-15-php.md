@@ -4,12 +4,13 @@
 |-------|-------|
 | **Objeto** | Open Journal Systems **3.3.0-15** (tag `3_3_0-15`) |
 | **Commit da tag** | `23b233967f44367d001516b1d4827df435195b9f` |
-| **Data de lançamento** | 27/06/2023 |
+| **Data de lançamento** | 2023-06-27 |
 | **Fonte de referência PHP** | <https://www.php.net/supported-versions.php> e <https://www.php.net/eol.php> |
-| **Data de corte** | **02/12/2026** |
+| **Data de corte** | **2026-12-02** |
 | **Método** | `docs/README.md` da tag, `composer.json` do `pkp-lib`, `.travis.yml`, release notes oficiais, NVD/CVE e advisories do PHP |
 | **Escopo** | Compatibilidade com a linguagem PHP, CVEs do OJS 3.3.0-15, CVEs do runtime PHP e dependências de terceiros |
 | **Versão** | 0.1.1 |
+| **Status** | Rascunho t?cnico |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 
@@ -31,17 +32,17 @@ Conforme solicitado, o relatório **não trata como proteção válida** os *sec
 
 Cada branch tem **2 anos de suporte ativo** (bugs + segurança) e **2 anos adicionais apenas para segurança crítica**, totalizando 4 anos.
 
-| Branch | Lançamento inicial | Suporte ativo até | Suporte de segurança até | Situação em 02/12/2026 |
+| Branch | Lançamento inicial | Suporte ativo até | Suporte de segurança até | Situação em 2026-12-02 |
 |--------|--------------------|-------------------|--------------------------|-------------------------|
-| **8.6** | 19/11/2026 | 31/12/2028 | 31/12/2030 | **Ativo** |
-| **8.5** | 20/11/2025 | 31/12/2027 | 31/12/2029 | **Ativo** |
-| **8.4** | 21/11/2024 | 31/12/2026 *(em 28 dias)* | 31/12/2028 | **Ativo** (ativo vence em 28 dias) |
-| **8.3** | 23/11/2023 | 31/12/2025 *(vencido)* | 31/12/2027 | **Somente security fixes** |
-| **8.2** | 08/12/2022 | 31/12/2024 *(vencido)* | **31/12/2026 *(em 28 dias)*** | **Somente security fixes; EOL em 28 dias** |
-| 8.1 | 02/12/2021 | — | 31/12/2025 *(11 meses atrás)* | **EOL** |
-| 8.0 | 26/11/2020 | — | 26/11/2023 *(3 anos atrás)* | **EOL** |
-| 7.4 | 28/11/2019 | — | 28/11/2022 *(4 anos atrás)* | **EOL** |
-| 7.3 | 06/12/2018 | — | 06/12/2021 *(4 anos, 11 meses atrás)* | **EOL** |
+| **8.6** | 2026-11-19 | 2028-12-31 | 2030-12-31 | **Ativo** |
+| **8.5** | 2025-11-20 | 2027-12-31 | 2029-12-31 | **Ativo** |
+| **8.4** | 2024-11-21 | 2026-12-31 *(em 28 dias)* | 2028-12-31 | **Ativo** (ativo vence em 28 dias) |
+| **8.3** | 2023-11-23 | 2025-12-31 *(vencido)* | 2027-12-31 | **Somente security fixes** |
+| **8.2** | 2022-12-08 | 2024-12-31 *(vencido)* | **2026-12-31 *(em 28 dias)*** | **Somente security fixes; EOL em 28 dias** |
+| 8.1 | 2021-12-02 | — | 2025-12-31 *(11 meses atrás)* | **EOL** |
+| 8.0 | 2020-11-26 | — | 2023-11-26 *(3 anos atrás)* | **EOL** |
+| 7.4 | 2019-11-28 | — | 2022-11-28 *(4 anos atrás)* | **EOL** |
+| 7.3 | 2018-12-06 | — | 2021-12-06 *(4 anos, 11 meses atrás)* | **EOL** |
 
 **Leitura direta:** em 02/12/2026, as únicas branches com suporte são **8.3, 8.4, 8.5 e 8.6**. A **8.2 expira em 28 dias**. As branches que o OJS 3.3 declara suportar (7.3–8.2) estão **todas em EOL ou a 28 dias do EOL**.
 
@@ -81,17 +82,17 @@ Ou seja: **testado** até 8.2.0, mas **documentado** apenas até 8.0.
 
 Legenda: ✅ suportado/testado · ⚠️ funciona com ressalvas · ❌ não suportado
 
-| PHP | Docs da tag | CI da tag | Suporte PHP em 02/12/2026 | Veredito para o 3.3.0-15 |
+| PHP | Docs da tag | CI da tag | Suporte PHP em 2026-12-02 | Veredito para o 3.3.0-15 |
 |-----|-------------|-----------|---------------------------|---------------------------|
-| **7.3** | ✅ | ✅ | EOL desde 06/12/2021 | ⚠️ Roda, mas **inseguro** (sem patches) |
-| **7.4** | ✅ | ✅ | EOL desde 28/11/2022 | ⚠️ Roda, mas **inseguro** |
-| **8.0** | ✅ | ✅ | EOL desde 26/11/2023 | ⚠️ Roda, mas **inseguro** |
-| **8.1** | ❌ | ✅ | EOL desde 31/12/2025 | ⚠️ Roda com bugs conhecidos; **inseguro** |
-| **8.2** | ❌ | ✅ (8.2.0) | Security até **31/12/2026** | ⚠️ **Melhor opção "as-is"**, mas exige 8.2.36 e expira em 28 dias |
-| **8.3** | ❌ | ❌ | Security até 31/12/2027 | ❌ Não suportado pela linha 3.3 |
-| **8.4** | ❌ | ❌ | Ativo até 31/12/2026 | ❌ Não suportado pela linha 3.3 |
-| **8.5** | ❌ | ❌ | Ativo até 31/12/2027 | ❌ Não suportado pela linha 3.3 |
-| **8.6** | ❌ | ❌ | Ativo até 31/12/2028 | ❌ Não suportado pela linha 3.3 |
+| **7.3** | ✅ | ✅ | EOL desde 2021-12-06 | ⚠️ Roda, mas **inseguro** (sem patches) |
+| **7.4** | ✅ | ✅ | EOL desde 2022-11-28 | ⚠️ Roda, mas **inseguro** |
+| **8.0** | ✅ | ✅ | EOL desde 2023-11-26 | ⚠️ Roda, mas **inseguro** |
+| **8.1** | ❌ | ✅ | EOL desde 2025-12-31 | ⚠️ Roda com bugs conhecidos; **inseguro** |
+| **8.2** | ❌ | ✅ (8.2.0) | Security até **2026-12-31** | ⚠️ **Melhor opção "as-is"**, mas exige 8.2.36 e expira em 28 dias |
+| **8.3** | ❌ | ❌ | Security até 2027-12-31 | ❌ Não suportado pela linha 3.3 |
+| **8.4** | ❌ | ❌ | Ativo até 2026-12-31 | ❌ Não suportado pela linha 3.3 |
+| **8.5** | ❌ | ❌ | Ativo até 2027-12-31 | ❌ Não suportado pela linha 3.3 |
+| **8.6** | ❌ | ❌ | Ativo até 2028-12-31 | ❌ Não suportado pela linha 3.3 |
 
 ### Conclusão da matriz
 
@@ -142,7 +143,7 @@ Todas as faixas abaixo **incluem** o 3.3.0-15 (lançado em 27/06/2023).
 | **CVE-2024-25438** | XSS armazenado (Submissão / *Add Discussion*) | 6.1 | 3.3 | Release posterior da linha 3.3 | — |
 | **CVE-2024-7902** | Open redirect (`/login/signOut?source=`) | 6.1 / 4.3 | `≤ 3.4.0-6` | Release posterior | — |
 | **CVE-2025-13469** | XSS em `plugins/paymethod/manual/templates/paymentForm.tpl` | 4.8 / 2.4 | 3.3.0 / 3.4.0 / 3.5.0 | Release posterior (`pkp-lib` #12022) | Exige papel elevado |
-| **CVE-2026-111609** | IDOR entre revistas em assinaturas (`editSubscription`/`updateSubscription`) | 5.1 | `≤ 3.5.0-5` | 3.5.0-6 / 3.3.0-24 (previsto) | Publicado em 16/10/2026; PoC pública |
+| **CVE-2026-111609** | IDOR entre revistas em assinaturas (`editSubscription`/`updateSubscription`) | 5.1 | `≤ 3.5.0-5` | 3.5.0-6 / 3.3.0-24 (previsto) | Publicado em 2026-10-16; PoC pública |
 
 ### 5.2 Falha sem CVE atribuído — "add reviewer" → Site Administrator
 
@@ -153,8 +154,8 @@ Todas as faixas abaixo **incluem** o 3.3.0-15 (lançado em 27/06/2023).
 | **Impacto** | Um editor envia o formulário de "adicionar revisor" com `userGroupId` de **Site Administrator** e a conta vira admin de todo o site |
 | **Afeta** | OJS **3.3, 3.4 e 3.5** (inclui o 3.3.0-15) |
 | **Fix** | Patch oficial: `pkp-lib` PR **#13486.diff** (linha 3.3); release prevista **3.3.0-24** |
-| **Estado em 16/10/2026** | Pacotes oficiais de download ainda **não** incluíam o fix; apenas o patch |
-| **Exploração observada** | Caso real documentado em 15/10/2026: conta antiga promovida a admin e tentativa de instalar `RqcCall.inc.php` como backdoor |
+| **Estado em 2026-10-16** | Pacotes oficiais de download ainda **não** incluíam o fix; apenas o patch |
+| **Exploração observada** | Caso real documentado em 2026-10-15: conta antiga promovida a admin e tentativa de instalar `RqcCall.inc.php` como backdoor |
 
 ### 5.3 Contexto de exploração
 
@@ -174,8 +175,8 @@ Como o OJS 3.3.0-15 só roda em PHP 7.3–8.2, interessam os CVEs que atingem es
 
 | CVE | Tipo | CVSS | Afeta | Corrigido em | KEV |
 |-----|------|------|-------|--------------|-----|
-| **CVE-2026-109618** | RCE não autenticado ("php2shell") | **9.2** | PHP 5.4+ (mod_php, FPM, CGI, FrankenPHP, LiteSpeed) | **8.2.35**, 8.3.36, 8.4.27, 8.5.12 | ✅ 26/10/2026 |
-| **CVE-2026-109619** | RCE não autenticado ("php2shell") | **9.2** | PHP 5.4+ | **8.2.35**, 8.3.36, 8.4.27, 8.5.12 | ✅ 26/10/2026 |
+| **CVE-2026-109618** | RCE não autenticado ("php2shell") | **9.2** | PHP 5.4+ (mod_php, FPM, CGI, FrankenPHP, LiteSpeed) | **8.2.35**, 8.3.36, 8.4.27, 8.5.12 | ✅ 2026-10-26 |
+| **CVE-2026-109619** | RCE não autenticado ("php2shell") | **9.2** | PHP 5.4+ | **8.2.35**, 8.3.36, 8.4.27, 8.5.12 | ✅ 2026-10-26 |
 | **CVE-2026-115560** | Validação de entrada → RCE / modificação de arquivo / corrupção de sessão / DoS | **9.2** | 8.2–8.5 | **8.2.36**, 8.3.37, 8.4.28, 8.5.13, 8.6.0 | — |
 | **CVE-2026-126714** | TOCTOU em sessão → RCE ("phpAfterShell") | **9.2** | 8.2–8.5 | **8.2.36**, 8.3.37, 8.4.28, 8.5.13, 8.6.0 | — |
 | **CVE-2026-129289** | Interpretação inconsistente de HTTP → execução de código (FastCGI) | **9.2** | 8.2–8.5 | **8.2.36**, 8.3.37, 8.4.28, 8.5.13, 8.6.0 | — |
@@ -208,7 +209,7 @@ Branches 7.3, 7.4, 8.0 e 8.1 **não recebem mais correções**. Qualquer CVE pub
 | `league/flysystem` | `^1.0` | **EOL** | Sem patches |
 | `slim/slim` | `3.*` | **EOL** | Sem patches |
 | `moment` (JS) | `^2.27.0` (2.29.1) | Legado | CVE-2022-24785 (path traversal, 2.29.2) e CVE-2022-31129 (ReDoS, 2.29.4) |
-| `vue` (JS) | `^2.6.12` | **EOL desde 31/12/2023** | Sem patches de segurança |
+| `vue` (JS) | `^2.6.12` | **EOL desde 2023-12-31** | Sem patches de segurança |
 | `chart.js` (JS) | `^2.9.4` | **EOL** | Sem patches |
 | `jquery` (JS) | `3.5` | Antigo | Recomendado 3.7.1 |
 
@@ -222,12 +223,12 @@ Branches 7.3, 7.4, 8.0 e 8.1 **não recebem mais correções**. Qualquer CVE pub
 
 | Ativo | Data-limite | Situação | Impacto |
 |-------|-------------|----------|---------|
-| **PHP 8.2** | **31/12/2026** | **Vence em 28 dias** | É o **último** PHP oficialmente compatível com OJS 3.3 |
-| PHP 8.1 | 31/12/2025 | Vencido há 11 meses | Sem patches |
-| PHP 8.0 | 26/11/2023 | Vencido há 3 anos | Sem patches |
-| PHP 7.4 | 28/11/2022 | Vencido há 4 anos | Sem patches |
-| PHP 7.3 | 06/12/2021 | Vencido há ~5 anos | Sem patches |
-| OJS 3.3 (LTS) | — | 3.3.0-15 é **8 releases** atrás da 3.3.0-23 (18/09/2026) | Sem os fixes de 2023–2026 |
+| **PHP 8.2** | **2026-12-31** | **Vence em 28 dias** | É o **último** PHP oficialmente compatível com OJS 3.3 |
+| PHP 8.1 | 2025-12-31 | Vencido há 11 meses | Sem patches |
+| PHP 8.0 | 2023-11-26 | Vencido há 3 anos | Sem patches |
+| PHP 7.4 | 2022-11-28 | Vencido há 4 anos | Sem patches |
+| PHP 7.3 | 2021-12-06 | Vencido há ~5 anos | Sem patches |
+| OJS 3.3 (LTS) | — | 3.3.0-15 é **8 releases** atrás da 3.3.0-23 (2026-09-18) | Sem os fixes de 2023–2026 |
 
 ### 8.2 Fixes já publicados (excluídos do risco residual)
 
@@ -261,7 +262,7 @@ Estes CVEs **têm correção disponível** e, portanto, não entram na conta de 
 | Compatibilidade funcional com PHP suportado | ❌ Nenhuma branch com suporte (8.3+) é oficialmente compatível com OJS 3.3 |
 | Compatibilidade com PHP 8.2 | ⚠️ Funciona com 8.2.36, mas com bugs históricos e EOL em 28 dias |
 | Segurança do OJS 3.3.0-15 | ❌ **Crítica** — XXE 9.8, escalação de privilégio, CSRF/XSS/RCE, ataques automatizados citados pela PKP |
-| Segurança do runtime PHP | ❌ **Crítica** em 7.3–8.1; ⚠️ aceitável apenas em 8.2.36 até 31/12/2026 |
+| Segurança do runtime PHP | ❌ **Crítica** em 7.3–8.1; ⚠️ aceitável apenas em 8.2.36 até 2026-12-31 |
 | Dependências de terceiros | ❌ Várias EOL sem patches |
 | **Risco residual global** | 🔴 **CRÍTICO** |
 
@@ -289,7 +290,7 @@ Estes CVEs **têm correção disponível** e, portanto, não entram na conta de 
 | Se… | Então… |
 |-----|--------|
 | Precisa manter 3.3.0-15 por compatibilidade | É **dívida de segurança crítica**; trate como sistema legado isolado, com WAF e sem exposição pública |
-| Pode atualizar dentro da linha 3.3 | Vá para **3.3.0-23/24** + **PHP 8.2.36** (válido até 31/12/2026) |
+| Pode atualizar dentro da linha 3.3 | Vá para **3.3.0-23/24** + **PHP 8.2.36** (válido até 2026-12-31) |
 | Precisa de sustentabilidade | Migre para **OJS 3.5 LTS + PHP 8.3+** |
 
 ---

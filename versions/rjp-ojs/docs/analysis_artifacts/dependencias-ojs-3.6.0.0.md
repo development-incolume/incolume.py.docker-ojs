@@ -2,11 +2,12 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Projeto analisado** | `C:\Users\ricardobn\projetos\ojs-official` |
+| **Projeto analisado** | ``ojs/` (raiz do workspace)-official` |
 | **Produto** | Open Journal Systems (OJS) — repositório oficial `pkp/ojs` |
 | **Versão** | `3.6.0.0` (tag `3_6_0-0`, release `3.6.0`).1 |
+| **Status** | Rascunho t?cnico |
 | **Branch / commit** | `main` / `1ecda99591ab1ec80e585e1ff776796c56f4f815` (2026-12-01) |
-| **Data do levantamento** | 02/12/2026 |
+| **Data do levantamento** | 2026-12-02 |
 | **Método** | Manifestos (`package.json`, `package-lock.json`, `composer.json`, `composer.lock`, `.gitmodules`, README, workflows) e manifestos dos submódulos nos commits fixados |
 | **Observação** | Os submódulos não estão inicializados (diretórios vazios), e `node_modules`/`vendor` não estão presentes. As versões abaixo vêm dos manifestos/locks e do conteúdo upstream nos commits fixados. |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |

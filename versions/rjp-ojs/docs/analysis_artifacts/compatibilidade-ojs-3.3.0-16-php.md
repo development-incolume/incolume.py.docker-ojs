@@ -8,8 +8,9 @@
 | **Data de corte** | **2026-12-08** |
 | **Escopo** | Compatibilidade OJS 3.3.0-16 × PHP; orientação de migração do subprojeto `versions/rjp-ojs` a partir de OJS 3.3.0-15 |
 | **Método** | Leitura do código/config local (`Dockerfile`, `docker-compose.yml`, `dotenv`, `README.md`, `pyproject.toml`) + fontes oficiais PKP + doc local `compatibilidade-ojs-3.3.0-15-php.md` |
-| **Lacuna de governança** | `AGENTS.md` não encontrado na raiz do repositório (`C:\Users\ricardobn\projetos\ojs`) na data de corte; nenhuma issue/branch de rastreio foi criada nesta análise |
+| **Lacuna de governança** | `AGENTS.md` não encontrado na raiz do repositório (``ojs/` (raiz do workspace)`) na data de corte; nenhuma issue/branch de rastreio foi criada nesta análise |
 | **Versão** | 0.1.1 |
+| **Status** | Rascunho t?cnico |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 

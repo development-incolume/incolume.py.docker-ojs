@@ -2,12 +2,13 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Projeto de origem** | `C:\Users\ricardobn\projetos\ojs-official` |
+| **Projeto de origem** | ``ojs/` (raiz do workspace)-official` |
 | **Produto** | Open Journal Systems (OJS) — upstream `pkp/ojs` |
 | **Versão localizada** | **`3.3.0.15`** (tag `3_3_0-15`, release `3.3.0`, data `2023-06-27`) |
+| **Status** | Rascunho t?cnico |
 | **Commit da tag** | `23b233967f44367d001516b1d4827df435195b9f` |
 | **Como foi localizada** | O clone local aponta para o fork `incolumepy-prospections/ojs` (sem tags). A tag foi obtida do upstream via `git fetch --depth 1 --no-tags https://github.com/pkp/ojs.git refs/tags/3_3_0-15` e lida em `FETCH_HEAD`, **sem checkout** (o working tree permaneceu em `main`/3.6.0.0). |
-| **Data do levantamento** | 02/12/2026 |
+| **Data do levantamento** | 2026-12-02 |
 | **Método** | `git show FETCH_HEAD:<arquivo>`, `git ls-tree`, locks/manifestos da tag e manifestos dos submódulos nos commits fixados |
 | **Versão** | 0.1.1 |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
