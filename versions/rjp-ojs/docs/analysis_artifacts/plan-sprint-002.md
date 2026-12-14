@@ -84,10 +84,10 @@ T-006 preparação otimização ------------------------------------------------
 
 **Escopo**
 - **Realizar backup antes de iniciar** qualquer alteração/upgrade.
-- Backup do PostgreSQL (pg_dump) salvo em ssets/bkp/ (raiz do
+- Backup do PostgreSQL (pg_dump) salvo em `assets/bkp/` (raiz do
   repositório), nomenclatura: 
 jp-ojs-db-ojs-<ojs-version>.sql
-  (ex.: ssets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql).
+  (ex.: `assets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql`).
 - Cópia/backup de 
 olumes/private, 
 olumes/public, 
@@ -95,12 +95,12 @@ olumes/config/config.inc.php.
 - Registrar procedimento de rollback.
 
 **Critérios de aceite**
-- [ ] Dump PostgreSQL gerado em ssets/bkp/rjp-ojs-db-ojs-<ojs-version>.sql e validado.
+- [ ] Dump PostgreSQL gerado em `assets/bkp/rjp-ojs-db-ojs-<ojs-version>.sql` e validado.
 - [ ] Backup de arquivos/config concluído.
 - [ ] Passos de rollback documentados.
 
 **Evidências**
-- Caminho do backup (ssets/bkp/...), tamanho/hash (quando aplicável), data/hora.
+- Caminho do backup (`assets/bkp/...`), tamanho/hash (quando aplicável), data/hora.
 
 ---
 
@@ -223,7 +223,7 @@ olumes/config/config.inc.php.
 ## 6. Runbook mínimo (rascunho)
 
 ```powershell
- # executar na raiz do reposit�rio (ojs/)
+ # executar na raiz do repositório (ojs/)
 # 0) Backup (obrigatório)
 docker compose -f versions/rjp-ojs/docker-compose.yml exec -T pgsql pg_dump -U ojs ojs > assets/bkp/rjp-ojs-db-ojs-3.3.0-16.sql
 
