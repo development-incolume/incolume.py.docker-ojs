@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Data** | 2026-12-10 |
+| **Data** | 2026-12-14 |
 | **Versão** | 0.3.2 |
 | **Status** | Em execução (validação parcial; #7/#8 abertos; novas OS #22-#24) |
 | **Subprojeto** | `versions/rjp-ojs` |
@@ -35,16 +35,21 @@ Verificação em 2026-12-10 (estado real via `gh issue list --state all`).
 | Issue | Título | Estado | Relação com Sprint 001 | Situação real | Próxima ação |
 |---:|---|---|---|---|---|
 | #9 | Planejar Sprint 001 rjp-ojs | CLOSED | Plano desta sprint | Plano existe; execução não concluída. | Manter como rastreio histórico; atualizar plano (este doc). |
-| #7 | Container ojs não permanece ativo (exit 127 / ojs-start CRLF) | OPEN | Bloqueia T-002/T-004 | **Parcial**. Fix `.gitattributes` (LF) commitado em `17e66bb`/mergeado em `develop` (`2fcba1e`); `git ls-files --eol` mostra `i/lf` nos scripts. **Validação 2026-12-10 falhou**: `docker compose up -d --build` construiu `incolume/rjp-ojs:0.10.0a15`, mas `ojs_app_rjp-ojs` ficou `Restarting (127)` com `ojs-start: not found` porque o working tree local estava com CRLF (`HAS_CR`). | Normalizar working tree/garantir LF no build, refazer up e validar `curl http://localhost:8081`. |
+| #7 | Container ojs n?o permanece ativo (exit 127 / ojs-start CRLF) | CLOSED | Bloqueia T-002/T-004 | Fechada (verifica??o 2026-12-14). | Conclu?da. |
 | #6 | Versão do projeto não é respeitada na execução (compose/env) | CLOSED | Consistência de tag/`OJS_VERSION` | **Regressão/drift**. `pyproject.toml=0.10.0a15`, mas `docker-compose.yml` default `IMAGE_TAG:-0.10.0a4` e `dotenv` `IMAGE_TAG=0.10.0a4`; compose/dotenv usam `OJS_VERSION=3_3_0-23` enquanto Sprint 001/Dockerfile alvo é `3_3_0-15`. | Tratar na OS #22. |
-| #8 | Falha reportada no build via docker compose (reproduzir/diagnosticar) | OPEN | Build reproduzível | **Parcial**. Build `docker compose up -d --build` passou em 2026-12-10 (imagem gerada). Falha atual observada é de runtime (#7/CRLF no working tree), não de build. | Documentar reprodução/evidência e fechar ou restringir escopo. |
+| #8 | Falha reportada no build via docker compose (reproduzir/diagnosticar) | CLOSED | Build reproduz?vel | Fechada (verifica??o 2026-12-14). | Conclu?da. |
 | #5 | Reduzir tamanho da imagem Docker | CLOSED | Otimização de tamanho | Dockerfile já tem multi-stage/limpezas; sem medição antes/depois registrada nesta validação. | Medir tamanho atual (`docker image ls`/`docker history`) e registrar. |
 | #3 | Remover configuração MySQL e ajustar metadata do subprojeto | CLOSED | Limpeza residual/metadata | **Aparentemente atendido**: compose sem MySQL/MariaDB (somente PostgreSQL); `pyproject.toml` com descrição. README/scripts não revalidados. | Revalidar residual MySQL em README/scripts se necessário. |
-| #2 | Confeccionar receita para imagem OJS + postgres | OPEN | Escopo guarda-chuva | Aberta; coberta parcialmente pelas OS/tarefas. | Manter como épico/guarda-chuva. |
+| #2 | Confeccionar receita para imagem OJS + postgres | OPEN | Escopo guarda-chuva / incorporada | Receita OJS+PostgreSQL existe em `versions/rjp-ojs`; validar crit?rio e fechar com evid?ncia. | T-007. |
 | #4 | Reorganizar estrutura do projeto | OPEN | Fora da Sprint 001 | Aberta, genérica. | Fora da Sprint 001. |
-| #22 | [OS] Alinhar IMAGE_TAG/OJS_VERSION ao alvo 3.3.0-15 e à versão do projeto | OPEN | T-001 / regressão #6 | **Nova OS** (2026-12-10). | Executar. |
-| #23 | [OS] T-003 Restaurar backup PostgreSQL do OJS | OPEN | T-003 | **Nova OS** (2026-12-10). | Executar após stack estável. |
-| #24 | [OS] T-004 Validar acesso web do OJS após restore | OPEN | T-004 | **Nova OS** (2026-12-10). | Executar após restore. |
+| #22 | [OS] Alinhar IMAGE_TAG/OJS_VERSION ao alvo 3.3.0-15 e ? vers?o do projeto | CLOSED | T-001 / regress?o #6 | Fechada (verifica??o 2026-12-14). | Conclu?da. |
+| #23 | [OS] T-003 Restaurar backup PostgreSQL do OJS | CLOSED | T-003 | Fechada (verifica??o 2026-12-14). | Conclu?da. |
+| #24 | [OS] T-004 Validar acesso web do OJS ap?s restore | CLOSED | T-004 | Fechada (verifica??o 2026-12-14). | Conclu?da. |
+| #26 | docs(rjp-ojs): corrigir metadados e higiene nos analysis_artifacts | OPEN | Incorporada (2026-12-14) | Pendente: faltam `Status` em 34 artefatos e h? 3 arquivos com caminho pessoal. | T-008. |
+| #27 | docs(rjp-ojs): corrigir caracteres de controle e U+FFFD em plan-sprint-002.md | OPEN | Incorporada (2026-12-14) | Pendente: BEL/U+FFFD ainda presentes no arquivo. | T-009. |
+| #18 | build: unificar release do repositorio na raiz | OPEN | Incorporada (2026-12-14) | Parcialmente atendida por commits (`a2fa15a`, bumps posteriores); falta evid?ncia/fechamento formal. | T-010. |
+| #16 | fatal: the remote end hung up unexpectedly | OPEN | Incorporada (2026-12-14) | Erro hist?rico de push (payload grande); registrar causa/mitiga??o e fechar. | T-011. |
+| #14 | conex?o web frontend | OPEN | Incorporada (2026-12-14) | Demanda vaga ("Nginx aceitar todas as conex?es"); esclarecer/atender crit?rio m?nimo e fechar ou registrar bloqueio. | T-012. |
 
 ## 4. Sequência e execução paralela
 
