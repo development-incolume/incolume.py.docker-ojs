@@ -4,12 +4,13 @@
 |-------|-------|
 | **Objeto** | Open Journal Systems **3.4.0-12** (tag `3_4_0-12`) |
 | **Release** | `3.4.0.12` — 2026-10-30 |
-| **Fonte oficial** | `dbscripts/xml/version.xml` (tag `3_4_0-12`, PKP); `lib/pkp/composer.json` (tag `3_4_0-12`); release notes da linha 3.4 |
+| **Fonte oficial** | `dbscripts/xml/version.xml` (tag `3_4_0-12`, PKP); `lib/pkp/composer.json` (tag `3_4_0-12`); `docs/release-notes/README-3.4.0` (tag alvo, PKP) |
 | **Data de corte** | **2026-12-08** |
 | **Escopo** | Compatibilidade OJS 3.4.0-12 × PHP; orientação de migração incremental do subprojeto `versions/rjp-ojs` |
 | **Método** | Leitura de fontes oficiais PKP (GitHub raw) + estado local de `versions/rjp-ojs` + guia de upgrade PKP |
 | **Lacuna de governança** | `AGENTS.md` ausente na raiz do repositório na data de corte; nenhuma issue/branch de rastreio criada nesta análise |
 | **Versão** | 0.1.1 |
+| **Status** | Rascunho t?cnico |
 | **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
 

@@ -10,6 +10,7 @@
 | **Método** | Leitura de fontes oficiais PKP (GitHub raw: version.xml, composer.json, release notes) + estado local de `versions/rjp-ojs` + guia de upgrade PKP; páginas docs.pkp.sfu.ca protegidas por Anubis (acesso indireto via release notebook/guia conhecido) |
 | **Lacuna** | `https://docs.pkp.sfu.ca/learning-ojs/about-ojs/en/#whats-new` e `https://docs.pkp.sfu.ca/dev/release-notebooks/en/3.5-release-notebook` retornaram bloqueio Anubis no fetch automático; conteúdo de 3.5.0-7 confirmado pelo `README-3.5.0` no tag oficial. |
 | **Versão** | 0.1.1 |
+| **Status** | Rascunho t?cnico |
 | **Autor** | Ricardo Brito do Nascimento (Britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Alfred (OpenCode) <dev@incolume.com.br> |
 
