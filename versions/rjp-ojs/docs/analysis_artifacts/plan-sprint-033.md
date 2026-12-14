@@ -1,21 +1,24 @@
-# Plano Sprint 032 — rjp-ojs (Atualização PHP 8.4 → 8.6 no OJS 3.5.0-6)
+# Plano Sprint 033 - rjp-ojs (Atualização PHP 8.4 → 8.6 no OJS 3.5.0-6)
 
 | Campo | Valor |
 |---|---|
 | **Data** | 2026-12-08 |
-| **Versão** | 0.1.3 |
+| **Versão** | 0.1.4 |
 | **Status** | Postergado (replanejado da Sprint 032) |
 | **Subprojeto** | `versions/rjp-ojs` |
 | **Issue de rastreio (plano)** | https://github.com/development-incolume/incolume.py.docker-ojs/issues/12 |
-| **Roadmap** | Sprints 002–031 projetadas a partir dos documentos de compatibilidade em `versions/rjp-ojs/docs/analysis_artifacts/`; Sprint 032 = última fase (atualização de PHP) |
+| **Roadmap** | Sprints 002-031 projetadas a partir dos documentos de compatibilidade em `versions/rjp-ojs/docs/analysis_artifacts/`; Sprint 032 = migração OJS 3.5.0-6 -> 3.5.0-7 (`plan-sprint-032.md`, issue #66); Sprint 033 = atualização de PHP 8.4 -> 8.6 (postergada) |
 | **Referência PHP** | https://www.php.net/supported-versions.php (consultado em 2026-12-08) |
 | **Destino** | Atualizar runtime PHP 8.4 → 8.6 mantendo OJS 3.5.0-6 e dados existentes |
-| **Autor** | Ricardo **Brito** do Nascimento (britodfbr) <brito@incolume.com.br> |
+| **Autor** | Ricardo Brito do Nascimento (Britodfbr) <brito@incolume.com.br> |
 | **Coautor** | Nefário OpenCode <dev@incolume.com.br> |
+| **Revisor** | Kevin <dev@incolume.com.br> |
 
 ## 1. Objetivo
 
-> **Posterga??o:** este plano foi postergado da Sprint 032 para a Sprint 033 (issue #65). Conte?do t?cnico preservado.
+> **Postergação:** este plano foi postergado da Sprint 032 para a Sprint 033 (issue #65). Conteúdo técnico preservado.
+>
+> **Atualização de referência (2026-12-14, issue #67):** a Sprint 032 foi replanejada para migração OJS 3.5.0-6 -> 3.5.0-7 (`plan-sprint-032.md`, issue #66). Esta Sprint 033 permanece como plano postergado para atualização de runtime PHP 8.4 -> 8.6.
 
 Atualizar o runtime da imagem Docker de PHP 8.4 para PHP 8.6 no ambiente `rjp-ojs` já migrado para OJS 3.5.0-6, preservando dados/volumes existentes.
 
@@ -35,7 +38,7 @@ Atualizar o runtime da imagem Docker de PHP 8.4 para PHP 8.6 no ambiente `rjp-oj
 | Componente | Versão/valor | Observação |
 |---|---|---|
 | OJS (alvo) | 3.5.0-6 (tag `3_5_0-6`) | Atualização de runtime PHP (sem migração de versão OJS) |
-| PHP (runtime) | 8.6.x (`php:8.6-fpm-alpine`) — alvo; origem 8.4.x | Conforme objetivo da sprint (8.4 → 8.6) |
+| PHP (runtime) | 8.6.x (`php:8.6-fpm-alpine`) - alvo; origem 8.4.x | Conforme objetivo da sprint (8.4 → 8.6) |
 | Alpine (base) | Alpine (base da imagem `php` oficial `-alpine`; versão exata a confirmar no build) | Confirmar tag/digest no build |
 | Web server | nginx (Alpine) + php-fpm | Conforme stack do subprojeto |
 | PostgreSQL | 16-alpine | Driver: PostgreSQL (driver `pgsql`/`pdo_pgsql`) |
@@ -88,9 +91,9 @@ T-002 backup/rollback -------------/
 
 ## 6. Tarefas detalhadas (prontas para abertura como issues)
 
-### T-001 — Validar compatibilidade OJS 3.5.0-6 × PHP 8.6
+### T-001 - Validar compatibilidade OJS 3.5.0-6 × PHP 8.6
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Validar compatibilidade do OJS 3.5.0-6 com PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Validar compatibilidade do OJS 3.5.0-6 com PHP 8.6`
 
 **Escopo**
 - Confirmar suporte/compatibilidade do OJS 3.5.0-6 com PHP 8.6 (docs PKP, release notes, issues).
@@ -99,16 +102,16 @@ T-002 backup/rollback -------------/
 **Critérios de aceite**
 - [ ] Matriz de compatibilidade registrada (fonte + data).
 - [ ] Lista de extensões/configurações PHP validada.
-- [ ] Bloqueios identificados (ou “sem bloqueio conhecido”).
+- [ ] Bloqueios identificados (ou "sem bloqueio conhecido").
 
 **Evidências**
 - Links oficiais, nota de compatibilidade no plano.
 
 ---
 
-### T-002 — Backup e rollback
+### T-002 - Backup e rollback
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Backup e rollback antes da atualização PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Backup e rollback antes da atualização PHP 8.6`
 
 **Escopo**
 - Backup de DB, `private`, `public`, `config`.
@@ -120,59 +123,59 @@ T-002 backup/rollback -------------/
 
 ---
 
-### T-003 — Atualizar Dockerfile/compose para PHP 8.6
+### T-003 - Atualizar Dockerfile/compose para PHP 8.6
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Atualizar runtime Docker para PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Atualizar runtime para PHP 8.6`
 
 **Escopo**
-- Trocar imagem base para `php:8.6-fpm-alpine` (ou tag equivalente validada).
-- Revisar extensões, pacotes de sistema e configurações PHP.
-- Manter `OJS_VERSION`/versão OJS inalterados (3.5.0-6).
+- Atualizar base para `php:8.6-fpm-alpine` (ou tag equivalente validada).
+- Revisar extensões/build deps (pdo_pgsql/pgsql, intl, gd, zip, xml, mbstring etc.).
+- Ajustar `docker-compose.yml`/dotenv se necessário.
 
 **Critérios de aceite**
 - [ ] Dockerfile/compose atualizados para PHP 8.6.
-- [ ] Build sem erro.
-- [ ] `php -v` = 8.6.x.
+- [ ] Build local passa.
 
 ---
 
-### T-004 — Build e smoke técnico
+### T-004 - Build e smoke técnico
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Build e smoke técnico PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Build e smoke técnico PHP 8.6`
 
 **Escopo**
-- Build da imagem.
-- Smoke: `php -v`, `php-fpm -t`, `nginx -t`, extensões carregadas.
+- `docker compose build --no-cache ojs`
+- `docker compose up -d`
+- Verificar `php -v`, módulos, logs.
 
 **Critérios de aceite**
 - [ ] Build ok.
-- [ ] Testes de configuração ok.
-- [ ] Extensões críticas presentes.
+- [ ] Container saudável.
+- [ ] PHP 8.6 confirmado.
 
 ---
 
-### T-005 — Subir stack e validar OJS 3.5.0-6
+### T-005 - Validar web/OJS com volumes existentes
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Validar OJS 3.5.0-6 em PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Validar OJS 3.5.0-6 no PHP 8.6`
 
 **Escopo**
-- Subir stack com volumes existentes.
-- Validar acesso web e operação básica.
+- Subir com volumes existentes.
+- Validar home, login, navegação básica, submissão/páginas críticas.
 
 **Critérios de aceite**
-- [ ] Container ativo.
-- [ ] HTTP/HTTPS respondem.
-- [ ] OJS 3.5.0-6 funcional.
+- [ ] OJS acessível.
+- [ ] Login funcional.
+- [ ] Sem erro crítico.
 
 ---
 
-### T-006 — Validar conteúdo e regressão
+### T-006 - Validar conteúdo e regressão
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Validar conteúdo e regressão após PHP 8.6`
+**Título sugerido:** `[rjp-ojs][sprint-033] Validar conteúdo e regressão pós-PHP 8.6`
 
 **Escopo**
-- Amostragem de dados/arquivos existentes.
-- Revisar logs por warnings/errors críticos.
+- Verificar artigos/arquivos/PDFs existentes.
+- Revisar logs por warnings/deprecations críticas.
 
 **Critérios de aceite**
 - [ ] Conteúdo acessível.
@@ -180,47 +183,36 @@ T-002 backup/rollback -------------/
 
 ---
 
-### T-007 — Otimização e evidências
+### T-007 - Otimização/limpeza e evidências
 
-**Título sugerido:** `[rjp-ojs][sprint-032] Otimizar imagem PHP 8.6 e consolidar evidências`
+**Título sugerido:** `[rjp-ojs][sprint-033] Otimização e evidências da atualização PHP 8.6`
 
 **Escopo**
-- Medir tamanho antes/depois.
-- Aplicar otimizações seguras.
-- Consolidar runbook/evidências.
+- Limpeza de imagens antigas (com cuidado).
+- Registrar evidências e decisão de próxima atualização.
 
 **Critérios de aceite**
-- [ ] Antes/depois documentado.
-- [ ] Evidências completas.
+- [ ] Evidências registradas.
+- [ ] Próximo passo definido (manter 8.6; monitorar 8.7/patches).
 
-## 7. Runbook mínimo (rascunho)
+## 7. Riscos e mitigação
 
-```powershell
-# 1) Backup (obrigatório)
-docker compose -f versions/rjp-ojs/docker-compose.yml exec -T pgsql pg_dump -U ojs ojs > .tmp/backup-ojs-pre-php86.sql
+| Risco | Impacto | Mitigação |
+|---|---|---|
+| OJS 3.5.0-6 incompatível com PHP 8.6 | Alto | T-001 gate + smoke em homologação antes de produção |
+| Extensão PHP ausente/incompatível | Médio | Validar extensões no T-003/T-004 |
+| Regressão com volumes existentes | Médio/Alto | Backup/rollback (T-002) + validação T-005/T-006 |
+| Deprecations/warnings em plugins | Médio | Revisão de logs e correção pontual |
 
-# 2) Build
-docker compose -f versions/rjp-ojs/docker-compose.yml build ojs
+## 8. Evidências mínimas
 
-# 3) Subir
-docker compose -f versions/rjp-ojs/docker-compose.yml up -d
+- `php -v` = 8.6.x no container.
+- `docker compose ps` saudável.
+- URL/home/login validados.
+- Logs sem erro crítico.
+- Registro de backup/rollback.
 
-# 4) Validar runtime
-docker compose -f versions/rjp-ojs/docker-compose.yml exec ojs php -v
-docker compose -f versions/rjp-ojs/docker-compose.yml exec ojs php-fpm -t
+## 9. Observações
 
-# 5) Validar web
-curl -I http://localhost:8081
-```
-
-## 8. Riscos
-
-- OJS 3.5.0-6 pode não ter compatibilidade validada com PHP 8.6 no momento da execução.
-- Extensões/pacotes da imagem base PHP 8.6 podem mudar comportamento.
-- Regressões silenciosas em plugins/tema.
-
-## 9. Fora de escopo
-
-- Upgrade/downgrade do OJS.
-- Migração de SGBD.
-- Mudanças de infraestrutura além da imagem/runtime PHP.
+- A Sprint 032 atual trata da migração OJS 3.5.0-6 -> 3.5.0-7 (`plan-sprint-032.md`, issue #66). Este plano (033) cobre apenas a atualização de runtime PHP.
+- Nenhuma execução de migração realizada neste documento.
