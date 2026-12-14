@@ -241,7 +241,7 @@ T-002 build -----/
 **Escopo**
 - Atualizar o plano com status real, comandos e evidências.
 - Registrar pendências (PHP 8.3) e encaminhar para a etapa final já planejada
-  (migração 3.5.0-6 em `plan-sprint-031.md`; atualização de PHP em `plan-sprint-032.md`).
+  (migração 3.5.0-6 em `plan-sprint-031.md`; atualização de PHP em `plan-sprint-033.md`).
 
 **Critérios de aceite**
 - [ ] Plano atualizado por tarefa.
@@ -265,7 +265,7 @@ T-002 build -----/
 - **`docs/README.md` da tag pode faltar no raw.** Mitigação: confirmar no
   tarball oficial e `version.xml`.
 - **Duplicação com 3.5.0-6.** Mitigação: respeitar o limite desta sprint; a
-  migração 3.5.0-6 é do `plan-sprint-031.md` (o `plan-sprint-032.md` trata atualização de PHP 8.4->8.6, escopo distinto).
+  migração 3.5.0-6 é do `plan-sprint-031.md` (o `plan-sprint-033.md` trata atualização de PHP 8.4->8.6, escopo distinto).
 
 ## 9. Evidências a registrar
 

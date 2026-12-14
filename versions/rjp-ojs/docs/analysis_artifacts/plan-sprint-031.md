@@ -21,7 +21,7 @@ controle de acesso (hardening de XXE, upload/import, autorização, pdf.js,
 escape de saída) e estabilidade. Sucesso: container com OJS 3.5.0-6, conteúdo
 SGBD/arquivos migrado, RJP/OJS operando com sucesso e hardening verificado.
 
-> **Nota de sequenciamento e escopo:** `plan-sprint-032.md` trata de
+> **Nota de sequenciamento e escopo:** `plan-sprint-033.md` trata de
 > **atualização de runtime PHP (8.4 → 8.6)** sobre o OJS 3.5.0-6 e é
 > **complementar e independente** desta sprint. A 032 **não** substitui esta
 > migração de versão OJS; esta sprint **não** cobre a troca de PHP. Não confundir
@@ -40,7 +40,7 @@ SGBD/arquivos migrado, RJP/OJS operando com sucesso e hardening verificado.
   8.4.x esperado por constraint, **validar em homologação**; < 8.2 incompatível.
 - **Decisão de PHP nesta sprint (conservadora):** manter PHP **8.3.x**
   (`php:8.3-fpm-alpine`) — recomendado pela linha 3.5. **Não** avançar para
-  8.4/8.6 aqui; a atualização de PHP é escopo de `plan-sprint-032.md`.
+  8.4/8.6 aqui; a atualização de PHP é escopo de `plan-sprint-033.md`.
 - **Laravel:** 12.x (composer da tag 3.5.0-6) — validar runtime.
 - **SGBD:** PostgreSQL 16-alpine.
 - **Conteúdo:** volumes existentes (`pgdata`/`db`, `private`, `public`,
@@ -58,7 +58,7 @@ SGBD/arquivos migrado, RJP/OJS operando com sucesso e hardening verificado.
 | Componente | Versão/valor | Observação |
 |---|---|---|
 | OJS (alvo) | 3.5.0-6 (tag `3_5_0-6`) | Origem: 3.5.0-5 |
-| PHP (runtime) | 8.3.x (`php:8.3-fpm-alpine`) — decisão conservadora; 8.4 validar conforme artefato | Linha 3.5: mínimo 8.2, recomendado 8.3, 8.4 validar. Atualização de PHP (8.4 → 8.6) é escopo de `plan-sprint-032.md`, não desta sprint. |
+| PHP (runtime) | 8.3.x (`php:8.3-fpm-alpine`) — decisão conservadora; 8.4 validar conforme artefato | Linha 3.5: mínimo 8.2, recomendado 8.3, 8.4 validar. Atualização de PHP (8.4 → 8.6) é escopo de `plan-sprint-033.md`, não desta sprint. |
 | Alpine (base) | Alpine (base da imagem `php` oficial `-alpine`; versão exata a confirmar no build) | Confirmar tag/digest no build |
 | Web server | nginx (Alpine) + php-fpm | Conforme stack do subprojeto |
 | PostgreSQL | 16-alpine (`postgres:16-alpine`) | Driver: PostgreSQL (`pgsql`/`pdo_pgsql`) |
@@ -87,7 +87,7 @@ SGBD/arquivos migrado, RJP/OJS operando com sucesso e hardening verificado.
 |---|---|---|
 | `Dockerfile` | `ARG` inconsistente (`3_3_0-15` assets, `3_3_0-23` runtime) | Unificar em `3_5_0-6` |
 | `docker-compose.yml` / `dotenv` | default `3_3_0-23` | Ajustar para `3_5_0-6`; alinhar `IMAGE_TAG` |
-| Runtime | `php:8.3-fpm-alpine` (8.3.x) | Manter PHP 8.3.x (decisão conservadora); PHP 8.4/8.6 é escopo de `plan-sprint-032.md` |
+| Runtime | `php:8.3-fpm-alpine` (8.3.x) | Manter PHP 8.3.x (decisão conservadora); PHP 8.4/8.6 é escopo de `plan-sprint-033.md` |
 | DB/volumes | PostgreSQL 16; volumes `pgdata`/`db`, `private`, `public`, `config` | Upgrade in-place com dados |
 | `pyproject.toml` (rjp-ojs) | versão do subprojeto (a confirmar) | Bump conforme regra (1 tarefa = 1 bump) |
 | `config.inc.php` | linha 3.5 | Preservar; validar contra `config.TEMPLATE.inc.php` da 3.5.0-6 |
@@ -103,7 +103,7 @@ SGBD/arquivos migrado, RJP/OJS operando com sucesso e hardening verificado.
   arquivos públicos). Lista completa em `docs/release-notes/README-3.5.0`.
 - **Não ficar em 3.5.0-0..5:** 3.5.0-6 é o patch 3.5 recomendado.
 - **Manutenção da linha 3.5 LTS:** fechamento da trilha incremental da linha.
-- **Fora de escopo:** alteração de runtime PHP (tratada em `plan-sprint-032.md`).
+- **Fora de escopo:** alteração de runtime PHP (tratada em `plan-sprint-033.md`).
 
 ## 6. Sequência e execução paralela
 
@@ -250,13 +250,13 @@ T-002 build -----/
 **Escopo**
 - Atualizar o plano com status real, comandos e evidências.
 - Registrar pendências (PHP 8.4/8.6) e encaminhamento à atualização de runtime
-  (`plan-sprint-032.md`).
+  (`plan-sprint-033.md`).
 
 **Critérios de aceite**
 - [ ] Plano atualizado por tarefa.
 - [ ] Runbook reproduzível.
 - [ ] Evidências anexadas/referenciadas.
-- [ ] Encaminhamento para atualização PHP (`plan-sprint-032.md`) registrado.
+- [ ] Encaminhamento para atualização PHP (`plan-sprint-033.md`) registrado.
 
 ## 8. Runbook mínimo (rascunho)
 
@@ -304,14 +304,14 @@ curl -k -I https://localhost:1443
   registrar bloqueios.
 - **`docs/README.md` da tag pode faltar no raw.** Mitigação: confirmar no tarball
   oficial e `version.xml`.
-- **Duplicação com `plan-sprint-032.md`.** Mitigação: respeitar o limite desta
+- **Duplicação com `plan-sprint-033.md`.** Mitigação: respeitar o limite desta
   sprint; atualização PHP (8.4 → 8.6) é da 032, não desta.
 - **PHP 8.3 EOL** (a confirmar data na matriz oficial). Mitigação: registrar
-  migração de PHP em sprint própria (`plan-sprint-032.md`).
+  migração de PHP em sprint própria (`plan-sprint-033.md`).
 
 ## 10. Fora de escopo
 
-- Atualização de runtime PHP (8.4 → 8.6) — escopo de `plan-sprint-032.md`.
+- Atualização de runtime PHP (8.4 → 8.6) — escopo de `plan-sprint-033.md`.
 - Upgrade/downgrade fora da linha 3.5 ou salto de versão.
 - Troca de PostgreSQL por outro SGBD.
 - Hardening completo de produção (WAF, TLS gerenciado, observabilidade).
@@ -339,4 +339,4 @@ curl -k -I https://localhost:1443
 - Integração em `develop` por merge local `--no-ff` após rebase e QA verde; PR
   somente para `main`/`master`.
 - Confirmar decisão de PHP: manter 8.3.x nesta sprint e encaminhar 8.4/8.6 para
-  `plan-sprint-032.md` (registrar decisão na issue).
+  `plan-sprint-033.md` (registrar decisão na issue).
