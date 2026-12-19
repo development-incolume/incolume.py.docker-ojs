@@ -1,0 +1,6 @@
+# Diretório para configurações comuns do Apache.
+# Fonte única de verdade para arquivos de configuração Apache compartilhados
+# entre as stacks. Adicionar aqui arquivos como:
+# - ojs.conf
+# - apache2.conf
+# - ssl.conf
