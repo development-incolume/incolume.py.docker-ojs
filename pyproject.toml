@@ -18,8 +18,8 @@ build-backend = "uv_build"
 
 [tool.uv.workspace]
 members = [
-    "versions/ojs-lab",
-    "versions/rjp-ojs",
+    "stacks/ojs-lab",
+    "stacks/rjp-ojs",
 ]
 
 [dependency-groups]
