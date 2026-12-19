@@ -1,0 +1,59 @@
+# docker/compose/rjp-ojs.yml — override da stack rjp-ojs
+# Uso: docker compose -f compose.yml -f docker/compose/rjp-ojs.yml up --build
+
+services:
+  ojs:
+    build:
+      context: ../ojs
+      dockerfile: Dockerfile
+      args:
+        OJS_VERSION: "${OJS_VERSION:-3_3_0-15}"
+        PHP_VERSION: "${PHP_VERSION:-8.2}"
+        WEB_SERVER: "nginx"
+        IMMERSION_VERSION: "${IMMERSION_VERSION:-v1_1_1-1}"
+    container_name: "ojs_app_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
+    hostname: "${COMPOSE_PROJECT_NAME:-rjp-ojs}"
+    restart: unless-stopped
+    env_file:
+      - ../../stacks/rjp-ojs/.env
+    environment:
+      SERVERNAME: "${SERVERNAME:-localhost}"
+      HTTPS: "on"
+      OJS_CLI_INSTALL: "${OJS_CLI_INSTALL:-0}"
+      OJS_DB_HOST: "${OJS_DB_HOST:-pgsql}"
+      OJS_DB_USER: "${OJS_DB_USER:-ojs}"
+      OJS_DB_PASSWORD: "${OJS_DB_PASSWORD:-CHANGE_ME}"
+      OJS_DB_NAME: "${OJS_DB_NAME:-ojs}"
+      OJS_DB_DRIVER: "${OJS_DB_DRIVER:-postgres}"
+      OJS_BASE_URL: "${OJS_BASE_URL:-https://localhost:1443}"
+    ports:
+      - "${HTTP_PORT:-8081}:80"
+      - "${HTTPS_PORT:-1443}:443"
+    volumes:
+      - ../../stacks/rjp-ojs/volumes/private:/var/www/files
+      - ../../stacks/rjp-ojs/volumes/public:/var/www/html/public
+      - ../../stacks/rjp-ojs/volumes/config:/var/www/conf
+    depends_on:
+      pgsql:
+        condition: service_healthy
+    networks:
+      - inside
+
+  pgsql:
+    image: postgres:16-alpine
+    container_name: "ojs_pgsql_${COMPOSE_PROJECT_NAME:-rjp-ojs}"
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-ojs}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-CHANGE_ME}"
+      POSTGRES_DB: "${POSTGRES_DB:-ojs}"
+    ports:
+      - "${PGSQL_PORT:-15432}:5432"
+    volumes:
+      - ../../stacks/rjp-ojs/volumes/db:/var/lib/postgresql/data
+    networks:
+      - inside
+
+networks:
+  inside:
+    external: false
