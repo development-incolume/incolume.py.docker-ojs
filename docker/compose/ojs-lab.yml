@@ -1,0 +1,59 @@
+# docker/compose/ojs-lab.yml — override da stack ojs-lab
+# Uso: docker compose -f compose.yml -f docker/compose/ojs-lab.yml up --build
+
+services:
+  ojs:
+    build:
+      context: ../ojs
+      dockerfile: Dockerfile
+      args:
+        OJS_VERSION: "${OJS_VERSION:-3_2_1-4}"
+        PHP_VERSION: "${PHP_VERSION:-8.2}"
+        WEB_SERVER: "nginx"
+        IMMERSION_VERSION: "${IMMERSION_VERSION:-v1_1_1-1}"
+    container_name: "ojs_app_${COMPOSE_PROJECT_NAME:-ojs-lab}"
+    hostname: "${COMPOSE_PROJECT_NAME:-ojs-lab}"
+    restart: unless-stopped
+    env_file:
+      - ../../stacks/ojs-lab/.env
+    environment:
+      SERVERNAME: "${SERVERNAME:-localhost}"
+      HTTPS: "on"
+      OJS_CLI_INSTALL: "${OJS_CLI_INSTALL:-0}"
+      OJS_DB_HOST: "${OJS_DB_HOST:-localhost}"
+      OJS_DB_USER: "${OJS_DB_USER:-ojs}"
+      OJS_DB_PASSWORD: "${OJS_DB_PASSWORD:-CHANGE_ME}"
+      OJS_DB_NAME: "${OJS_DB_NAME:-ojs}"
+      OJS_DB_DRIVER: "${OJS_DB_DRIVER:-mysqli}"
+      OJS_BASE_URL: "${OJS_BASE_URL:-http://localhost:8081}"
+    ports:
+      - "${HTTP_PORT:-8081}:80"
+      - "${HTTPS_PORT:-1443}:443"
+    volumes:
+      - ../../stacks/ojs-lab/volumes/private:/var/www/files
+      - ../../stacks/ojs-lab/volumes/public:/var/www/html/public
+      - ../../stacks/ojs-lab/volumes/config:/var/www/conf
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - inside
+
+  db:
+    image: postgres:16-alpine
+    container_name: "ojs_db_${COMPOSE_PROJECT_NAME:-ojs-lab}"
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${OJS_DB_USER:-ojs}"
+      POSTGRES_PASSWORD: "${OJS_DB_PASSWORD:-CHANGE_ME}"
+      POSTGRES_DB: "${OJS_DB_NAME:-ojs}"
+    ports:
+      - "${PGSQL_PORT:-15432}:5432"
+    volumes:
+      - ../../stacks/ojs-lab/volumes/db:/var/lib/postgresql/data
+    networks:
+      - inside
+
+networks:
+  inside:
+    external: false
