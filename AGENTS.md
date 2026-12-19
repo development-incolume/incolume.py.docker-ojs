@@ -9,14 +9,14 @@ que for específico daqui.
 
 - Raiz: pacote/workspace Python `ojs` (`pyproject.toml`) e orquestração do
   monorrepo.
-- `versions/`: subprojetos Docker/OJS. Membros do workspace uv:
-  - `versions/rjp-ojs` (pacote `rjp-ojs`)
-  - `versions/ojs-lab` (pacote `ojs-lab`)
-- Demais diretórios em `versions/` (ex.: `ojs-3-2-1-4`, `rjp-0-*`) são
+- `stacks/`: subprojetos Docker/OJS. Membros do workspace uv:
+  - `stacks/rjp-ojs` (pacote `rjp-ojs`)
+  - `stacks/ojs-lab` (pacote `ojs-lab`)
+- Demais diretórios em `stacks/` (ex.: `ojs-3-2-1-4`, `rjp-0-*`) são
   legados/históricos; só seguem versionamento unificado quando tiverem manifesto
   versionado e forem incluídos na política abaixo.
 - `docs/`: documentação. Artefatos de análise em
-  `docs/analysis_artifacts/` e `versions/<subprojeto>/docs/analysis_artifacts/`.
+  `docs/analysis_artifacts/` e `stacks/<subprojeto>/docs/analysis_artifacts/`.
 - `wt/`: worktrees locais de tarefa (`./wt/<issue>-<slug>`).
 
 ## Stack
@@ -58,13 +58,13 @@ Política de unificação (fonte única):
 - A versão oficial do repositório é a do `pyproject.toml` da **raiz** (pacote
   `ojs`).
 - Todos os subprojetos versionados **devem manter o mesmo número de versão** da
-  raiz. Mínimo obrigatório: membros do workspace uv (`versions/rjp-ojs`,
-  `versions/ojs-lab`). Subprojeto com manifesto versionado incluído no
+  raiz. Mínimo obrigatório: membros do workspace uv (`stacks/rjp-ojs`,
+  `stacks/ojs-lab`). Subprojeto com manifesto versionado incluído no
   versionamento do repo deve ser alinhado no mesmo bump.
 - Bump: usar `uv version` (ferramenta), nunca edição manual.
   - Bump da raiz: `uv version --bump alpha` (ou valor explícito aprovado).
   - Replicar o mesmo número nos membros do workspace: `uv version <versão>` em
-    `versions/rjp-ojs` e `versions/ojs-lab` (e em qualquer outro subprojeto
+    `stacks/rjp-ojs` e `stacks/ojs-lab` (e em qualquer outro subprojeto
     versionado coberto pela release).
 - Uma tarefa = um bump de versão (alpha). O commit de versão fica na branch de
   integração (`develop`), após o merge da tarefa, salvo decisão explícita
@@ -79,5 +79,5 @@ Política de unificação (fonte única):
 - Suíte de testes automatizados (pytest) não configurada no repo.
 - `ojs-lab` pode estar em versão divergente histórica; alinhar no próximo ciclo
   de bump/release conforme esta política.
-- Subprojetos legados em `versions/` sem manifesto versionado não possuem
+- Subprojetos legados em `stacks/` sem manifesto versionado não possuem
   controle semver unificado.
